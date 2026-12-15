@@ -20,14 +20,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # -O3 host code, otherwise identical to the live jitLegacyNoTail engine
-          - name: jit-legacy-notail-o3
-            opt: "-O3"
-            prof: "0"
-          # same flags as live, plus the JIT's own timing/counter log lines
-          - name: jit-legacy-notail-prof
+          # same flags as live, plus function names kept (for browser CPU profiles); no counters
+          - name: jit-legacy-notail-names
             opt: "-O2"
-            prof: "1"
+            prof: "names"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,6 +46,9 @@ jobs:
                  'WASM_EXCEPTIONS_FLAG=-fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=1'
                  'TAIL_CALL_FLAG='
                  "OPTIMIZATION_FLAGS=${{ matrix.opt }}" )
+          if [ "${{ matrix.prof }}" = "names" ]; then
+            args+=( WASM_PROFILING=1 )
+          fi
           if [ "${{ matrix.prof }}" = "1" ]; then
             args+=( WASM_PROFILING=1
                     'GCC_EXTRA_FLAGS=-DBOXEDWINE_WASM_JIT_PROFILE -DBOXEDWINE_WASM_JIT_NAMES' )
