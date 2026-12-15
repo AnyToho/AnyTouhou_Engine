@@ -1,0 +1,97 @@
+name: Engine variants (starts when the `variants` branch is pushed)
+
+# Pushing any commit to the `variants` branch builds the variants below from a
+# pinned upstream Boxedwine commit and publishes the results (plus the build
+# logs, even when a build fails) to the `variants-out` branch.
+on:
+  push:
+    branches: [variants]
+  workflow_dispatch:
+
+env:
+  # Upstream commit the live engine was built from (so only the flags differ).
+  BOXEDWINE_REF: 0fa70a84992fb5bf638f05eaf889e0b465282d90
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # -O3 host code, otherwise identical to the live jitLegacyNoTail engine
+          - name: jit-legacy-notail-o3
+            opt: "-O3"
+            prof: "0"
+          # same flags as live, plus the JIT's own timing/counter log lines
+          - name: jit-legacy-notail-prof
+            opt: "-O2"
+            prof: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: danoon2/Boxedwine
+          ref: ${{ env.BOXEDWINE_REF }}
+          fetch-depth: 1
+
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: "5.0.7"
+          actions-cache-folder: emsdk-cache-5.0.7
+
+      - name: Build ${{ matrix.name }}
+        working-directory: project/emscripten
+        env:
+          SOURCE_DATE_EPOCH: "1768319767"
+        run: |
+          mkdir -p ../../out
+          args=( jit
+                 'WASM_EXCEPTIONS_FLAG=-fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=1'
+                 'TAIL_CALL_FLAG='
+                 "OPTIMIZATION_FLAGS=${{ matrix.opt }}" )
+          if [ "${{ matrix.prof }}" = "1" ]; then
+            args+=( WASM_PROFILING=1
+                    'GCC_EXTRA_FLAGS=-DBOXEDWINE_WASM_JIT_PROFILE -DBOXEDWINE_WASM_JIT_NAMES' )
+          fi
+          echo "make ${args[*]}" | tee ../../out/build-${{ matrix.name }}.log
+          make "${args[@]}" 2>&1 | tee -a ../../out/build-${{ matrix.name }}.log
+
+      - name: Collect output
+        if: success()
+        run: |
+          mkdir -p "out/${{ matrix.name }}"
+          cp -r project/emscripten/Build/Jit/. "out/${{ matrix.name }}/"
+          git log -1 --format='%H' > "out/${{ matrix.name }}/BUILD_COMMIT.txt"
+          emcc --version | head -1 > "out/${{ matrix.name }}/EMSCRIPTEN.txt"
+          ls -l "out/${{ matrix.name }}"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: variant-${{ matrix.name }}
+          path: out
+          if-no-files-found: warn
+          compression-level: 9
+
+  publish:
+    needs: build
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Publish to variants-out
+        run: |
+          cd out
+          ls -lR . | head -80
+          git init -q -b variants-out
+          git config user.name "build-bot"
+          git config user.email "noreply@github.com"
+          git add -A
+          git commit -q -m "Engine variants from run ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" variants-out
