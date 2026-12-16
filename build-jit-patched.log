@@ -1,0 +1,17 @@
+make jit
+MAKEFLAGS is -j 3
+make[1]: Entering directory '/home/runner/work/AnyTouhou_Engine/AnyTouhou_Engine/project/emscripten'
+MAKEFLAGS 
+Build dependency updated: link, outputs missing (Build/Jit/.link-config.json)
+Build dependency updated: compile, configuration changed (Build/Jit/.compile-config.json)
+ports:INFO: retrieving port: zlib from https://github.com/madler/zlib/archive/refs/tags/v1.3.1.tar.gz
+ports:INFO: unpacking port: zlib
+cache:INFO: generating port: sysroot/lib/wasm32-emscripten/libz.a... (this will be cached in "/home/runner/work/_temp/fa12e430-30e7-4fb0-91c1-02949ea02089/emsdk-main/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libz.a" for subsequent builds)
+system_libs:INFO: compiled 15 inputs in 0.85s
+cache:INFO:  - ok
+ports:INFO: retrieving port: sdl2 from https://github.com/libsdl-org/SDL/archive/release-2.32.10.zip
+ports:INFO: unpacking port: sdl2
+cache:INFO: generating port: sysroot/lib/wasm32-emscripten/libSDL2.a... (this will be cached in "/home/runner/work/_temp/fa12e430-30e7-4fb0-91c1-02949ea02089/emsdk-main/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libSDL2.a" for subsequent builds)
+system_libs:INFO: compiled 119 inputs in 7.23s
+cache:INFO:  - ok
+make[1]: Leaving directory '/home/runner/work/AnyTouhou_Engine/AnyTouhou_Engine/project/emscripten'
