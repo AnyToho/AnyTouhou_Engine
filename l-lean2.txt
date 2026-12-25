@@ -1,0 +1,77 @@
+== 0-first-visit private MB 1184 {'files': 17, 'heap': 67, 'wasm memory/huge region': 216, 'other anonymous': 785, 'JIT code': 98}
+    214 of 512 rw-p 
+    86 of 86 rw-p 
+    67 of 128 rw-p [heap]
+    61 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    42 of 52 rw-p 
+    36 of 45 rw-p 
+    25 of 25 rwxp 
+    21 of 52 rw-p 
+    19 of 63 rw-p 
+    18 of 18 rw-p 
+    15 of 31 rw-p 
+== 1-loaded private MB 375 {'files': 17, 'heap': 76, 'wasm memory/huge region': 1, 'other anonymous': 275, 'JIT code': 4}
+    76 of 136 rw-p [heap]
+    61 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    44 of 49 rw-p 
+    23 of 24 rw-p 
+    22 of 63 rw-p 
+    13 of 13 rw-p 
+    10 of 10 rw-p 
+    10 of 10 r--p /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    8 of 13 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    6 of 6 r--p /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    6 of 24 r-xp /usr/lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.5
+== 2-early private MB 1120 {'files': 17, 'heap': 83, 'wasm memory/huge region': 216, 'other anonymous': 710, 'JIT code': 91}
+    214 of 1408 rw-p 
+    83 of 144 rw-p [heap]
+    61 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    44 of 49 rw-p 
+    27 of 27 rw-p 
+    23 of 63 rw-p 
+    18 of 50 rw-p 
+    17 of 33 rw-p 
+    16 of 38 rw-p 
+    15 of 31 rw-p 
+    13 of 13 rw-p 
+== 3-steady private MB 1043 {'files': 17, 'heap': 76, 'wasm memory/huge region': 216, 'other anonymous': 639, 'JIT code': 94}
+    214 of 1408 rw-p 
+    76 of 139 rw-p [heap]
+    61 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    33 of 49 rw-p 
+    32 of 48 rw-p 
+    20 of 20 rwxp 
+    20 of 42 rw-p 
+    17 of 63 rw-p 
+    15 of 31 rw-p 
+    15 of 31 rw-p 
+    13 of 13 rw-p 
+== 5-forced-gc private MB 1038 {'files': 17, 'heap': 77, 'wasm memory/huge region': 216, 'other anonymous': 632, 'JIT code': 94}
+    214 of 512 rw-p 
+    77 of 139 rw-p [heap]
+    61 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    33 of 49 rw-p 
+    18 of 34 rw-p 
+    17 of 17 rwxp 
+    17 of 63 rw-p 
+    16 of 38 rw-p 
+    15 of 31 rw-p 
+    13 of 13 rw-p 
+    13 of 13 rw-p 
+11:19:14.024 [memory] Lean: memory tidied 90 s after the start: no full collection seen after 3498 ms (6144 MB of empty buffers).
+11:19:51.556 [memory] added up 574 MB (highest 617 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB | game files 0.0 MB | other files 0.1 MB | Wine image 0.0 MB of 96 MB in memory (0 reads waited for, 0 ms, slowest 0 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time) | JIT code 26 MB in 422 groups (7000 blocks) | JIT cache code 36 MB (108 of 129 groups in use)
+11:19:15.831 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=107.5 on=0% draws/frame=420.0
+11:19:20.862 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=106.1 on=28% draws/frame=420.0
+11:19:25.899 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=109.4 on=0% draws/frame=420.0
+11:19:30.930 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=106.9 on=27% draws/frame=420.0
+11:19:35.968 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=110.8 on=0% draws/frame=420.0
+11:19:41.002 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=104.9 on=28% draws/frame=420.0
+11:19:46.041 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=108.3 on=0% draws/frame=420.0
+11:19:51.078 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=100.6 on=29% draws/frame=420.0
+11:19:56.108 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=111.1 on=0% draws/frame=420.0
+11:19:51.329 [engine] [?25h[MIPS] count=130 raw=422 avg=427 min=402 max=464 warmAvg=396 warmSamples=111
