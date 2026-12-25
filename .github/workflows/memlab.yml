@@ -2,6 +2,7 @@
 # Copyright (c) 2026 ToFo (GitHub: AnyToho)
 # Runs the live AnyTouhou site with our own test program in WebKit on a Mac and records where the tab's memory goes.
 name: memlab
+concurrency: {group: memlab, cancel-in-progress: true}
 on:
   push:
     branches: [memlab]
@@ -9,16 +10,19 @@ permissions:
   contents: write
 jobs:
   lab:
-    runs-on: macos-15
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     strategy:
       fail-fast: false
       max-parallel: 5
       matrix:
         include:
-          - {name: base, q: "?engine=jitLegacyNoTail&lazy=1"}
-          - {name: nocache, q: "?engine=jitLegacyNoTail&lazy=1&jitcache=off"}
-          - {name: interp, q: "?engine=releaseLegacy&lazy=1"}
+          - {os: ubuntu-24.04, name: l-base, q: "?engine=jitLegacyNoTail&lazy=1"}
+          - {os: ubuntu-24.04, name: l-nocache, q: "?engine=jitLegacyNoTail&lazy=1&jitcache=off"}
+          - {os: ubuntu-24.04, name: l-interp, q: "?engine=releaseLegacy&lazy=1"}
+          - {os: macos-15, name: base, q: "?engine=jitLegacyNoTail&lazy=1"}
+          - {os: macos-15, name: nocache, q: "?engine=jitLegacyNoTail&lazy=1&jitcache=off"}
+          - {os: macos-15, name: interp, q: "?engine=releaseLegacy&lazy=1"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -26,10 +30,10 @@ jobs:
       - run: |
           curl -sSL --retry 3 -o site/base.zip https://huggingface.co/datasets/AnyToho/boxedwine-base/resolve/main/TinyCore15Wine11.0-web-ja.zip
           ls -l site/base.zip
-          sed -i '' "s#ROOT_ZIP_URL = 'https[^']*'#ROOT_ZIP_URL = 'base.zip'#" site/app.js; grep -n "ROOT_ZIP_URL =" site/app.js
+          perl -pi -e "s#ROOT_ZIP_URL = .https[^;]*;#ROOT_ZIP_URL = 'base.zip';#" site/app.js; grep -n "ROOT_ZIP_URL =" site/app.js
           [ -d overlay ] && cp -R overlay/. site/ || true
-          python3 -m pip install --break-system-packages playwright 2>&1 | tail -1
-          python3 -m playwright install webkit 2>&1 | tail -2
+          python3 -m pip install --break-system-packages playwright==1.49.1 2>&1 | tail -1
+          python3 -m playwright install --with-deps webkit 2>&1 | tail -4
       - run: |
           mkdir -p out
           (cd site && python3 -m http.server 8766 >/dev/null 2>&1 &) ; sleep 2
