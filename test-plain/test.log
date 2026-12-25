@@ -1,0 +1,511 @@
+ns=0]
+[WASM JIT batching] compiledBlocks=3969000 browserModules=3969000 functionsPerGroup=0.0 mapped=0 anonymous=3969000 rawBytes=6540899084 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3970000 browserModules=3970000 functionsPerGroup=0.0 mapped=0 anonymous=3970000 rawBytes=6542527252 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3971000 browserModules=3971000 functionsPerGroup=0.0 mapped=0 anonymous=3971000 rawBytes=6544154786 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3972000 browserModules=3972000 functionsPerGroup=0.0 mapped=0 anonymous=3972000 rawBytes=6545782754 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3973000 browserModules=3973000 functionsPerGroup=0.0 mapped=0 anonymous=3973000 rawBytes=6547410484 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3974000 browserModules=3974000 functionsPerGroup=0.0 mapped=0 anonymous=3974000 rawBytes=6549044074 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3975000 browserModules=3975000 functionsPerGroup=0.0 mapped=0 anonymous=3975000 rawBytes=6550680956 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3976000 browserModules=3976000 functionsPerGroup=0.0 mapped=0 anonymous=3976000 rawBytes=6552318244 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3977000 browserModules=3977000 functionsPerGroup=0.0 mapped=0 anonymous=3977000 rawBytes=6553955224 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3978000 browserModules=3978000 functionsPerGroup=0.0 mapped=0 anonymous=3978000 rawBytes=6555582842 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3979000 browserModules=3979000 functionsPerGroup=0.0 mapped=0 anonymous=3979000 rawBytes=6557210330 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3980000 browserModules=3980000 functionsPerGroup=0.0 mapped=0 anonymous=3980000 rawBytes=6558838110 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3981000 browserModules=3981000 functionsPerGroup=0.0 mapped=0 anonymous=3981000 rawBytes=6560465542 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3982000 browserModules=3982000 functionsPerGroup=0.0 mapped=0 anonymous=3982000 rawBytes=6562099735 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3983000 browserModules=3983000 functionsPerGroup=0.0 mapped=0 anonymous=3983000 rawBytes=6563736575 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3984000 browserModules=3984000 functionsPerGroup=0.0 mapped=0 anonymous=3984000 rawBytes=6565373835 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+Test Xadd E32,R32 3c1 ... OK
+[WASM JIT batching] compiledBlocks=3985000 browserModules=3985000 functionsPerGroup=0.0 mapped=0 anonymous=3985000 rawBytes=6567000251 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+Test SSE Compare Immediate 3c2 ... OK
+[WASM JIT batching] compiledBlocks=3986000 browserModules=3986000 functionsPerGroup=0.0 mapped=0 anonymous=3986000 rawBytes=6568430003 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+Test SSE Insert/Extract/Shuffle ... OK
+[WASM JIT batching] compiledBlocks=3987000 browserModules=3987000 functionsPerGroup=0.0 mapped=0 anonymous=3987000 rawBytes=6569859761 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3988000 browserModules=3988000 functionsPerGroup=0.0 mapped=0 anonymous=3988000 rawBytes=6571290839 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3989000 browserModules=3989000 functionsPerGroup=0.0 mapped=0 anonymous=3989000 rawBytes=6572721917 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3990000 browserModules=3990000 functionsPerGroup=0.0 mapped=0 anonymous=3990000 rawBytes=6574152995 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3991000 browserModules=3991000 functionsPerGroup=0.0 mapped=0 anonymous=3991000 rawBytes=6575584073 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3992000 browserModules=3992000 functionsPerGroup=0.0 mapped=0 anonymous=3992000 rawBytes=6577015151 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3993000 browserModules=3993000 functionsPerGroup=0.0 mapped=0 anonymous=3993000 rawBytes=6578446509 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3994000 browserModules=3994000 functionsPerGroup=0.0 mapped=0 anonymous=3994000 rawBytes=6579877605 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3995000 browserModules=3995000 functionsPerGroup=0.0 mapped=0 anonymous=3995000 rawBytes=6581308683 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3996000 browserModules=3996000 functionsPerGroup=0.0 mapped=0 anonymous=3996000 rawBytes=6582739761 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3997000 browserModules=3997000 functionsPerGroup=0.0 mapped=0 anonymous=3997000 rawBytes=6584170839 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3998000 browserModules=3998000 functionsPerGroup=0.0 mapped=0 anonymous=3998000 rawBytes=6585601917 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=3999000 browserModules=3999000 functionsPerGroup=0.0 mapped=0 anonymous=3999000 rawBytes=6587032995 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4000000 browserModules=4000000 functionsPerGroup=0.0 mapped=0 anonymous=4000000 rawBytes=6588464073 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4001000 browserModules=4001000 functionsPerGroup=0.0 mapped=0 anonymous=4001000 rawBytes=6589895151 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4002000 browserModules=4002000 functionsPerGroup=0.0 mapped=0 anonymous=4002000 rawBytes=6591326509 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4003000 browserModules=4003000 functionsPerGroup=0.0 mapped=0 anonymous=4003000 rawBytes=6592757605 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4004000 browserModules=4004000 functionsPerGroup=0.0 mapped=0 anonymous=4004000 rawBytes=6594188683 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4005000 browserModules=4005000 functionsPerGroup=0.0 mapped=0 anonymous=4005000 rawBytes=6595619761 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4006000 browserModules=4006000 functionsPerGroup=0.0 mapped=0 anonymous=4006000 rawBytes=6597050839 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4007000 browserModules=4007000 functionsPerGroup=0.0 mapped=0 anonymous=4007000 rawBytes=6598481917 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4008000 browserModules=4008000 functionsPerGroup=0.0 mapped=0 anonymous=4008000 rawBytes=6599912995 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4009000 browserModules=4009000 functionsPerGroup=0.0 mapped=0 anonymous=4009000 rawBytes=6601344073 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4010000 browserModules=4010000 functionsPerGroup=0.0 mapped=0 anonymous=4010000 rawBytes=6602775151 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4011000 browserModules=4011000 functionsPerGroup=0.0 mapped=0 anonymous=4011000 rawBytes=6604206509 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4012000 browserModules=4012000 functionsPerGroup=0.0 mapped=0 anonymous=4012000 rawBytes=6605637605 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4013000 browserModules=4013000 functionsPerGroup=0.0 mapped=0 anonymous=4013000 rawBytes=6607068683 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4014000 browserModules=4014000 functionsPerGroup=0.0 mapped=0 anonymous=4014000 rawBytes=6608499761 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4015000 browserModules=4015000 functionsPerGroup=0.0 mapped=0 anonymous=4015000 rawBytes=6609930839 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4016000 browserModules=4016000 functionsPerGroup=0.0 mapped=0 anonymous=4016000 rawBytes=6611361917 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4017000 browserModules=4017000 functionsPerGroup=0.0 mapped=0 anonymous=4017000 rawBytes=6612792995 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4018000 browserModules=4018000 functionsPerGroup=0.0 mapped=0 anonymous=4018000 rawBytes=6614224073 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4019000 browserModules=4019000 functionsPerGroup=0.0 mapped=0 anonymous=4019000 rawBytes=6615655151 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4020000 browserModules=4020000 functionsPerGroup=0.0 mapped=0 anonymous=4020000 rawBytes=6617086509 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4021000 browserModules=4021000 functionsPerGroup=0.0 mapped=0 anonymous=4021000 rawBytes=6618517605 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4022000 browserModules=4022000 functionsPerGroup=0.0 mapped=0 anonymous=4022000 rawBytes=6619948683 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4023000 browserModules=4023000 functionsPerGroup=0.0 mapped=0 anonymous=4023000 rawBytes=6621379761 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4024000 browserModules=4024000 functionsPerGroup=0.0 mapped=0 anonymous=4024000 rawBytes=6622810839 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4025000 browserModules=4025000 functionsPerGroup=0.0 mapped=0 anonymous=4025000 rawBytes=6624241917 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4026000 browserModules=4026000 functionsPerGroup=0.0 mapped=0 anonymous=4026000 rawBytes=6625672995 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4027000 browserModules=4027000 functionsPerGroup=0.0 mapped=0 anonymous=4027000 rawBytes=6627104073 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4028000 browserModules=4028000 functionsPerGroup=0.0 mapped=0 anonymous=4028000 rawBytes=6628535151 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4029000 browserModules=4029000 functionsPerGroup=0.0 mapped=0 anonymous=4029000 rawBytes=6629966509 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4030000 browserModules=4030000 functionsPerGroup=0.0 mapped=0 anonymous=4030000 rawBytes=6631397605 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4031000 browserModules=4031000 functionsPerGroup=0.0 mapped=0 anonymous=4031000 rawBytes=6632828683 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4032000 browserModules=4032000 functionsPerGroup=0.0 mapped=0 anonymous=4032000 rawBytes=6634259761 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4033000 browserModules=4033000 functionsPerGroup=0.0 mapped=0 anonymous=4033000 rawBytes=6635690839 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4034000 browserModules=4034000 functionsPerGroup=0.0 mapped=0 anonymous=4034000 rawBytes=6637121917 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4035000 browserModules=4035000 functionsPerGroup=0.0 mapped=0 anonymous=4035000 rawBytes=6638552995 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4036000 browserModules=4036000 functionsPerGroup=0.0 mapped=0 anonymous=4036000 rawBytes=6639984073 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4037000 browserModules=4037000 functionsPerGroup=0.0 mapped=0 anonymous=4037000 rawBytes=6641415151 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4038000 browserModules=4038000 functionsPerGroup=0.0 mapped=0 anonymous=4038000 rawBytes=6642846509 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4039000 browserModules=4039000 functionsPerGroup=0.0 mapped=0 anonymous=4039000 rawBytes=6644277605 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4040000 browserModules=4040000 functionsPerGroup=0.0 mapped=0 anonymous=4040000 rawBytes=6645708683 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4041000 browserModules=4041000 functionsPerGroup=0.0 mapped=0 anonymous=4041000 rawBytes=6647139761 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4042000 browserModules=4042000 functionsPerGroup=0.0 mapped=0 anonymous=4042000 rawBytes=6648570839 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4043000 browserModules=4043000 functionsPerGroup=0.0 mapped=0 anonymous=4043000 rawBytes=6650001917 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4044000 browserModules=4044000 functionsPerGroup=0.0 mapped=0 anonymous=4044000 rawBytes=6651432995 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4045000 browserModules=4045000 functionsPerGroup=0.0 mapped=0 anonymous=4045000 rawBytes=6652864073 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4046000 browserModules=4046000 functionsPerGroup=0.0 mapped=0 anonymous=4046000 rawBytes=6654295151 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4047000 browserModules=4047000 functionsPerGroup=0.0 mapped=0 anonymous=4047000 rawBytes=6655726509 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4048000 browserModules=4048000 functionsPerGroup=0.0 mapped=0 anonymous=4048000 rawBytes=6657157605 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4049000 browserModules=4049000 functionsPerGroup=0.0 mapped=0 anonymous=4049000 rawBytes=6658588683 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4050000 browserModules=4050000 functionsPerGroup=0.0 mapped=0 anonymous=4050000 rawBytes=6660019761 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4051000 browserModules=4051000 functionsPerGroup=0.0 mapped=0 anonymous=4051000 rawBytes=6661450839 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4052000 browserModules=4052000 functionsPerGroup=0.0 mapped=0 anonymous=4052000 rawBytes=6662881917 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4053000 browserModules=4053000 functionsPerGroup=0.0 mapped=0 anonymous=4053000 rawBytes=6664312995 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4054000 browserModules=4054000 functionsPerGroup=0.0 mapped=0 anonymous=4054000 rawBytes=6665744073 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4055000 browserModules=4055000 functionsPerGroup=0.0 mapped=0 anonymous=4055000 rawBytes=6667175151 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4056000 browserModules=4056000 functionsPerGroup=0.0 mapped=0 anonymous=4056000 rawBytes=6668606509 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4057000 browserModules=4057000 functionsPerGroup=0.0 mapped=0 anonymous=4057000 rawBytes=6670037605 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4058000 browserModules=4058000 functionsPerGroup=0.0 mapped=0 anonymous=4058000 rawBytes=6671468683 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4059000 browserModules=4059000 functionsPerGroup=0.0 mapped=0 anonymous=4059000 rawBytes=6672899761 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4060000 browserModules=4060000 functionsPerGroup=0.0 mapped=0 anonymous=4060000 rawBytes=6674330839 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4061000 browserModules=4061000 functionsPerGroup=0.0 mapped=0 anonymous=4061000 rawBytes=6675761917 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4062000 browserModules=4062000 functionsPerGroup=0.0 mapped=0 anonymous=4062000 rawBytes=6677192995 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4063000 browserModules=4063000 functionsPerGroup=0.0 mapped=0 anonymous=4063000 rawBytes=6678624073 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4064000 browserModules=4064000 functionsPerGroup=0.0 mapped=0 anonymous=4064000 rawBytes=6680055151 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4065000 browserModules=4065000 functionsPerGroup=0.0 mapped=0 anonymous=4065000 rawBytes=6681486509 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4066000 browserModules=4066000 functionsPerGroup=0.0 mapped=0 anonymous=4066000 rawBytes=6682917605 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4067000 browserModules=4067000 functionsPerGroup=0.0 mapped=0 anonymous=4067000 rawBytes=6684348683 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4068000 browserModules=4068000 functionsPerGroup=0.0 mapped=0 anonymous=4068000 rawBytes=6685779761 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4069000 browserModules=4069000 functionsPerGroup=0.0 mapped=0 anonymous=4069000 rawBytes=6687210839 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4070000 browserModules=4070000 functionsPerGroup=0.0 mapped=0 anonymous=4070000 rawBytes=6688641917 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4071000 browserModules=4071000 functionsPerGroup=0.0 mapped=0 anonymous=4071000 rawBytes=6690072995 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4072000 browserModules=4072000 functionsPerGroup=0.0 mapped=0 anonymous=4072000 rawBytes=6691504073 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4073000 browserModules=4073000 functionsPerGroup=0.0 mapped=0 anonymous=4073000 rawBytes=6692935151 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4074000 browserModules=4074000 functionsPerGroup=0.0 mapped=0 anonymous=4074000 rawBytes=6694366509 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4075000 browserModules=4075000 functionsPerGroup=0.0 mapped=0 anonymous=4075000 rawBytes=6695797605 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4076000 browserModules=4076000 functionsPerGroup=0.0 mapped=0 anonymous=4076000 rawBytes=6697228683 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4077000 browserModules=4077000 functionsPerGroup=0.0 mapped=0 anonymous=4077000 rawBytes=6698659761 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4078000 browserModules=4078000 functionsPerGroup=0.0 mapped=0 anonymous=4078000 rawBytes=6700090839 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+Test SSE shuffle all masks and aliases ... OK
+Test ARM scalar truncation boundaries ... OK
+Test CmpXchg8b 3c7 ... OK
+Test Bswap 3c8-3cf ... OK
+Test Fxsave 3ae ... OK
+Test Fxrstor 3ae ... OK
+Test MMX Pmovmskb 3d7 ... OK
+Test MMX Pminub 3da ... OK
+Test MMX Pmaxub 3de ... OK
+Test MMX Pavgb 3e0 ... OK
+[WASM JIT batching] compiledBlocks=4079000 browserModules=4079000 functionsPerGroup=0.0 mapped=0 anonymous=4079000 rawBytes=6701558302 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+Test MMX Pavgw 3e3 ... OK
+Test MMX Pmulhuw 3e4 ... OK
+Test MMX Movntq 3e7 ... OK
+Test MMX Pminsw 3ea ... OK
+Test MMX Pmaxsw 3ee ... OK
+Test MMX Psadbw 3f6 ... OK
+Test MMX Maskmovq 3f7 ... OK
+Test Self Modifying Code ... OK
+Test Self Modifying Code using movsb ... OK
+Test Self Modifying Code Same Block(Previous) ... OK
+Test Self Modifying Code Same Block(Next) ... OK
+Test code-page copy-on-write references ... OK
+Test linear-memory alias and fault handling ... OK
+Test linear-memory fallback across unrelated backing pages ... OK
+Test linear-memory file and COW first touches ... OK
+Test linear-memory wraparound loads and stores ... OK
+Test JIT memory operand fault recovery ... OK
+Test JIT memory load preserves fault state ... OK
+Test linear-memory COW and shared clone mappings ... OK
+Test linear-memory code invalidation ... OK
+Test OpenGL linear-memory spans and fallback ... OK
+Test OpenGL linear-memory COW and code writes ... OK
+Test OpenGL guest pointer widths ... OK
+Test decoded op large-range removal ... OK
+Test JIT overlapping block unmap ... OK
+Test JIT overlapping block code removal ... OK
+Test JIT overlapping block ownership ... OK
+Test waitpid child selection ... OK
+Test X11 image IncludeInferiors and child coordinates ... OK
+Test X11 ClearArea backgrounds, clipping and exposures ... OK
+Test X11 map and remap backgrounds ... OK
+Test X11 image scanline padding ... OK
+Test X11 image capture bounds and padding ... OK
+Test X11 monochrome copy bit offsets, bounds and overlap ... OK
+Test X11 window readback and cursor save/restore ... OK
+Test X11 paletted drawing and clipping ... OK
+Test X11 tiled and stippled rectangle fills ... OK
+Test X11 shared palette invalidation ... OK
+Test X11 hidden window redraw invalidation ... OK
+Test X11 focus returns to a closing dialog's owner ... OK
+Test X11 display close and process exit destroy owned windows ... OK
+Test X11 window attributes across clients and remapping ... OK
+Test X11 pointer grab ownership across clients ... OK
+Test waitpid process publication lock order ... OK
+Test process signal wakes sigwait mask ... OK
+Test last thread deletion retains memory wrapper ... OK
+Test exit_group publishes status after cleanup ... OK
+Test termination pins thread during lookup ... OK
+Test native thread CPU affinity ... OK
+Test thread start publishes handle before entry ... OK
+Created root directory: tmp/test-hardlinks-root
+Test hard links share identity, data, and xattrs ... OK
+Created root directory: tmp/test-file-cache-identity-root
+Test mapped-file cache identity survives rename and hard link ... OK
+Created root directory: tmp/test-host-folder-sync-root
+Test host folder sync updates loaded children ... OK
+Created root directory: tmp/test-host-mount-permissions-root
+Test writable host mounts preserve explicit permissions ... OK
+Created root directory: tmp/test-shared-map-growth-root
+Test shared file mapping stays shared after growth ... OK
+Created root directory: tmp/test-shared-map-truncate-root
+Test shared file mapping clears resident bytes after truncate ... OK
+Created root directory: tmp/test-mapped-pread-root
+Test shared mapped write is visible to pread ... OK
+Test mapped-file cache linear block alignment ... OK
+Created root directory: tmp/test-pwrite-updates-shared-map-root
+Test pwrite updates resident shared mapping ... OK
+Created root directory: tmp/test-extending-pwrite-cache-length-root
+Test extending pwrite advances mapped-file cache length ... OK
+Test mapped-file mutation operation ordering ... OK
+Test mmap length reconcile orders with file mutation ... OK
+Test writeback preparation orders with file mutation ... OK
+Created root directory: tmp/test-mapped-append-writeback-root
+Test mapped append descriptor writeback is positioned ... OK
+Test mapped writeback result semantics ... OK
+Created root directory: tmp/test-mapped-append-no-positioned-target-root
+Test mapped append without positioned write target fails cleanly ... OK
+Created root directory: tmp/test-exact-end-msync-root
+Test exact-end msync persists shared mapped bytes ... OK
+Created root directory: tmp/test-private-msync-root
+Test private msync does not persist COW bytes ... OK
+Created root directory: tmp/test-mapped-cache-teardown-root
+Test mapped cache teardown persists shared bytes ... OK
+Test final mapped retirement orders with descriptor mutation ... OK
+Created root directory: tmp/test-mapped-writeback-allocation-failure-root
+Mapped file final retirement failed for /tmp/mapped-writeback-allocation-failure: -12
+Test mapped writeback preparation allocation failure ... OK
+Created root directory: tmp/test-mapped-retirement-process-destruction-root
+Mapped file final retirement failed for /tmp/mapped-retirement-process-destruction: -12
+Test mapped retirement survives process destruction ... OK
+Created root directory: tmp/test-final-retirement-io-error-root
+Mapped file final retirement failed for final-retirement-io-error: -5
+Test final mapped retirement I/O error is retryable ... OK
+Created root directory: tmp/test-final-retirement-short-write-root
+Mapped file final retirement failed for final-retirement-short-write: -5
+Test final mapped retirement short write is retryable ... OK
+Test final mapped retirement serializes a new retain ... OK
+Created root directory: tmp/test-msync-file-offset-overflow-root
+Test mmap rejects file offset overflow before replacement ... OK
+Test mlock validates mapped accessible ranges ... OK
+Test initial stack linear alignment ... OK
+Test ARM linear read address ... OK
+Test ARM scalar zero lanes ... OK
+Test ARM scalar zero fault recovery ... OK
+Test CLONE_VM child enters compiled parent code ... OK
+Test mmap thread stack end alignment ... OK
+Test ELF interpreter program header count ... OK
+Test ARM scalar zero lane propagation ... OK
+Test ARM direct scalar zero-lane operations ... OK
+[WASM JIT batching] compiledBlocks=4080000 browserModules=4080000 functionsPerGroup=0.0 mapped=0 anonymous=4080000 rawBytes=6703649626 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4081000 browserModules=4081000 functionsPerGroup=0.0 mapped=0 anonymous=4081000 rawBytes=6707890582 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+Test JIT scalar SSE regions ... OK
+Test JIT divide fallback runs once ... OK
+Test JIT fallback EIP uses the live CS base ... OK
+Test lock-prefixed 32-bit read-modify-write ... OK
+Test lock-prefixed cmpxchg8b ... OK
+[WASM JIT batching] compiledBlocks=4082000 browserModules=4082000 functionsPerGroup=0.0 mapped=0 anonymous=4082000 rawBytes=6710847665 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[WASM JIT batching] compiledBlocks=4083000 browserModules=4083000 functionsPerGroup=0.0 mapped=0 anonymous=4083000 rawBytes=6714391383 mergedBytes=0 flushes[count=0 bytes=0 urgent=0 processCap=0] groups[live=0 created=0 released=0] cancelled=0 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+Test conditions on run-time lazy flag types ... OK
+Test native x87 math helpers ... OK
+Test native known lazy flag type ... OK
+Test native known lazy flag fault recovery ... OK
+Created root directory: tmp/test-msync-unmapped-range-root
+Test msync rejects unmapped file range ... OK
+Created root directory: tmp/test-msync-overlay-root
+Test msync flushes range across fixed file overlay ... OK
+Created root directory: tmp/test-msync-argument-validation-root
+Test msync validates arguments and accepts anonymous ranges ... OK
+Test msync snapshot survives concurrent prefix trim ... OK
+Created root directory: tmp/test-mremap-rounded-shrink-root
+Test mremap rounds non-aligned shrink ... OK
+Created root directory: tmp/test-mremap-file-growth-root
+Test file-backed mremap growth is rejected ... OK
+Created root directory: tmp/test-mprotect-read-only-shared-root
+Test mprotect rejects write across read-only shared mapping ... OK
+Created root directory: tmp/test-native-offset-unmap-root
+Test native memory unmap removes offset reservation ... OK
+Created root directory: tmp/test-mapped-file-offset-boundary-root
+Test mapped-file offset page-index boundary ... OK
+Created root directory: tmp/test-middle-overlay-rekey-root
+Test middle fixed overlay rekeys right file mapping ... OK
+Created root directory: tmp/test-clone-mapped-lease-grouping-root
+Test clone preserves mapped lease piece grouping ... OK
+Created root directory: tmp/test-clone-retirement-diagnostic-root
+Mapped file final retirement failed for clone-retirement-diagnostic-source-a: -5
+Mapped file final retirement failed for clone-retirement-diagnostic-clone-b: -12
+Test clone retirement diagnostics are independent ... OK
+Created root directory: tmp/test-clone-new-lease-rehash-failure-root
+Test clone new lease rehash failure is transactional ... OK
+Created root directory: tmp/test-clone-reused-lease-insert-failure-root
+Test clone reused lease insertion failure is transactional ... OK
+Created root directory: tmp/test-clone-post-lease-failure-root
+Test clone post-lease failure does not publish a process ... OK
+Test clone memory and mapped-file snapshot is atomic ... OK
+Test clone reservation defers final mapped retirement ... OK
+Test concurrent mapped lease detach retires exactly once ... OK
+Test concurrent process cleanup runs once ... OK
+Created root directory: tmp/test-clone-vm-failure-root
+Test failed CLONE_VM construction preserves source memory ... OK
+Test process publication is final ... OK
+Test child visibility mutex binds once ... OK
+Test Windows no-throw code write flushes instruction cache ... OK
+Created root directory: tmp/test-mapped-record-allocation-failure-root
+Test mapped record allocation failure containment ... OK
+Test BHashTable rehash failure preserves entries ... OK
+Test mapped-file page load retries after mutation ... OK
+Test mmap cache acquisition does not hold guest memory lock ... OK
+Test native heap small free queue failure is retryable ... OK
+Test cached positioned read uses checked offset and seek ... OK
+Created root directory: tmp/test-ftruncate-backend-boundaries-root
+Test ftruncate backend length boundaries ... OK
+Created root directory: tmp/test-private-map-pread-root
+Test private mapped write does not change pread ... OK
+Created root directory: tmp/test-mapped-memfd-root
+Test memfd pwrite updates resident shared mapping ... OK
+Created root directory: tmp/test-memfd-pwrite-boundary-root
+Test memfd pwrite rejects unrepresentable offset ... OK
+Created root directory: tmp/test-process-vm-map-root
+Test process_vm_readv uses remote file mapping context ... OK
+Created root directory: tmp/test-read-directory-root
+Test read on directory returns EISDIR ... OK
+Created root directory: tmp/test-file-times-root
+Test utimensat preserves access time in stat ... OK
+Created root directory: tmp/test-file-futimens-root
+Test futimens preserves access time in fstat ... OK
+Created root directory: tmp/test-file-futimens-sign-extended-root
+Test futimens time64 sign-extended seconds in fstat ... OK
+Created root directory: tmp/test-directory-reparse-sidecar-root
+Test directory reparse sidecar replacement after recreate ... OK
+Created root directory: tmp/test-dot-dot-after-dot-root
+Test ./.. resolves to parent directory ... OK
+Created root directory: tmp/test-linux-path-resolution-root
+Test Linux pathname resolution semantics ... OK
+Created root directory: tmp/test-utf8-native-file-name-root
+Test UTF-8 file names survive native filesystem reload ... OK
+Created root directory: tmp/test-long-native-file-path-root
+Test native file paths beyond MAX_PATH ... OK
+Created root directory: tmp/test-trailing-dot-file-name-root
+Test trailing-dot file names can be unlinked ... OK
+Created root directory: tmp/test-directory-opaque-position-root
+Test directory seek can store opaque position ... OK
+Created root directory: tmp/test-inotify-directory-create-root
+Test inotify reports child directory create ... OK
+Created root directory: tmp/test-inotify-file-create-root
+Test inotify reports child file create ... OK
+Created root directory: tmp/test-inotify-file-rename-root
+Test inotify reports file rename pair ... OK
+Created root directory: tmp/test-inotify-renameat-root
+Test inotify reports renameat pair ... OK
+Created root directory: tmp/test-inotify-fchmod-attrib-root
+Test inotify reports fchmod attributes ... OK
+Created root directory: tmp/test-inotify-file-write-modify-root
+Test inotify reports file write modification ... OK
+Created root directory: tmp/test-inotify-cross-directory-move-root
+Test inotify reports cross-directory move sides ... OK
+Created root directory: tmp/test-inotify-link-create-root
+Test inotify reports hard-link creation ... OK
+Created root directory: tmp/test-inotify-unlinkat-delete-root
+Test inotify reports unlinkat deletion ... OK
+Created root directory: tmp/test-inotify-symlink-watch-root
+Test inotify follows watched symlink target ... OK
+Created root directory: tmp/test-inotify-directory-delete-root
+Test inotify poll reports child directory delete ... OK
+Created root directory: tmp/test-inotify-async-sigio-root
+Test inotify async signals SIGIO on delete ... OK
+Test startup args Wine DLL overrides ... OK
+Test startup args default UTF-8 locale environment ... OK
+Command line arguments: "boxedwine" "-disableLinearMemory"
+Test startup args linear-memory option ... OK
+Command line arguments: "boxedwine" "-rel_mouse_sensitivity" "0"
+Command line arguments: "boxedwine" "-rel_mouse_sensitivity" "1"
+Command line arguments: "boxedwine" "-rel_mouse_sensitivity" "50"
+Command line arguments: "boxedwine" "-rel_mouse_sensitivity" "100"
+Command line arguments: "boxedwine" "-rel_mouse_sensitivity" "200"
+Command line arguments: "boxedwine" "-rel_mouse_sensitivity" "1000"
+Command line arguments: "boxedwine" "-rel_mouse_sensitivity" ""
+-rel_mouse_sensitivity needs a percentage from 0 to 1000 (0 means 100%)
+Command line arguments: "boxedwine" "-rel_mouse_sensitivity" "-1"
+-rel_mouse_sensitivity needs a whole-number percentage
+Command line arguments: "boxedwine" "-rel_mouse_sensitivity" "1001"
+-rel_mouse_sensitivity must be at most 1000%
+Command line arguments: "boxedwine" "-rel_mouse_sensitivity" "50.5"
+-rel_mouse_sensitivity needs a whole-number percentage
+Command line arguments: "boxedwine" "-rel_mouse_sensitivity" "abc"
+-rel_mouse_sensitivity needs a whole-number percentage
+Command line arguments: "boxedwine" "-rel_mouse_sensitivity" "50percent"
+-rel_mouse_sensitivity needs a percentage from 0 to 1000 (0 means 100%)
+Command line arguments: "boxedwine" "-rel_mouse_sensitivity" "4294967296"
+-rel_mouse_sensitivity needs a percentage from 0 to 1000 (0 means 100%)
+Command line arguments: "boxedwine" "-rel_mouse_sensitivity"
+-rel_mouse_sensitivity needs a percentage from 0 to 1000 (0 means 100%)
+Test startup args mouse sensitivity ... OK
+Command line arguments: "boxedwine" "-safe-memory" "/bin/wine" "game.exe"
+Command line arguments: "boxedwine" "/bin/wine" "game.exe" "-safe-memory"
+Test startup args safe-memory option ... OK
+Command line arguments: "boxedwine" "-localServer" "8123"
+Test startup args automation availability ... OK
+Test captured mouse sensitivity and recentering ... OK
+Test unmapped shared futex returns EFAULT ... OK
+Test Unix socket POLLOUT poll cleanup removes peer condition ... OK
+Test Unix socket stream sendmsg payload can be read ... OK
+Test Unix socket writev invalid second iov after zero-length first returns EFAULT ... OK
+Test Unix socket writev invalid second iov does not partially write first ... OK
+Test Unix socket pending connections only make listeners readable ... OK
+Test soft ring buffer concurrent writers preserve data ... OK
+Test poll registration can signal parent condition ... OK
+Test native socket SO_OOBINLINE can be read back ... OK
+Test native socket recvmsg receives OOB data ... OK
+Test native socket nonblocking connect completion ... OK
+Test native socket blocking connect does not block zero-timeout poll ... OK
+Test native datagram socket poll does not report hangup ... OK
+Test native datagram recvmsg peek scatters once ... OK
+Test native datagram recvmsg scatters one message ... OK
+Test native datagram recvmsg reports truncation ... OK
+Test native stream zero-iov recvmsg does not consume data ... OK
+Test native socket bind unavailable address returns EADDRNOTAVAIL ... OK
+Test guest write preserves partial progress ... OK
+Created root directory: tmp/test-readonly-create-zip-root
+Test read-only create preserves ZIP file contents ... OK
+Created root directory: tmp/test-zip-random-access-root
+Test ZIP random access and handle lifetime ... OK
+Created root directory: tmp/test-zip-entry-times-root
+Test ZIP entry times are UTC ... OK
+DiscImage: /tmp/boxedwine-discimage-test/mode1.bin is a raw image of 2352 byte mode 1 sectors
+DiscImage: /tmp/boxedwine-discimage-test/mode2.bin is a raw image of 2352 byte mode 2 sectors
+DiscImage: /tmp/boxedwine-discimage-test/mode2336.bin is a raw image of 2336 byte mode 2 sectors
+DiscImage: reading /tmp/boxedwine-discimage-test/game.bin through /tmp/boxedwine-discimage-test/game.cue
+DiscImage: /tmp/boxedwine-discimage-test/game.cue has 2 track(s) and 30 sectors
+DiscImage: reading /tmp/boxedwine-discimage-test/GAME.BIN through /tmp/boxedwine-discimage-test/GAME.CUE
+DiscImage: /tmp/boxedwine-discimage-test/GAME.CUE has 2 track(s) and 30 sectors
+Test disc image layouts and CUE sheets beside BINs ... OK
+FsIso: mounting tmp/test-cdrom-root/first.iso at /mnt/cdrom (ISO 9660, 23 sectors)
+CD-ROM: inserted disc 1: tmp/test-cdrom-root/first.iso
+CD-ROM: ejected disc 1
+FsIso: mounting tmp/test-cdrom-root/second.iso at /mnt/cdrom (ISO 9660, 23 sectors)
+CD-ROM: inserted disc 2: tmp/test-cdrom-root/second.iso
+FsIso: mounting tmp/test-cdrom-root/invalid.iso at /mnt/cdrom (ISO 9660, 23 sectors)
+FsIso: invalid directory in tmp/test-cdrom-root/invalid.iso
+DiscImage: could not open tmp/test-cdrom-root/missing.iso
+FsIso: mounting tmp/test-cdrom-root/first.iso at /mnt/cdrom (ISO 9660, 23 sectors)
+CD-ROM: inserted disc 2: tmp/test-cdrom-root/first.iso
+CD-ROM: ejected disc 2
+FsIso: mounting tmp/test-cdrom-root/second.iso at /mnt/cdrom (ISO 9660, 23 sectors)
+CD-ROM: inserted disc 1: tmp/test-cdrom-root/second.iso
+FsIso: mounting tmp/test-cdrom-root/second.iso at /mnt/cdrom (ISO 9660, 23 sectors)
+CD-ROM: inserted disc 1: tmp/test-cdrom-root/second.iso
+CD-ROM: ejected disc 1
+Test ISO file types, seeks and disc changes ... OK
+FsIso: mounted UDF volume BOXEDWINE_UDF (4 entries)
+CD-ROM: inserted disc 1: tmp/test-cdrom-root/udf.iso
+FsIso: mounting tmp/test-cdrom-root/replacement.iso at /mnt/cdrom (ISO 9660, 23 sectors)
+CD-ROM: inserted disc 2: tmp/test-cdrom-root/replacement.iso
+CD-ROM: ejected disc 2
+FsIso: mounted UDF volume BOXEDWINE_UDF (4 entries)
+CD-ROM: inserted disc 1: tmp/test-cdrom-root/udf.iso
+FsIso: mounting tmp/test-cdrom-root/replacement.iso at /mnt/cdrom (ISO 9660, 23 sectors)
+CD-ROM: inserted disc 2: tmp/test-cdrom-root/replacement.iso
+CD-ROM: ejected disc 2
+Test UDF mounts, Unicode and disc changes ... OK
+FsIso: mounted UDF volume BOXEDWINE_UDF (4 entries)
+CD-ROM: inserted disc 1: tmp/test-cdrom-root/allocation.iso
+CD-ROM: ejected disc 1
+FsIso: mounted UDF volume BOXEDWINE_UDF (4 entries)
+CD-ROM: inserted disc 1: tmp/test-cdrom-root/allocation.iso
+CD-ROM: ejected disc 1
+FsIso: mounted UDF volume BOXEDWINE_UDF (4 entries)
+CD-ROM: inserted disc 1: tmp/test-cdrom-root/allocation.iso
+CD-ROM: ejected disc 1
+Test UDF fragmented, inline and large files ... OK
+FsIso: mounted UDF volume BOXEDWINE_UDF (4 entries)
+CD-ROM: inserted disc 1: tmp/test-cdrom-root/good.iso
+udfread ERROR: read metadata from lba 259 failed
+udfread ERROR: reading file entry failed
+udfread ERROR: error reading directory file entry
+udfread ERROR: error reading root directory
+FsIso: invalid or unsupported UDF filesystem: tmp/test-cdrom-root/bad.iso
+ecma: invalid file entry
+udfread ERROR: error reading file entry for FILE.TXT
+FsIso: invalid or unsupported UDF filesystem: tmp/test-cdrom-root/bad.iso
+udfread ERROR: error reading root directory
+FsIso: invalid or unsupported UDF filesystem: tmp/test-cdrom-root/bad.iso
+FsIso: invalid or unsupported UDF filesystem: tmp/test-cdrom-root/bad.iso
+udfread ERROR: reading file entry failed
+udfread ERROR: error reading directory file entry
+udfread ERROR: error reading root directory
+FsIso: invalid or unsupported UDF filesystem: tmp/test-cdrom-root/bad.iso
+FsIso: invalid or unsupported UDF filesystem: tmp/test-cdrom-root/bad.iso
+udfread ERROR: error reading file entry for FILE.TXT
+FsIso: invalid or unsupported UDF filesystem: tmp/test-cdrom-root/bad.iso
+udfread ERROR: failed reading Volume Descriptor Sequence
+FsIso: invalid or unsupported UDF filesystem: tmp/test-cdrom-root/bad.iso
+CD-ROM: ejected disc 1
+Test malformed UDF image rejection ... OK
+DiscImage: tmp/test-cdrom-root/session.cue has 2 track(s) and 883 sectors
+FsIso: mounted UDF volume BOXEDWINE_UDF (4 entries)
+CD-ROM: inserted disc 1: tmp/test-cdrom-root/session.cue
+CD-ROM: ejected disc 1
+DiscImage: tmp/test-cdrom-root/session.cue has 2 track(s) and 883 sectors
+FsIso: mounted UDF volume BOXEDWINE_UDF (4 entries)
+CD-ROM: inserted disc 1: tmp/test-cdrom-root/session.cue
+CD-ROM: ejected disc 1
+DiscImage: tmp/test-cdrom-root/session.cue has 2 track(s) and 883 sectors
+FsIso: mounted UDF volume BOXEDWINE_UDF (4 entries)
+CD-ROM: inserted disc 1: tmp/test-cdrom-root/session.cue
+CD-ROM: ejected disc 1
+Test UDF data-session offsets and backup anchors ... OK
+FsIso: mounting tmp/test-cdrom-root/malformed.iso at /mnt/cdrom (ISO 9660, 23 sectors)
+FsIso: invalid directory in tmp/test-cdrom-root/malformed.iso
+FsIso: mounting tmp/test-cdrom-root/malformed.iso at /mnt/cdrom (ISO 9660, 23 sectors)
+FsIso: invalid directory in tmp/test-cdrom-root/malformed.iso
+FsIso: mounting tmp/test-cdrom-root/malformed.iso at /mnt/cdrom (ISO 9660, 23 sectors)
+FsIso: invalid directory in tmp/test-cdrom-root/malformed.iso
+FsIso: mounting tmp/test-cdrom-root/malformed.iso at /mnt/cdrom (ISO 9660, 23 sectors)
+FsIso: invalid directory in tmp/test-cdrom-root/malformed.iso
+FsIso: mounting tmp/test-cdrom-root/malformed.iso at /mnt/cdrom (ISO 9660, 23 sectors)
+FsIso: invalid directory in tmp/test-cdrom-root/malformed.iso
+FsIso: mounting tmp/test-cdrom-root/malformed.iso at /mnt/cdrom (ISO 9660, 23 sectors)
+FsIso: invalid directory in tmp/test-cdrom-root/malformed.iso
+Test malformed ISO directory rejection ... OK
+Command line arguments: "boxedwine" "-cdrom" "images/disc.cue" "e" "/bin/true"
+Test CUE command line before filesystem initialization ... OK
+Created root directory: tmp/test-statx-open-file-root
+Test statx empty path uses open file identity ... OK
+Test XInput valuator guest ABI layout ... OK
+0 tests FAILED in 891s
+exit 0
