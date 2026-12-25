@@ -66,14 +66,22 @@ async def main():
         async def lean():
             for l in (await pg.evaluate("document.getElementById('log-view').value")).splitlines():
                 if 'Lean: mem' in l and l not in seen: seen.add(l); print('   ', l[:240])
+        async def times():
+            import datetime
+            ls=(await pg.evaluate("document.getElementById('log-view').value")).splitlines()
+            def at(p):
+                for l in ls:
+                    if re.search(p,l): h,m,x=l[:12].split(':'); return int(h)*3600+int(m)*60+float(x)
+            a,b=at('Running '),at('d3d frames start')
+            print('   start to first frame:', round(b-a,1) if a and b else (a,b), 's')
         async def run():
             await pg.select_option('#exe', '/game/' + EXE); await pg.click('#run-exe')
         await opened()
         await pg.set_input_files('#zip', ZIP); await pg.wait_for_timeout(1500)
         await pg.click('#launch'); await pg.wait_for_timeout(20000)
-        await play(); await run(); await pg.wait_for_timeout(45000); mem('0-first-visit'); await lean()
+        await play(); await run(); await pg.wait_for_timeout(45000); mem('0-first-visit'); await times(); await lean()
         await opened(); await play(); mem('1-loaded'); await lean(); await run()
-        await pg.wait_for_timeout(25000); mem('2-early'); await lean()
+        await pg.wait_for_timeout(40000); mem('2-early'); await times(); await lean()
         await pg.wait_for_timeout(WARM * 1000); mem('3-steady'); await lean()
         if os.environ.get('NUDGE'):
             await pg.evaluate(NUDGE); await pg.wait_for_timeout(12000); mem('4-nudged')
