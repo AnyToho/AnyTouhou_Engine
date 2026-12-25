@@ -1,0 +1,19 @@
+0 ran []
+1 ran []
+== start 1 private MB 2667 {'files': 17, 'heap': 78, 'wasm memory/huge region': 1098, 'other anonymous': 1255, 'JIT code': 217}
+2 ran []
+3 ran []
+4 ran []
+5 ran []
+== start 5 private MB 2607 {'files': 17, 'heap': 122, 'wasm memory/huge region': 902, 'other anonymous': 1346, 'JIT code': 219}
+6 ran []
+7 ran []
+8 ran []
+9 ran []
+== start 9 private MB 1333 {'files': 17, 'heap': 161, 'wasm memory/huge region': 312, 'other anonymous': 727, 'JIT code': 114}
+10 ran []
+11 ran []
+12 ran []
+13 ran []
+== start 13 private MB 2671 {'files': 17, 'heap': 207, 'wasm memory/huge region': 527, 'other anonymous': 1699, 'JIT code': 218}
+RESULT starts ok 14 {'crash': 0, 'error': 0, 'timeout': 0}
