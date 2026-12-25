@@ -1,0 +1,150 @@
+2026-12-25T10:53:00.923Z pw:browser [pid=6223][err]    useLLInt=true   ... allows the LLINT to be used if true
+2026-12-25T10:53:00.924Z pw:browser [pid=6223][err]    bbqAllowlist=""   ... file with newline separated list of function indices to allow BBQ compilation on or, if no such file exists, the function index to allow
+2026-12-25T10:53:00.924Z pw:browser [pid=6223][err]    bytecodeRangeToDFGCompile=<null>   ... bytecode size range to allow DFG compilation on, e.g. 1:100
+2026-12-25T10:53:00.924Z pw:browser [pid=6223][err]    crashIfCantAllocateJITMemory=false
+2026-12-25T10:53:00.924Z pw:browser [pid=6223][err]    dumpBBQDisassembly=false   ... dumps disassembly of BBQ wasm code upon compilation
+2026-12-25T10:53:00.924Z pw:browser [pid=6223][err]    dumpGeneratedWasmBytecodes=false
+2026-12-25T10:53:00.924Z pw:browser [pid=6223][err]    dumpOMGDisassembly=false   ... dumps disassembly of OMG wasm code upon compilation
+2026-12-25T10:53:00.924Z pw:browser [pid=6223][err]    dumpWasmDisassembly=false   ... dumps disassembly of all wasm code upon compilation
+2026-12-25T10:53:00.924Z pw:browser [pid=6223][err]    dumpWasmSourceFileName=""   ... log every wasm module validation, and dump source bytes to <filename>.0.wasm, <filename>.1.wasm, etc...
+2026-12-25T10:53:00.924Z pw:browser [pid=6223][err]    initialRepatchBufferingCountdown=6
+2026-12-25T10:53:00.924Z pw:browser [pid=6223][err]    jitMemoryReservationSize=0   ... Set this number to change the executable allocation size in ExecutableAllocatorFixedVMPool. (In bytes.)
+2026-12-25T10:53:00.924Z pw:browser [pid=6223][err]    logCompilationChanges=false
+2026-12-25T10:53:00.924Z pw:browser [pid=6223][err]    omgAllowlist=""   ... file with newline separated list of function indices to allow OMG compilation on or, if no such file exists, the function index to allow
+2026-12-25T10:53:00.924Z pw:browser [pid=6223][err]    repatchBufferingCountdown=6
+2026-12-25T10:53:00.924Z pw:browser [pid=6223][err]    useWasmJIT=true   ... allows wasm to use JIT and thunks if true
+2026-12-25T10:53:00.924Z pw:browser [pid=6223][err]    validateDoesGC=false
+2026-12-25T10:53:00.924Z pw:browser [pid=6223][err]    wasmOMGFunctionsToDump=""   ... file with newline separated list of function indices to dump IR/disassembly for, if no such file exists, the function index itself
+2026-12-25T10:53:00.925Z pw:browser [pid=6223][err]    reportDFGCompileTimes=false   ... dumps JS function signature and the time it took to DFG and FTL compile
+2026-12-25T10:53:00.926Z pw:browser [pid=6223][err]    concurrentGCMaxHeadroom=1.5
+2026-12-25T10:53:00.926Z pw:browser [pid=6223][err]    concurrentGCPeriodMS=2
+2026-12-25T10:53:00.926Z pw:browser [pid=6223][err]    criticalGCMemoryThreshold=0.8   ... percent memory in use the GC considers critical.  The collector is much more aggressive above this threshold
+2026-12-25T10:53:00.926Z pw:browser [pid=6223][err]    customFullGCCallbackBailThreshold=-1   ... percent of memory paged out before we bail out of timer based Full GCs. -1.0 means use (maxHeapGrowthFactor - 1)
+2026-12-25T10:53:00.926Z pw:browser [pid=6223][err]    gcIncrementBytes=10000
+2026-12-25T10:53:00.926Z pw:browser [pid=6223][err]    gcIncrementMaxBytes=100000
+2026-12-25T10:53:00.926Z pw:browser [pid=6223][err]    gcIncrementScale=0
+2026-12-25T10:53:00.926Z pw:browser [pid=6223][err]    gcPauseScale=0.3
+2026-12-25T10:53:00.926Z pw:browser [pid=6223][err]    maxPolymorphicCallVariantListSizeForWasmToJS=5
+2026-12-25T10:53:00.926Z pw:browser [pid=6223][err]    maximumInliningCallerBytecodeCost=10000
+2026-12-25T10:53:00.926Z pw:browser [pid=6223][err]    minimumGCPauseMS=0.3
+2026-12-25T10:53:00.926Z pw:browser [pid=6223][err]    numberOfDFGCompilerThreads=2
+2026-12-25T10:53:00.926Z pw:browser [pid=6223][err]    numberOfWasmCompilerThreads=3
+2026-12-25T10:53:00.926Z pw:browser [pid=6223][err]    priorityDeltaOfDFGCompilerThreads=0
+2026-12-25T10:53:00.926Z pw:browser [pid=6223][err]    priorityDeltaOfWasmCompilerThreads=0
+2026-12-25T10:53:00.926Z pw:browser [pid=6223][err]    useConcurrentGC=true
+2026-12-25T10:53:00.926Z pw:browser [pid=6223][err]    useGenerationalGC=true
+2026-12-25T10:53:00.927Z pw:browser [pid=6223][err]    forceDidDeferGCWork=false   ... If true, we will force all DeferGC destructions to perform a GC.
+2026-12-25T10:53:00.927Z pw:browser [pid=6223][err]    forceGCSlowPaths=false   ... If true, we will force all JIT fast allocations down their slow paths.
+2026-12-25T10:53:00.927Z pw:browser [pid=6223][err]    gcAtEnd=false   ... If true, the jsc CLI will do a GC before exiting
+2026-12-25T10:53:00.927Z pw:browser [pid=6223][err]    gcMaxHeapSize=0
+2026-12-25T10:53:00.927Z pw:browser [pid=6223][err]    logGC=0   ... debugging option to log GC activity (0 = None, 1 = Basic, 2 = Verbose)
+2026-12-25T10:53:00.927Z pw:browser [pid=6223][err]    maximumWasmCalleeSizeForInlining=200   ... Maximum wasm size in bytes to consider inlining a wasm function.
+2026-12-25T10:53:00.927Z pw:browser [pid=6223][err]    maximumWasmCallerSizeForInlining=10000   ... Maximum wasm size in bytes for the caller of an inlined function.
+2026-12-25T10:53:00.927Z pw:browser [pid=6223][err]    maximumWasmDepthForInlining=8   ... Maximum inlining depth to consider inlining a wasm function.
+2026-12-25T10:53:00.927Z pw:browser [pid=6223][err]    numberOfGCCyclesToRecordForVerification=3
+2026-12-25T10:53:00.927Z pw:browser [pid=6223][err]    numberOfGCMarkers=4
+2026-12-25T10:53:00.927Z pw:browser [pid=6223][err]    recordGCPauseTimes=false
+2026-12-25T10:53:00.927Z pw:browser [pid=6223][err]    slowPathAllocsBetweenGCs=0   ... force a GC on every Nth slow path alloc, where N is specified by this option
+2026-12-25T10:53:00.927Z pw:browser [pid=6223][err]    sweepSynchronously=false   ... debugging option to sweep all dead objects synchronously at GC end before resuming mutator
+2026-12-25T10:53:00.927Z pw:browser [pid=6223][err]    useGC=true
+2026-12-25T10:53:00.927Z pw:browser [pid=6223][err]    useGlobalGC=false
+2026-12-25T10:53:00.927Z pw:browser [pid=6223][err]    useParallelMarkingConstraintSolver=true
+2026-12-25T10:53:00.927Z pw:browser [pid=6223][err]    validateDFGClobberize=false   ... Emits code in the DFG/FTL to validate the Clobberize phase
+2026-12-25T10:53:00.927Z pw:browser [pid=6223][err]    verboseVerifyGC=false
+2026-12-25T10:53:00.927Z pw:browser [pid=6223][err]    verifyGC=false
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    crashIfWasmCantFastMemory=false   ... If true, we will crash if we can't obtain fast memory for wasm.
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    crashOnFailedWasmValidate=false   ... If true, we will crash if we can't validate a wasm module instead of throwing an exception.
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    failToCompileWasmCode=false   ... If true, no Wasm::Plan will sucessfully compile a function.
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    logWasmMemory=false
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    maxNumWasmFastMemories=8
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    maximumOMGCandidateCost=40000
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    omgTierUpCounterIncrementForEntry=15   ... The amount the tier up counter is incremented on each function entry.
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    omgTierUpCounterIncrementForLoop=1   ... The amount the tier up counter is incremented on each loop backedge.
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    prototypeHitCountForLLIntCaching=2   ... Number of prototype property hits before caching a prototype in the LLInt. A count of 0 means never cache.
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    thresholdForBBQOptimizeAfterWarmUp=150   ... The count before we tier up a function to BBQ.
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    thresholdForBBQOptimizeSoon=50
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    thresholdForOMGOptimizeAfterWarmUp=50000   ... The count before we tier up a function to OMG.
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    thresholdForOMGOptimizeSoon=500
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    useBBQJIT=true   ... allows the BBQ JIT to be used if true
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    useBBQTierUpChecks=true   ... Enables tier up checks for our BBQ code.
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    useWasm=true   ... Expose the Wasm global object.
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    useWasmFastMemory=true   ... If true, we will try to use a 32-bit address space with a signal handler to bounds check wasm memory.
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    useWasmLLInt=true
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    useWasmOSR=true
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    verboseBBQJITAllocation=false   ... Logs extra information about register allocation during BBQ JIT
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    verboseBBQJITInstructions=false   ... Logs instruction information during BBQ JIT
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    wasmFastMemoryRedzonePages=128   ... Wasm fast memories use 4GiB virtual allocations, plus a redzone (counted as multiple of 64KiB Wasm pages) at the end to catch reg+imm accesses which exceed 32-bit, anything beyond the redzone is explicitly bounds-checked
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    wasmOMGOptimizationLevel=2   ... B3 Optimization level for OMG Web Assembly module compilations.
+2026-12-25T10:53:00.928Z pw:browser [pid=6223][err]    wasmPartialCompileLimit=5000   ... Limit on the number of bytes a Wasm::Plan::compile should attempt before checking for other work.
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    dumpJITMemoryFlushInterval=10   ... Maximum time in between flushes of the JIT memory dump in seconds.
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    dumpJITMemoryPath=""
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    dumpWasmOpcodeStatistics=false
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    dumpWasmWarnings=false
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    forceOSRExitToLLInt=false   ... If true, we always exit to the LLInt. If false, we exit to whatever is most convenient.
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    freeRetiredWasmCode=true   ... free BBQ/OMG-OSR wasm code once it's no longer reachable.
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    getByValICMaxNumberOfIdentifiers=4   ... Number of identifiers we see in the LLInt that could cause us to bail on generating an IC for get_by_val.
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    useEagerWasmModuleHashing=false   ... Unnamed Wasm modules are identified in backtraces through their hash, if available.
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    useLLIntICs=true   ... Use property and call ICs in LLInt code.
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    useOMGInlining=true   ... Use OMG inlining
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    useOMGJIT=true   ... allows the OMG JIT to be used if true
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    useWasmFaultSignalHandler=true
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    useWasmGC=true   ... Allow gc types from the wasm gc proposal.
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    useWasmIPInt=false   ... Use the in-place interpereter for WASM instead of LLInt.
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    useWasmIPIntEpilogueOSR=true   ... Allow IPInt to tier up during function epilogues
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    useWasmIPIntLoopOSR=true   ... Allow IPInt to tier up during loop iterations
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    useWasmIPIntPrologueOSR=true   ... Allow IPInt to tier up during function prologues
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    useWasmLLIntEpilogueOSR=true   ... allows epilogue OSR from wasm LLInt if true
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    useWasmLLIntLoopOSR=true   ... allows loop OSR from wasm LLInt if true
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    useWasmLLIntPrologueOSR=true   ... allows prologue OSR from wasm LLInt if true
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    useWasmRelaxedSIMD=false   ... Allow the relaxed simd instructions and types from the wasm relaxed simd spec.
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    useWasmSIMD=true   ... Allow the new simd instructions and types from the wasm simd spec.
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    useWasmTailCalls=true   ... Allow the new instructions from the wasm tail calls spec.
+2026-12-25T10:53:00.929Z pw:browser [pid=6223][err]    wasmFunctionIndexRangeToCompile=<null>   ... wasm function index range to allow compilation on, e.g. 1:100
+2026-12-25T10:53:00.992Z pw:browser [pid=6223][err]    useLLInt=true   ... allows the LLINT to be used if true
+2026-12-25T10:53:00.992Z pw:browser [pid=6223][err]    useWasmJIT=true   ... allows wasm to use JIT and thunks if true
+2026-12-25T10:53:00.993Z pw:browser [pid=6223][err]    bbqAllowlist=""   ... file with newline separated list of function indices to allow BBQ compilation on or, if no such file exists, the function index to allow
+2026-12-25T10:53:00.993Z pw:browser [pid=6223][err]    bytecodeRangeToDFGCompile=<null>   ... bytecode size range to allow DFG compilation on, e.g. 1:100
+2026-12-25T10:53:00.993Z pw:browser [pid=6223][err]    crashIfCantAllocateJITMemory=false
+2026-12-25T10:53:00.993Z pw:browser [pid=6223][err]    dumpBBQDisassembly=false   ... dumps disassembly of BBQ wasm code upon compilation
+2026-12-25T10:53:00.993Z pw:browser [pid=6223][err]    dumpGeneratedWasmBytecodes=false
+2026-12-25T10:53:00.993Z pw:browser [pid=6223][err]    dumpOMGDisassembly=false   ... dumps disassembly of OMG wasm code upon compilation
+2026-12-25T10:53:00.993Z pw:browser [pid=6223][err]    dumpWasmDisassembly=false   ... dumps disassembly of all wasm code upon compilation
+2026-12-25T10:53:00.993Z pw:browser [pid=6223][err]    dumpWasmSourceFileName=""   ... log every wasm module validation, and dump source bytes to <filename>.0.wasm, <filename>.1.wasm, etc...
+2026-12-25T10:53:00.993Z pw:browser [pid=6223][err]    initialRepatchBufferingCountdown=6
+2026-12-25T10:53:00.993Z pw:browser [pid=6223][err]    jitMemoryReservationSize=0   ... Set this number to change the executable allocation size in ExecutableAllocatorFixedVMPool. (In bytes.)
+2026-12-25T10:53:00.993Z pw:browser [pid=6223][err]    omgAllowlist=""   ... file with newline separated list of function indices to allow OMG compilation on or, if no such file exists, the function index to allow
+2026-12-25T10:53:00.993Z pw:browser [pid=6223][err]    repatchBufferingCountdown=6
+2026-12-25T10:53:00.993Z pw:browser [pid=6223][err]    wasmOMGFunctionsToDump=""   ... file with newline separated list of function indices to dump IR/disassembly for, if no such file exists, the function index itself
+2026-12-25T10:53:00.994Z pw:browser [pid=6223][err]    criticalGCMemoryThreshold=0.8   ... percent memory in use the GC considers critical.  The collector is much more aggressive above this threshold
+2026-12-25T10:53:00.994Z pw:browser [pid=6223][err]    customFullGCCallbackBailThreshold=-1   ... percent of memory paged out before we bail out of timer based Full GCs. -1.0 means use (maxHeapGrowthFactor - 1)
+2026-12-25T10:53:00.994Z pw:browser [pid=6223][err]    logCompilationChanges=false
+2026-12-25T10:53:00.994Z pw:browser [pid=6223][err]    reportDFGCompileTimes=false   ... dumps JS function signature and the time it took to DFG and FTL compile
+2026-12-25T10:53:00.994Z pw:browser [pid=6223][err]    useConcurrentGC=true
+2026-12-25T10:53:00.994Z pw:browser [pid=6223][err]    useGenerationalGC=true
+2026-12-25T10:53:00.994Z pw:browser [pid=6223][err]    validateDoesGC=false
+2026-12-25T10:53:00.995Z pw:browser [pid=6223][err]    concurrentGCMaxHeadroom=1.5
+2026-12-25T10:53:00.995Z pw:browser [pid=6223][err]    concurrentGCPeriodMS=2
+2026-12-25T10:53:00.995Z pw:browser [pid=6223][err]    gcIncrementBytes=10000
+2026-12-25T10:53:00.995Z pw:browser [pid=6223][err]    gcIncrementMaxBytes=100000
+2026-12-25T10:53:00.995Z pw:browser [pid=6223][err]    gcIncrementScale=0
+2026-12-25T10:53:00.995Z pw:browser [pid=6223][err]    gcPauseScale=0.3
+2026-12-25T10:53:00.995Z pw:browser [pid=6223][err]    minimumGCPauseMS=0.3
+2026-12-25T10:53:00.996Z pw:browser [pid=6223][err]    maxPolymorphicCallVariantListSizeForWasmToJS=5
+2026-12-25T10:53:00.997Z pw:browser [pid=6223][err]    maximumInliningCallerBytecodeCost=10000
+2026-12-25T10:53:00.997Z pw:browser [pid=6223][err]    maximumWasmCalleeSizeForInlining=200   ... Maximum wasm size in bytes to consider inlining a wasm function.
+2026-12-25T10:53:00.997Z pw:browser [pid=6223][err]    maximumWasmCallerSizeForInlining=10000   ... Maximum wasm size in bytes for the caller of an inlined function.
+2026-12-25T10:53:00.997Z pw:browser [pid=6223][err]    maximumWasmDepthForInlining=8   ... Maximum inlining depth to consider inlining a wasm function.
+2026-12-25T10:53:00.997Z pw:browser [pid=6223][err]    numberOfDFGCompilerThreads=2
+2026-12-25T10:53:00.997Z pw:browser [pid=6223][err]    numberOfWasmCompilerThreads=3
+2026-12-25T10:53:00.997Z pw:browser [pid=6223][err]    priorityDeltaOfDFGCompilerThreads=0
+2026-12-25T10:53:00.997Z pw:browser [pid=6223][err]    priorityDeltaOfWasmCompilerThreads=0
+2026-12-25T10:53:00.998Z pw:browser [pid=6223][err]    numberOfGCMarkers=4
+2026-12-25T10:53:00.998Z pw:browser [pid=6223][err]    slowPathAllocsBetweenGCs=0   ... force a GC on every Nth slow path alloc, where N is specified by this option
+2026-12-25T10:53:00.998Z pw:browser [pid=6223][err]    sweepSynchronously=false   ... debugging option to sweep all dead objects synchronously at GC end before resuming mutator
+2026-12-25T10:53:00.998Z pw:browser [pid=6223][err]    useParallelMarkingConstraintSolver=true
+2026-12-25T10:53:00.999Z pw:browser [pid=6223][err]    forceDidDeferGCWork=false   ... If true, we will force all DeferGC destructions to perform a GC.
+2026-12-25T10:53:00.999Z pw:browser [pid=6223][err]    forceGCSlowPaths=false   ... If true, we will force all JIT fast allocations down their slow paths.
+2026-12-25T10:53:00.999Z pw:browser [pid=6223][err]    gcAtEnd=false   ... If true, the jsc CLI will do a GC before exiting
+2026-12-25T10:53:00.999Z pw:browser [pid=6223][err]    gcMaxHeapSize=0
+2026-12-25T10:53:00.999Z pw:browser [pid=6223][err]    logGC=0   ... debugging option to log GC activity (0 = None, 1 = Basic, 2 = Verbose)
+2026-12-25T10:53:00.999Z pw:browser [pid=6223][err]    numberOfGCCyclesToRecordForVerification=3
