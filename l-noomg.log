@@ -1,0 +1,600 @@
+11:18:23.595 [engine] [?25h[?25l[d3d8wrap]+ 35-50 0.5 51-100 0.2 >100 0.0 | longest frame ms=60
+11:18:23.596 [engine] [?25h[?25l[d3d8wrap] draws/frame=420.0 (DP 310.0 DIP 0.0 DPUP 110.0 DIPUP 0.0)
+11:18:23.597 [engine] [?25h[?25l[d3d8wrap]+ prims/draw=0.0 verts/frame=0.0 UPbytes/frame=0.0 types/frame list=0.
+11:18:23.597 [engine] [?25h[?25l[d3d8wrap]+ strip=0.0 fan=0.0 line/pt=0.0
+11:18:23.598 [engine] [?25h[?25l[d3d8wrap] runs/frame state-identical=0.0 mergeable=0.0
+11:18:23.599 [engine] [?25h[?25l[d3d8wrap]+ avg-merge-run=144900.0 UPcontiguous/frame=0.0
+11:18:23.601 [engine] [?25h[?25l[d3d8wrap] merge-run lengths (runs/frame:draws/frame) 1=0.0:0.0
+11:18:23.601 [engine] [?25h[?25l[d3d8wrap]+ 2=0.0:0.0 3-4=0.0:0.0 5-8=0.0:0.0 9-16=0.0:0.0 17-32=0.0:0.0
+11:18:23.602 [engine] [?25h[?25l[d3d8wrap]+ 33-64=0.0:0.0 65+=0.0:0.0
+11:18:23.604 [engine] [?25h[?25l[d3d8wrap] run-breaks/frame (any|alone)
+11:18:23.606 [engine] [?25h[?25l[d3d8wrap] render-state changes/frame (id:n)
+11:18:23.607 [engine] [?25h[?25l[d3d8wrap] texture-stage changes/frame (stage.type:n)
+11:18:23.608 [engine] [?25h[?25l[d3d8wrap] texture switches between draws/frame=0.0
+11:18:23.609 [engine] [?25h[?25l[d3d8wrap] calls/frame(redundant) SRS=81.7(5.0) SetTexture=7.0(0.0)
+11:18:23.610 [engine] [?25h[?25l[d3d8wrap]+ TSS=0.0(0.0) Xform=355.0(1.0) Viewport=0.0(0.0) VS=14.0(0.0) PS=0.0
+11:18:23.610 [engine] [?25h[?25l[d3d8wrap]+ VSconst=0.0(0.0) PSconst=0.0 Stream=7.0(0.0) Indices=0.0(0.0) Mat=0.
+11:18:23.613 [engine] [?25h[?25l[d3d8wrap]+ Light=0.0 LightEn=0.0
+11:18:23.619 [engine] [?25h[?25l[d3d8wrap] other/frame Clear=1.0 Begin=1.0 RT=0.0
+11:18:23.627 [engine] [?25h[?25l[d3d8wrap]+ CopyRects/UpdateTex=0.0 VBlock=0.0 IBlock=0.0 lockedBytes=0.0
+11:18:23.629 [engine] [?25h[?25l[d3d8wrap]+ wholeBufLocks=0.0 discard=0.0 nooverwrite=0.0 readonly=0.0
+11:18:23.629 [engine] [?25h[?25l[d3d8wrap]+ CreateVB/IB(window)=0/0
+11:18:23.630 [engine] [?25h[?25l[d3d8wrap] merge: issued draws/frame=14.0 batched/frame=420.0 (3D
+11:18:23.631 [engine] [?25h[?25l[d3d8wrap]+ 310.0) promoted batches/frame=12.9 deferred sets/frame=419.5 single 
+11:18:23.631 [engine] 3D
+11:18:23.631 [engine] [?25h[?25l[d3d8wrap]+ replays/frame=0.0 flushes/frame state=13.0 otherdraw=0.0 full=0.0
+11:18:23.632 [engine] [?25h[?25l[d3d8wrap]+ frame=1.0 othercall=0.0 lock=0.0 stride=0.0 kind=0.0
+11:18:23.634 [engine] [?25h[?25l[d3d8wrap] merge: DrawPrimitive not batched/frame novb=0.0 fvf=0.0
+11:18:23.634 [engine] [?25h[?25l[d3d8wrap]+ state=0.0 xform=0.0 range=0.0 type=0.0
+11:18:23.635 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=68.2 on=0% draws/frame=420.0
+11:18:23.636 [engine] [?25h[?25l[d3d8wrap] adaptive: switches game=13.0 sent=13.0 moved=0.0 barriers=0.0
+11:18:24.808 [engine] [?25h[?25l[bench] t=42s fps=69.8 frame_ms_avg=14.05 frame_ms_max=67.0
+11:18:26.314 [jit] new code in the last 5 s: 7 blocks were not in the cache and had to be translated live (up to 5 within one second); 11 came from the cache
+11:18:26.812 [engine] [?25h[?25l[bench] t=44s fps=70.3 frame_ms_avg=13.94 frame_ms_max=44.0
+11:18:27.426 [memory] added up 583 MB (highest 631 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB | game files 0.0 MB | other files 0.1 MB | Wine image 0.0 MB of 96 MB in memory (1 reads waited for, 4 ms, slowest 4 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time) | JIT code 35 MB in 430 groups (7000 blocks) | JIT cache code 36 MB (108 of 129 groups in use)
+11:18:28.647 [engine] [?25h[?25l[d3d8wrap] window 5.0s frames=345 fps=68.8 mode=merge dropped=0
+11:18:28.649 [engine] [?25h[?25l[d3d8wrap] frame time % of frames: <=17ms 96.2 18-25 2.3 26-34 0.0
+11:18:28.650 [engine] [?25h[?25l[d3d8wrap]+ 35-50 1.1 51-100 0.2 >100 0.0 | longest frame ms=66
+11:18:28.651 [engine] [?25h[?25l[d3d8wrap] draws/frame=420.0 (DP 310.0 DIP 0.0 DPUP 110.0 DIPUP 0.0)
+11:18:28.651 [engine] [?25h[?25l[d3d8wrap]+ prims/draw=0.0 verts/frame=0.0 UPbytes/frame=0.0 types/frame list=0.
+11:18:28.652 [engine] [?25h[?25l[d3d8wrap]+ strip=0.0 fan=0.0 line/pt=0.0
+11:18:28.653 [engine] [?25h[?25l[d3d8wrap] runs/frame state-identical=0.0 mergeable=0.0
+11:18:28.653 [engine] [?25h[?25l[d3d8wrap]+ avg-merge-run=144900.0 UPcontiguous/frame=0.0
+11:18:28.654 [engine] [?25h[?25l[d3d8wrap] merge-run lengths (runs/frame:draws/frame) 1=0.0:0.0
+11:18:28.655 [engine] [?25h[?25l[d3d8wrap]+ 2=0.0:0.0 3-4=0.0:0.0 5-8=0.0:0.0 9-16=0.0:0.0 17-32=0.0:0.0
+11:18:28.656 [engine] [?25h[?25l[d3d8wrap]+ 33-64=0.0:0.0 65+=0.0:0.0
+11:18:28.657 [engine] [?25h[?25l[d3d8wrap] run-breaks/frame (any|alone)
+11:18:28.657 [engine] [?25h[?25l[d3d8wrap] render-state changes/frame (id:n)
+11:18:28.658 [engine] [?25h[?25l[d3d8wrap] texture-stage changes/frame (stage.type:n)
+11:18:28.661 [engine] [?25h[?25l[d3d8wrap] texture switches between draws/frame=0.0
+11:18:28.662 [engine] [?25h[?25l[d3d8wrap] calls/frame(redundant) SRS=81.8(5.0) SetTexture=7.0(0.0)
+11:18:28.663 [engine] [?25h[?25l[d3d8wrap]+ TSS=0.0(0.0) Xform=355.0(1.0) Viewport=0.0(0.0) VS=14.0(0.0) PS=0.0
+11:18:28.664 [engine] [?25h[?25l[d3d8wrap]+ VSconst=0.0(0.0) PSconst=0.0 Stream=7.0(0.0) Indices=0.0(0.0) Mat=0.
+11:18:28.664 [engine] [?25h[?25l[d3d8wrap]+ Light=0.0 LightEn=0.0
+11:18:28.665 [engine] [?25h[?25l[d3d8wrap] other/frame Clear=1.0 Begin=1.0 RT=0.0
+11:18:28.665 [engine] [?25h[?25l[d3d8wrap]+ CopyRects/UpdateTex=0.0 VBlock=0.0 IBlock=0.0 lockedBytes=0.0
+11:18:28.666 [engine] [?25h[?25l[d3d8wrap]+ wholeBufLocks=0.0 discard=0.0 nooverwrite=0.0 readonly=0.0
+11:18:28.667 [engine] [?25h[?25l[d3d8wrap]+ CreateVB/IB(window)=0/0
+11:18:28.667 [engine] [?25h[?25l[d3d8wrap] merge: issued draws/frame=14.0 batched/frame=420.0 (3D
+11:18:28.668 [engine] [?25h[?25l[d3d8wrap]+ 310.0) promoted batches/frame=12.9 deferred sets/frame=419.6 single 
+11:18:28.668 [engine] 3D
+11:18:28.668 [engine] [?25h[?25l[d3d8wrap]+ replays/frame=0.0 flushes/frame state=13.0 otherdraw=0.0 full=0.0
+11:18:28.669 [engine] [?25h[?25l[d3d8wrap]+ frame=1.0 othercall=0.0 lock=0.0 stride=0.0 kind=0.0
+11:18:28.670 [engine] [?25h[?25l[d3d8wrap] merge: DrawPrimitive not batched/frame novb=0.0 fvf=0.0
+11:18:28.670 [engine] [?25h[?25l[d3d8wrap]+ state=0.0 xform=0.0 range=0.0 type=0.0
+11:18:28.671 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=68.5 on=0% draws/frame=420.0
+11:18:28.671 [engine] [?25h[?25l[d3d8wrap] adaptive: switches game=13.0 sent=13.0 moved=0.0 barriers=0.0
+11:18:28.825 [engine] [?25h[?25l[bench] t=46s fps=62.1 frame_ms_avg=15.90 frame_ms_max=49.0
+11:18:30.837 [engine] [?25h[?25l[bench] t=48s fps=61.1 frame_ms_avg=16.04 frame_ms_max=45.0
+11:18:30.911 [engine] [?25h[MIPS] count=60 raw=241 avg=269 min=241 max=301 warmAvg=270 warmSamples=41
+11:18:31.316 [jit] new code in the last 5 s: 2 blocks were not in the cache and had to be translated live (up to 2 within one second); 0 came from the cache
+11:18:32.842 [engine] [?25l[bench] t=50s fps=60.9 frame_ms_avg=16.13 frame_ms_max=48.0
+11:18:33.672 [engine] [?25h[?25l[d3d8wrap] window 5.0s frames=318 fps=63.5 mode=merge dropped=0
+11:18:33.678 [engine] [?25h[?25l[d3d8wrap] frame time % of frames: <=17ms 78.6 18-25 20.4 26-34 0.0
+11:18:33.680 [engine] [?25h[?25l[d3d8wrap]+ 35-50 0.9 51-100 0.0 >100 0.0 | longest frame ms=48
+11:18:33.681 [engine] [?25h[?25l[d3d8wrap] draws/frame=420.0 (DP 310.0 DIP 0.0 DPUP 110.0 DIPUP 0.0)
+11:18:33.682 [engine] [?25h[?25l[d3d8wrap]+ prims/draw=0.0 verts/frame=0.0 UPbytes/frame=0.0 types/frame list=0.
+11:18:33.683 [engine] [?25h[?25l[d3d8wrap]+ strip=0.0 fan=0.0 line/pt=0.0
+11:18:33.684 [engine] [?25h[?25l[d3d8wrap] runs/frame state-identical=0.0 mergeable=0.0
+11:18:33.685 [engine] [?25h[?25l[d3d8wrap]+ avg-merge-run=133560.0 UPcontiguous/frame=0.0
+11:18:33.685 [engine] [?25h[?25l[d3d8wrap] merge-run lengths (runs/frame:draws/frame) 1=0.0:0.0
+11:18:33.686 [engine] [?25h[?25l[d3d8wrap]+ 2=0.0:0.0 3-4=0.0:0.0 5-8=0.0:0.0 9-16=0.0:0.0 17-32=0.0:0.0
+11:18:33.691 [engine] [?25h[?25l[d3d8wrap]+ 33-64=0.0:0.0 65+=0.0:0.0
+11:18:33.692 [engine] [?25h[?25l[d3d8wrap] run-breaks/frame (any|alone)
+11:18:33.694 [engine] [?25h[?25l[d3d8wrap] render-state changes/frame (id:n)
+11:18:33.695 [engine] [?25h[?25l[d3d8wrap] texture-stage changes/frame (stage.type:n)
+11:18:33.695 [engine] [?25h[?25l[d3d8wrap] texture switches between draws/frame=0.0
+11:18:33.696 [engine] [?25h[?25l[d3d8wrap] calls/frame(redundant) SRS=81.9(3.1) SetTexture=7.0(0.0)
+11:18:33.697 [engine] [?25h[?25l[d3d8wrap]+ TSS=0.0(0.0) Xform=355.0(1.0) Viewport=0.0(0.0) VS=13.9(0.0) PS=0.0
+11:18:33.698 [engine] [?25h[?25l[d3d8wrap]+ VSconst=0.0(0.0) PSconst=0.0 Stream=7.0(0.0) Indices=0.0(0.0) Mat=0.
+11:18:33.698 [engine] [?25h[?25l[d3d8wrap]+ Light=0.0 LightEn=0.0
+11:18:33.699 [engine] [?25h[?25l[d3d8wrap] other/frame Clear=1.0 Begin=1.0 RT=0.0
+11:18:33.700 [engine] [?25h[?25l[d3d8wrap]+ CopyRects/UpdateTex=0.0 VBlock=0.0 IBlock=0.0 lockedBytes=0.0
+11:18:33.701 [engine] [?25h[?25l[d3d8wrap]+ wholeBufLocks=0.0 discard=0.0 nooverwrite=0.0 readonly=0.0
+11:18:33.701 [engine] [?25h[?25l[d3d8wrap]+ CreateVB/IB(window)=0/0
+11:18:33.702 [engine] [?25h[?25l[d3d8wrap] merge: issued draws/frame=13.9 batched/frame=420.0 (3D
+11:18:33.703 [engine] [?25h[?25l[d3d8wrap]+ 310.0) promoted batches/frame=13.0 deferred sets/frame=421.0 single 
+11:18:33.704 [engine] [?25h[?25l[d3d8wrap]+ replays/frame=0.0 flushes/frame state=12.9 otherdraw=0.0 full=0.0
+11:18:33.705 [engine] [?25h[?25l[d3d8wrap]+ frame=0.9 othercall=0.0 lock=0.0 stride=0.0 kind=0.0
+11:18:33.706 [engine] [?25h[?25l[d3d8wrap] merge: DrawPrimitive not batched/frame novb=0.0 fvf=0.0
+11:18:33.707 [engine] [?25h[?25l[d3d8wrap]+ state=0.0 xform=0.0 range=0.0 type=0.0
+11:18:33.708 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=63.1 on=47% draws/frame=420.0
+11:18:33.708 [engine] [?25h[?25l[d3d8wrap] adaptive: switches game=13.0 sent=12.9 moved=1.8 barriers=0.4
+11:18:34.851 [engine] [?25h[?25l[bench] t=52s fps=74.7 frame_ms_avg=13.11 frame_ms_max=53.0
+11:18:36.317 [jit] new code in the last 5 s: 13 blocks were not in the cache and had to be translated live (up to 11 within one second); 3 came from the cache
+11:18:36.861 [engine] [?25h[?25l[bench] t=54s fps=72.5 frame_ms_avg=13.51 frame_ms_max=43.0
+11:18:37.467 [memory] added up 583 MB (highest 631 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB | game files 0.0 MB | other files 0.1 MB | Wine image 0.0 MB of 96 MB in memory (1 reads waited for, 4 ms, slowest 4 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time) | JIT code 35 MB in 430 groups (7000 blocks) | JIT cache code 36 MB (108 of 129 groups in use)
+11:18:38.709 [engine] [?25h[?25l[d3d8wrap] window 5.0s frames=359 fps=71.8 mode=merge dropped=0
+11:18:38.710 [engine] [?25h[?25l[d3d8wrap] frame time % of frames: <=17ms 95.8 18-25 2.5 26-34 0.2
+11:18:38.711 [engine] [?25h[?25l[d3d8wrap]+ 35-50 1.1 51-100 0.2 >100 0.0 | longest frame ms=53
+11:18:38.712 [engine] [?25h[?25l[d3d8wrap] draws/frame=420.0 (DP 310.0 DIP 0.0 DPUP 110.0 DIPUP 0.0)
+11:18:38.713 [engine] [?25h[?25l[d3d8wrap]+ prims/draw=0.0 verts/frame=0.0 UPbytes/frame=0.0 types/frame list=0.
+11:18:38.713 [engine] [?25h[?25l[d3d8wrap]+ strip=0.0 fan=0.0 line/pt=0.0
+11:18:38.715 [engine] [?25h[?25l[d3d8wrap] runs/frame state-identical=0.0 mergeable=0.0
+11:18:38.716 [engine] [?25h[?25l[d3d8wrap]+ avg-merge-run=150780.0 UPcontiguous/frame=0.0
+11:18:38.717 [engine] [?25h[?25l[d3d8wrap] merge-run lengths (runs/frame:draws/frame) 1=0.0:0.0
+11:18:38.717 [engine] [?25h[?25l[d3d8wrap]+ 2=0.0:0.0 3-4=0.0:0.0 5-8=0.0:0.0 9-16=0.0:0.0 17-32=0.0:0.0
+11:18:38.718 [engine] [?25h[?25l[d3d8wrap]+ 33-64=0.0:0.0 65+=0.0:0.0
+11:18:38.720 [engine] [?25h[?25l[d3d8wrap] run-breaks/frame (any|alone)
+11:18:38.721 [engine] [?25h[?25l[d3d8wrap] render-state changes/frame (id:n)
+11:18:38.721 [engine] [?25h[?25l[d3d8wrap] texture-stage changes/frame (stage.type:n)
+11:18:38.722 [engine] [?25h[?25l[d3d8wrap] texture switches between draws/frame=0.0
+11:18:38.723 [engine] [?25h[?25l[d3d8wrap] calls/frame(redundant) SRS=81.5(5.0) SetTexture=7.0(0.0)
+11:18:38.724 [engine] [?25h[?25l[d3d8wrap]+ TSS=0.0(0.0) Xform=355.0(1.0) Viewport=0.0(0.0) VS=14.0(0.0) PS=0.0
+11:18:38.725 [engine] [?25h[?25l[d3d8wrap]+ VSconst=0.0(0.0) PSconst=0.0 Stream=7.0(0.0) Indices=0.0(0.0) Mat=0.
+11:18:38.725 [engine] [?25h[?25l[d3d8wrap]+ Light=0.0 LightEn=0.0
+11:18:38.726 [engine] [?25h[?25l[d3d8wrap] other/frame Clear=1.0 Begin=1.0 RT=0.0
+11:18:38.726 [engine] [?25h[?25l[d3d8wrap]+ CopyRects/UpdateTex=0.0 VBlock=0.0 IBlock=0.0 lockedBytes=0.0
+11:18:38.727 [engine] [?25h[?25l[d3d8wrap]+ wholeBufLocks=0.0 discard=0.0 nooverwrite=0.0 readonly=0.0
+11:18:38.727 [engine] [?25h[?25l[d3d8wrap]+ CreateVB/IB(window)=0/0
+11:18:38.730 [engine] [?25h[?25l[d3d8wrap] merge: issued draws/frame=14.0 batched/frame=420.0 (3D
+11:18:38.731 [engine] [?25h[?25l[d3d8wrap]+ 310.0) promoted batches/frame=12.8 deferred sets/frame=419.2 single 
+11:18:38.731 [engine] [?25h[?25l[d3d8wrap]+ replays/frame=0.0 flushes/frame state=13.0 otherdraw=0.0 full=0.0
+11:18:38.732 [engine] [?25h[?25l[d3d8wrap]+ frame=1.0 othercall=0.0 lock=0.0 stride=0.0 kind=0.0
+11:18:38.733 [engine] [?25h[?25l[d3d8wrap] merge: DrawPrimitive not batched/frame novb=0.0 fvf=0.0
+11:18:38.734 [engine] [?25h[?25l[d3d8wrap]+ state=0.0 xform=0.0 range=0.0 type=0.0
+11:18:38.734 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=71.4 on=0% draws/frame=420.0
+11:18:38.735 [engine] [?25h[?25l[d3d8wrap] adaptive: switches game=13.0 sent=13.0 moved=0.0 barriers=0.0
+11:18:38.864 [engine] [?25h[?25l[bench] t=56s fps=67.9 frame_ms_avg=14.44 frame_ms_max=46.0
+11:18:40.864 [engine] [?25h[?25l[bench] t=58s fps=71.0 frame_ms_avg=13.88 frame_ms_max=47.0
+11:18:40.984 [engine] [?25h[MIPS] count=70 raw=280 avg=264 min=241 max=301 warmAvg=271 warmSamples=51
+11:18:41.326 [jit] new code in the last 5 s: 10 blocks were not in the cache and had to be translated live (up to 10 within one second); 24 came from the cache
+11:18:42.868 [engine] [?25l[bench] t=60s fps=68.3 frame_ms_avg=14.31 frame_ms_max=45.0
+11:18:43.738 [engine] [?25h[?25l[d3d8wrap] window 5.0s frames=353 fps=70.5 mode=merge dropped=0
+11:18:43.740 [engine] [?25h[?25l[d3d8wrap] frame time % of frames: <=17ms 96.0 18-25 2.5 26-34 0.5
+11:18:43.743 [engine] [?25h[?25l[d3d8wrap]+ 35-50 0.8 51-100 0.0 >100 0.0 | longest frame ms=46
+11:18:43.747 [engine] [?25h[?25l[d3d8wrap] draws/frame=420.0 (DP 310.0 DIP 0.0 DPUP 110.0 DIPUP 0.0)
+11:18:43.748 [engine] [?25h[?25l[d3d8wrap]+ prims/draw=0.0 verts/frame=0.0 UPbytes/frame=0.0 types/frame list=0.
+11:18:43.749 [engine] [?25h[?25l[d3d8wrap]+ strip=0.0 fan=0.0 line/pt=0.0
+11:18:43.749 [engine] [?25h[?25l[d3d8wrap] runs/frame state-identical=0.0 mergeable=0.0
+11:18:43.750 [engine] [?25h[?25l[d3d8wrap]+ avg-merge-run=148260.0 UPcontiguous/frame=0.0
+11:18:43.751 [engine] [?25h[?25l[d3d8wrap] merge-run lengths (runs/frame:draws/frame) 1=0.0:0.0
+11:18:43.751 [engine] [?25h[?25l[d3d8wrap]+ 2=0.0:0.0 3-4=0.0:0.0 5-8=0.0:0.0 9-16=0.0:0.0 17-32=0.0:0.0
+11:18:43.752 [engine] [?25h[?25l[d3d8wrap]+ 33-64=0.0:0.0 65+=0.0:0.0
+11:18:43.753 [engine] [?25h[?25l[d3d8wrap] run-breaks/frame (any|alone)
+11:18:43.755 [engine] [?25h[?25l[d3d8wrap] render-state changes/frame (id:n)
+11:18:43.755 [engine] [?25h[?25l[d3d8wrap] texture-stage changes/frame (stage.type:n)
+11:18:43.756 [engine] [?25h[?25l[d3d8wrap] texture switches between draws/frame=0.0
+11:18:43.758 [engine] [?25h[?25l[d3d8wrap] calls/frame(redundant) SRS=82.6(5.0) SetTexture=7.0(0.0)
+11:18:43.759 [engine] [?25h[?25l[d3d8wrap]+ TSS=0.0(0.0) Xform=355.0(1.0) Viewport=0.0(0.0) VS=14.0(0.0) PS=0.0
+11:18:43.760 [engine] [?25h[?25l[d3d8wrap]+ VSconst=0.0(0.0) PSconst=0.0 Stream=7.0(0.0) Indices=0.0(0.0) Mat=0.
+11:18:43.761 [engine] [?25h[?25l[d3d8wrap]+ Light=0.0 LightEn=0.0
+11:18:43.761 [engine] [?25h[?25l[d3d8wrap] other/frame Clear=1.0 Begin=1.0 RT=0.0
+11:18:43.762 [engine] [?25h[?25l[d3d8wrap]+ CopyRects/UpdateTex=0.0 VBlock=0.0 IBlock=0.0 lockedBytes=0.0
+11:18:43.762 [engine] [?25h[?25l[d3d8wrap]+ wholeBufLocks=0.0 discard=0.0 nooverwrite=0.0 readonly=0.0
+11:18:43.763 [engine] [?25h[?25l[d3d8wrap]+ CreateVB/IB(window)=0/0
+11:18:43.763 [engine] [?25h[?25l[d3d8wrap] merge: issued draws/frame=14.0 batched/frame=420.0 (3D
+11:18:43.764 [engine] [?25h[?25l[d3d8wrap]+ 310.0) promoted batches/frame=12.8 deferred sets/frame=420.4 single 
+11:18:43.765 [engine] [?25h[?25l[d3d8wrap]+ replays/frame=0.0 flushes/frame state=13.0 otherdraw=0.0 full=0.0
+11:18:43.765 [engine] [?25h[?25l[d3d8wrap]+ frame=1.0 othercall=0.0 lock=0.0 stride=0.0 kind=0.0
+11:18:43.766 [engine] [?25h[?25l[d3d8wrap] merge: DrawPrimitive not batched/frame novb=0.0 fvf=0.0
+11:18:43.767 [engine] [?25h[?25l[d3d8wrap]+ state=0.0 xform=0.0 range=0.0 type=0.0
+11:18:43.767 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=70.1 on=0% draws/frame=420.0
+11:18:43.768 [engine] [?25h[?25l[d3d8wrap] adaptive: switches game=13.0 sent=13.0 moved=0.0 barriers=0.0
+11:18:44.873 [engine] [?25h[?25l[bench] t=62s fps=63.8 frame_ms_avg=15.42 frame_ms_max=45.0
+11:18:46.330 [jit] new code in the last 5 s: 3 blocks were not in the cache and had to be translated live (up to 3 within one second); 5 came from the cache
+11:18:46.887 [engine] [?25h[?25l[bench] t=64s fps=59.6 frame_ms_avg=16.57 frame_ms_max=48.0
+11:18:47.497 [memory] added up 583 MB (highest 631 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB | game files 0.0 MB | other files 0.1 MB | Wine image 0.0 MB of 96 MB in memory (1 reads waited for, 4 ms, slowest 4 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time) | JIT code 35 MB in 430 groups (7000 blocks) | JIT cache code 36 MB (108 of 129 groups in use)
+11:18:48.777 [engine] [?25h[?25l[d3d8wrap] window 5.0s frames=291 fps=58.1 mode=merge dropped=0
+11:18:48.778 [engine] [?25h[?25l[d3d8wrap] frame time % of frames: <=17ms 62.5 18-25 34.7 26-34 1.0
+11:18:48.779 [engine] [?25h[?25l[d3d8wrap]+ 35-50 1.3 51-100 0.3 >100 0.0 | longest frame ms=51
+11:18:48.780 [engine] [?25h[?25l[d3d8wrap] draws/frame=420.0 (DP 310.0 DIP 0.0 DPUP 110.0 DIPUP 0.0)
+11:18:48.781 [engine] [?25h[?25l[d3d8wrap]+ prims/draw=0.0 verts/frame=0.0 UPbytes/frame=0.0 types/frame list=0.
+11:18:48.781 [engine] [?25h[?25l[d3d8wrap]+ strip=0.0 fan=0.0 line/pt=0.0
+11:18:48.782 [engine] [?25h[?25l[d3d8wrap] runs/frame state-identical=0.0 mergeable=0.0
+11:18:48.783 [engine] [?25h[?25l[d3d8wrap]+ avg-merge-run=122220.0 UPcontiguous/frame=0.0
+11:18:48.783 [engine] [?25h[?25l[d3d8wrap] merge-run lengths (runs/frame:draws/frame) 1=0.0:0.0
+11:18:48.784 [engine] [?25h[?25l[d3d8wrap]+ 2=0.0:0.0 3-4=0.0:0.0 5-8=0.0:0.0 9-16=0.0:0.0 17-32=0.0:0.0
+11:18:48.784 [engine] [?25h[?25l[d3d8wrap]+ 33-64=0.0:0.0 65+=0.0:0.0
+11:18:48.785 [engine] [?25h[?25l[d3d8wrap] run-breaks/frame (any|alone)
+11:18:48.786 [engine] [?25h[?25l[d3d8wrap] render-state changes/frame (id:n)
+11:18:48.787 [engine] [?25h[?25l[d3d8wrap] texture-stage changes/frame (stage.type:n)
+11:18:48.788 [engine] [?25h[?25l[d3d8wrap] texture switches between draws/frame=0.0
+11:18:48.788 [engine] [?25h[?25l[d3d8wrap] calls/frame(redundant) SRS=80.9(2.9) SetTexture=7.0(0.0)
+11:18:48.789 [engine] [?25h[?25l[d3d8wrap]+ TSS=0.0(0.0) Xform=355.0(1.0) Viewport=0.0(0.0) VS=13.9(0.0) PS=0.0
+11:18:48.790 [engine] [?25h[?25l[d3d8wrap]+ VSconst=0.0(0.0) PSconst=0.0 Stream=7.0(0.0) Indices=0.0(0.0) Mat=0.
+11:18:48.790 [engine] [?25h[?25l[d3d8wrap]+ Light=0.0 LightEn=0.0
+11:18:48.791 [engine] [?25h[?25l[d3d8wrap] other/frame Clear=1.0 Begin=1.0 RT=0.0
+11:18:48.792 [engine] [?25h[?25l[d3d8wrap]+ CopyRects/UpdateTex=0.0 VBlock=0.0 IBlock=0.0 lockedBytes=0.0
+11:18:48.792 [engine] [?25h[?25l[d3d8wrap]+ wholeBufLocks=0.0 discard=0.0 nooverwrite=0.0 readonly=0.0
+11:18:48.793 [engine] [?25h[?25l[d3d8wrap]+ CreateVB/IB(window)=0/0
+11:18:48.793 [engine] [?25h[?25l[d3d8wrap] merge: issued draws/frame=13.9 batched/frame=420.0 (3D
+11:18:48.795 [engine] [?25h[?25l[d3d8wrap]+ 310.0) promoted batches/frame=12.8 deferred sets/frame=420.2 single 
+11:18:48.796 [engine] [?25h[?25l[d3d8wrap]+ replays/frame=0.0 flushes/frame state=12.9 otherdraw=0.0 full=0.0
+11:18:48.797 [engine] [?25h[?25l[d3d8wrap]+ frame=0.9 othercall=0.0 lock=0.0 stride=0.0 kind=0.0
+11:18:48.797 [engine] [?25h[?25l[d3d8wrap] merge: DrawPrimitive not batched/frame novb=0.0 fvf=0.0
+11:18:48.798 [engine] [?25h[?25l[d3d8wrap]+ state=0.0 xform=0.0 range=0.0 type=0.0
+11:18:48.799 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=57.8 on=51% draws/frame=420.0
+11:18:48.800 [engine] [?25h[?25l[d3d8wrap] adaptive: switches game=13.0 sent=12.9 moved=2.4 barriers=0.5
+11:18:48.898 [engine] [?25h[?25l[bench] t=66s fps=56.7 frame_ms_avg=17.32 frame_ms_max=51.0
+11:18:50.914 [engine] [?25h[?25l[bench] t=68s fps=65.5 frame_ms_avg=15.01 frame_ms_max=46.0
+11:18:51.040 [engine] [?25h[MIPS] count=80 raw=237 avg=262 min=224 max=291 warmAvg=268 warmSamples=61
+11:18:52.914 [engine] [?25l[bench] t=70s fps=67.5 frame_ms_avg=14.50 frame_ms_max=38.0
+11:18:53.809 [engine] [?25h[?25l[d3d8wrap] window 5.0s frames=334 fps=66.6 mode=merge dropped=0
+11:18:53.811 [engine] [?25h[?25l[d3d8wrap] frame time % of frames: <=17ms 93.4 18-25 4.7 26-34 0.8
+11:18:53.812 [engine] [?25h[?25l[d3d8wrap]+ 35-50 0.8 51-100 0.0 >100 0.0 | longest frame ms=47
+11:18:53.813 [engine] [?25h[?25l[d3d8wrap] draws/frame=420.0 (DP 310.0 DIP 0.0 DPUP 110.0 DIPUP 0.0)
+11:18:53.813 [engine] [?25h[?25l[d3d8wrap]+ prims/draw=0.0 verts/frame=0.0 UPbytes/frame=0.0 types/frame list=0.
+11:18:53.814 [engine] [?25h[?25l[d3d8wrap]+ strip=0.0 fan=0.0 line/pt=0.0
+11:18:53.814 [engine] [?25h[?25l[d3d8wrap] runs/frame state-identical=0.0 mergeable=0.0
+11:18:53.815 [engine] [?25h[?25l[d3d8wrap]+ avg-merge-run=140280.0 UPcontiguous/frame=0.0
+11:18:53.816 [engine] [?25h[?25l[d3d8wrap] merge-run lengths (runs/frame:draws/frame) 1=0.0:0.0
+11:18:53.816 [engine] [?25h[?25l[d3d8wrap]+ 2=0.0:0.0 3-4=0.0:0.0 5-8=0.0:0.0 9-16=0.0:0.0 17-32=0.0:0.0
+11:18:53.817 [engine] [?25h[?25l[d3d8wrap]+ 33-64=0.0:0.0 65+=0.0:0.0
+11:18:53.817 [engine] [?25h[?25l[d3d8wrap] run-breaks/frame (any|alone)
+11:18:53.818 [engine] [?25h[?25l[d3d8wrap] render-state changes/frame (id:n)
+11:18:53.818 [engine] [?25h[?25l[d3d8wrap] texture-stage changes/frame (stage.type:n)
+11:18:53.819 [engine] [?25h[?25l[d3d8wrap] texture switches between draws/frame=0.0
+11:18:53.820 [engine] [?25h[?25l[d3d8wrap] calls/frame(redundant) SRS=82.2(5.0) SetTexture=7.0(0.0)
+11:18:53.820 [engine] [?25h[?25l[d3d8wrap]+ TSS=0.0(0.0) Xform=355.0(1.0) Viewport=0.0(0.0) VS=14.0(0.0) PS=0.0
+11:18:53.821 [engine] [?25h[?25l[d3d8wrap]+ VSconst=0.0(0.0) PSconst=0.0 Stream=7.0(0.0) Indices=0.0(0.0) Mat=0.
+11:18:53.821 [engine] [?25h[?25l[d3d8wrap]+ Light=0.0 LightEn=0.0
+11:18:53.823 [engine] [?25h[?25l[d3d8wrap] other/frame Clear=1.0 Begin=1.0 RT=0.0
+11:18:53.824 [engine] [?25h[?25l[d3d8wrap]+ CopyRects/UpdateTex=0.0 VBlock=0.0 IBlock=0.0 lockedBytes=0.0
+11:18:53.825 [engine] [?25h[?25l[d3d8wrap]+ wholeBufLocks=0.0 discard=0.0 nooverwrite=0.0 readonly=0.0
+11:18:53.825 [engine] [?25h[?25l[d3d8wrap]+ CreateVB/IB(window)=0/0
+11:18:53.826 [engine] [?25h[?25l[d3d8wrap] merge: issued draws/frame=14.0 batched/frame=420.0 (3D
+11:18:53.826 [engine] [?25h[?25l[d3d8wrap]+ 310.0) promoted batches/frame=12.9 deferred sets/frame=419.9 single 
+11:18:53.827 [engine] [?25h[?25l[d3d8wrap]+ replays/frame=0.0 flushes/frame state=13.0 otherdraw=0.0 full=0.0
+11:18:53.828 [engine] [?25h[?25l[d3d8wrap]+ frame=1.0 othercall=0.0 lock=0.0 stride=0.0 kind=0.0
+11:18:53.828 [engine] [?25h[?25l[d3d8wrap] merge: DrawPrimitive not batched/frame novb=0.0 fvf=0.0
+11:18:53.829 [engine] [?25h[?25l[d3d8wrap]+ state=0.0 xform=0.0 range=0.0 type=0.0
+11:18:53.830 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=66.4 on=0% draws/frame=420.0
+11:18:53.831 [engine] [?25h[?25l[d3d8wrap] adaptive: switches game=13.0 sent=13.0 moved=0.0 barriers=0.0
+11:18:54.924 [engine] [?25h[?25l[bench] t=72s fps=69.1 frame_ms_avg=14.22 frame_ms_max=46.0
+11:18:56.335 [jit] new code in the last 5 s: 2 blocks were not in the cache and had to be translated live (up to 2 within one second); 6 came from the cache
+11:18:56.939 [engine] [?25h[?25l[bench] t=74s fps=71.0 frame_ms_avg=13.76 frame_ms_max=43.0
+11:18:57.539 [memory] added up 583 MB (highest 631 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB | game files 0.0 MB | other files 0.1 MB | Wine image 0.0 MB of 96 MB in memory (1 reads waited for, 4 ms, slowest 4 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time) | JIT code 35 MB in 430 groups (7000 blocks) | JIT cache code 36 MB (108 of 129 groups in use)
+11:18:58.840 [engine] [?25h[?25l[d3d8wrap] window 5.0s frames=356 fps=71.0 mode=merge dropped=0
+11:18:58.842 [engine] [?25h[?25l[d3d8wrap] frame time % of frames: <=17ms 95.7 18-25 2.2 26-34 0.5
+11:18:58.843 [engine] [?25h[?25l[d3d8wrap]+ 35-50 1.4 51-100 0.0 >100 0.0 | longest frame ms=48
+11:18:58.844 [engine] [?25h[?25l[d3d8wrap] draws/frame=420.0 (DP 310.0 DIP 0.0 DPUP 110.0 DIPUP 0.0)
+11:18:58.845 [engine] [?25h[?25l[d3d8wrap]+ prims/draw=0.0 verts/frame=0.0 UPbytes/frame=0.0 types/frame list=0.
+11:18:58.845 [engine] [?25h[?25l[d3d8wrap]+ strip=0.0 fan=0.0 line/pt=0.0
+11:18:58.846 [engine] [?25h[?25l[d3d8wrap] runs/frame state-identical=0.0 mergeable=0.0
+11:18:58.847 [engine] [?25h[?25l[d3d8wrap]+ avg-merge-run=149520.0 UPcontiguous/frame=0.0
+11:18:58.847 [engine] [?25h[?25l[d3d8wrap] merge-run lengths (runs/frame:draws/frame) 1=0.0:0.0
+11:18:58.848 [engine] [?25h[?25l[d3d8wrap]+ 2=0.0:0.0 3-4=0.0:0.0 5-8=0.0:0.0 9-16=0.0:0.0 17-32=0.0:0.0
+11:18:58.849 [engine] [?25h[?25l[d3d8wrap]+ 33-64=0.0:0.0 65+=0.0:0.0
+11:18:58.849 [engine] [?25h[?25l[d3d8wrap] run-breaks/frame (any|alone)
+11:18:58.850 [engine] [?25h[?25l[d3d8wrap] render-state changes/frame (id:n)
+11:18:58.850 [engine] [?25h[?25l[d3d8wrap] texture-stage changes/frame (stage.type:n)
+11:18:58.851 [engine] [?25h[?25l[d3d8wrap] texture switches between draws/frame=0.0
+11:18:58.852 [engine] [?25h[?25l[d3d8wrap] calls/frame(redundant) SRS=81.6(5.0) SetTexture=7.0(0.0)
+11:18:58.852 [engine] [?25h[?25l[d3d8wrap]+ TSS=0.0(0.0) Xform=355.0(1.0) Viewport=0.0(0.0) VS=14.0(0.0) PS=0.0
+11:18:58.853 [engine] [?25h[?25l[d3d8wrap]+ VSconst=0.0(0.0) PSconst=0.0 Stream=7.0(0.0) Indices=0.0(0.0) Mat=0.
+11:18:58.853 [engine] [?25h[?25l[d3d8wrap]+ Light=0.0 LightEn=0.0
+11:18:58.854 [engine] [?25h[?25l[d3d8wrap] other/frame Clear=1.0 Begin=1.0 RT=0.0
+11:18:58.855 [engine] [?25h[?25l[d3d8wrap]+ CopyRects/UpdateTex=0.0 VBlock=0.0 IBlock=0.0 lockedBytes=0.0
+11:18:58.855 [engine] [?25h[?25l[d3d8wrap]+ wholeBufLocks=0.0 discard=0.0 nooverwrite=0.0 readonly=0.0
+11:18:58.856 [engine] [?25h[?25l[d3d8wrap]+ CreateVB/IB(window)=0/0
+11:18:58.856 [engine] [?25h[?25l[d3d8wrap] merge: issued draws/frame=14.0 batched/frame=420.0 (3D
+11:18:58.858 [engine] [?25h[?25l[d3d8wrap]+ 310.0) promoted batches/frame=12.9 deferred sets/frame=419.3 single 
+11:18:58.858 [engine] [?25h[?25l[d3d8wrap]+ replays/frame=0.0 flushes/frame state=13.0 otherdraw=0.0 full=0.0
+11:18:58.859 [engine] [?25h[?25l[d3d8wrap]+ frame=1.0 othercall=0.0 lock=0.0 stride=0.0 kind=0.0
+11:18:58.860 [engine] [?25h[?25l[d3d8wrap] merge: DrawPrimitive not batched/frame novb=0.0 fvf=0.0
+11:18:58.860 [engine] [?25h[?25l[d3d8wrap]+ state=0.0 xform=0.0 range=0.0 type=0.0
+11:18:58.861 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=70.7 on=0% draws/frame=420.0
+11:18:58.861 [engine] [?25h[?25l[d3d8wrap] adaptive: switches game=13.0 sent=13.0 moved=0.0 barriers=0.0
+11:18:58.940 [engine] [?25h[?25l[bench] t=76s fps=69.5 frame_ms_avg=14.15 frame_ms_max=47.0
+11:19:00.950 [engine] [?25h[?25l[bench] t=78s fps=66.2 frame_ms_avg=14.92 frame_ms_max=44.0
+11:19:01.101 [engine] [?25h[MIPS] count=90 raw=263 avg=258 min=224 max=284 warmAvg=267 warmSamples=71
+11:19:02.959 [engine] [?25l[bench] t=80s fps=58.2 frame_ms_avg=16.90 frame_ms_max=76.0
+11:19:03.865 [engine] [?25h[?25l[d3d8wrap] window 5.0s frames=310 fps=61.9 mode=merge dropped=0
+11:19:03.866 [engine] [?25h[?25l[d3d8wrap] frame time % of frames: <=17ms 77.4 18-25 19.6 26-34 1.9
+11:19:03.867 [engine] [?25h[?25l[d3d8wrap]+ 35-50 0.6 51-100 0.3 >100 0.0 | longest frame ms=75
+11:19:03.868 [engine] [?25h[?25l[d3d8wrap] draws/frame=420.0 (DP 310.0 DIP 0.0 DPUP 110.0 DIPUP 0.0)
+11:19:03.869 [engine] [?25h[?25l[d3d8wrap]+ prims/draw=0.0 verts/frame=0.0 UPbytes/frame=0.0 types/frame list=0.
+11:19:03.869 [engine] [?25h[?25l[d3d8wrap]+ strip=0.0 fan=0.0 line/pt=0.0
+11:19:03.871 [engine] [?25h[?25l[d3d8wrap] runs/frame state-identical=0.0 mergeable=0.0
+11:19:03.873 [engine] [?25h[?25l[d3d8wrap]+ avg-merge-run=130200.0 UPcontiguous/frame=0.0
+11:19:03.878 [engine] [?25h[?25l[d3d8wrap] merge-run lengths (runs/frame:draws/frame) 1=0.0:0.0
+11:19:03.879 [engine] [?25h[?25l[d3d8wrap]+ 2=0.0:0.0 3-4=0.0:0.0 5-8=0.0:0.0 9-16=0.0:0.0 17-32=0.0:0.0
+11:19:03.880 [engine] [?25h[?25l[d3d8wrap]+ 33-64=0.0:0.0 65+=0.0:0.0
+11:19:03.880 [engine] [?25h[?25l[d3d8wrap] run-breaks/frame (any|alone)
+11:19:03.881 [engine] [?25h[?25l[d3d8wrap] render-state changes/frame (id:n)
+11:19:03.883 [engine] [?25h[?25l[d3d8wrap] texture-stage changes/frame (stage.type:n)
+11:19:03.883 [engine] [?25h[?25l[d3d8wrap] texture switches between draws/frame=0.0
+11:19:03.884 [engine] [?25h[?25l[d3d8wrap] calls/frame(redundant) SRS=82.0(3.3) SetTexture=7.0(0.0)
+11:19:03.885 [engine] [?25h[?25l[d3d8wrap]+ TSS=0.0(0.0) Xform=355.0(1.0) Viewport=0.0(0.0) VS=13.9(0.0) PS=0.0
+11:19:03.885 [engine] [?25h[?25l[d3d8wrap]+ VSconst=0.0(0.0) PSconst=0.0 Stream=7.0(0.0) Indices=0.0(0.0) Mat=0.
+11:19:03.886 [engine] [?25h[?25l[d3d8wrap]+ Light=0.0 LightEn=0.0
+11:19:03.886 [engine] [?25h[?25l[d3d8wrap] other/frame Clear=1.0 Begin=1.0 RT=0.0
+11:19:03.887 [engine] [?25h[?25l[d3d8wrap]+ CopyRects/UpdateTex=0.0 VBlock=0.0 IBlock=0.0 lockedBytes=0.0
+11:19:03.887 [engine] [?25h[?25l[d3d8wrap]+ wholeBufLocks=0.0 discard=0.0 nooverwrite=0.0 readonly=0.0
+11:19:03.888 [engine] [?25h[?25l[d3d8wrap]+ CreateVB/IB(window)=0/0
+11:19:03.890 [engine] [?25h[?25l[d3d8wrap] merge: issued draws/frame=13.9 batched/frame=420.0 (3D
+11:19:03.891 [engine] [?25h[?25l[d3d8wrap]+ 310.0) promoted batches/frame=12.9 deferred sets/frame=420.9 single 
+11:19:03.891 [engine] [?25h[?25l[d3d8wrap]+ replays/frame=0.0 flushes/frame state=12.9 otherdraw=0.0 full=0.0
+11:19:03.892 [engine] [?25h[?25l[d3d8wrap]+ frame=0.9 othercall=0.0 lock=0.0 stride=0.0 kind=0.0
+11:19:03.893 [engine] [?25h[?25l[d3d8wrap] merge: DrawPrimitive not batched/frame novb=0.0 fvf=0.0
+11:19:03.893 [engine] [?25h[?25l[d3d8wrap]+ state=0.0 xform=0.0 range=0.0 type=0.0
+11:19:03.894 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=61.6 on=40% draws/frame=420.0
+11:19:03.894 [engine] [?25h[?25l[d3d8wrap] adaptive: switches game=13.0 sent=12.9 moved=1.9 barriers=0.4
+11:19:04.397 [memory] Lean: memory tidied 90 s after the start: no full collection seen after 3812 ms (6144 MB of empty buffers).
+11:19:04.968 [engine] [?25h[?25l[bench] t=82s fps=59.7 frame_ms_avg=16.37 frame_ms_max=51.0
+11:19:06.353 [jit] new code in the last 5 s: 6 blocks were not in the cache and had to be translated live (up to 6 within one second); 0 came from the cache
+11:19:06.971 [engine] [?25h[?25l[bench] t=84s fps=63.4 frame_ms_avg=15.49 frame_ms_max=44.0
+11:19:07.594 [memory] added up 583 MB (highest 631 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB | game files 0.0 MB | other files 0.1 MB | Wine image 0.0 MB of 96 MB in memory (1 reads waited for, 4 ms, slowest 4 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time) | JIT code 35 MB in 430 groups (7000 blocks) | JIT cache code 36 MB (108 of 129 groups in use)
+11:19:08.900 [engine] [?25h[?25l[d3d8wrap] window 5.0s frames=326 fps=65.1 mode=merge dropped=0
+11:19:08.902 [engine] [?25h[?25l[d3d8wrap] frame time % of frames: <=17ms 88.0 18-25 9.5 26-34 0.9
+11:19:08.903 [engine] [?25h[?25l[d3d8wrap]+ 35-50 1.5 51-100 0.0 >100 0.0 | longest frame ms=49
+11:19:08.905 [engine] [?25h[?25l[d3d8wrap] draws/frame=420.0 (DP 310.0 DIP 0.0 DPUP 110.0 DIPUP 0.0)
+11:19:08.906 [engine] [?25h[?25l[d3d8wrap]+ prims/draw=0.0 verts/frame=0.0 UPbytes/frame=0.0 types/frame list=0.
+11:19:08.907 [engine] [?25h[?25l[d3d8wrap]+ strip=0.0 fan=0.0 line/pt=0.0
+11:19:08.907 [engine] [?25h[?25l[d3d8wrap] runs/frame state-identical=0.0 mergeable=0.0
+11:19:08.908 [engine] [?25h[?25l[d3d8wrap]+ avg-merge-run=136920.0 UPcontiguous/frame=0.0
+11:19:08.908 [engine] [?25h[?25l[d3d8wrap] merge-run lengths (runs/frame:draws/frame) 1=0.0:0.0
+11:19:08.909 [engine] [?25h[?25l[d3d8wrap]+ 2=0.0:0.0 3-4=0.0:0.0 5-8=0.0:0.0 9-16=0.0:0.0 17-32=0.0:0.0
+11:19:08.910 [engine] [?25h[?25l[d3d8wrap]+ 33-64=0.0:0.0 65+=0.0:0.0
+11:19:08.910 [engine] [?25h[?25l[d3d8wrap] run-breaks/frame (any|alone)
+11:19:08.911 [engine] [?25h[?25l[d3d8wrap] render-state changes/frame (id:n)
+11:19:08.911 [engine] [?25h[?25l[d3d8wrap] texture-stage changes/frame (stage.type:n)
+11:19:08.912 [engine] [?25h[?25l[d3d8wrap] texture switches between draws/frame=0.0
+11:19:08.912 [engine] [?25h[?25l[d3d8wrap] calls/frame(redundant) SRS=82.1(4.7) SetTexture=7.0(0.0)
+11:19:08.913 [engine] [?25h[?25l[d3d8wrap]+ TSS=0.0(0.0) Xform=355.0(1.0) Viewport=0.0(0.0) VS=14.0(0.0) PS=0.0
+11:19:08.914 [engine] [?25h[?25l[d3d8wrap]+ VSconst=0.0(0.0) PSconst=0.0 Stream=7.0(0.0) Indices=0.0(0.0) Mat=0.
+11:19:08.914 [engine] [?25h[?25l[d3d8wrap]+ Light=0.0 LightEn=0.0
+11:19:08.915 [engine] [?25h[?25l[d3d8wrap] other/frame Clear=1.0 Begin=1.0 RT=0.0
+11:19:08.915 [engine] [?25h[?25l[d3d8wrap]+ CopyRects/UpdateTex=0.0 VBlock=0.0 IBlock=0.0 lockedBytes=0.0
+11:19:08.916 [engine] [?25h[?25l[d3d8wrap]+ wholeBufLocks=0.0 discard=0.0 nooverwrite=0.0 readonly=0.0
+11:19:08.916 [engine] [?25h[?25l[d3d8wrap]+ CreateVB/IB(window)=0/0
+11:19:08.918 [engine] [?25h[?25l[d3d8wrap] merge: issued draws/frame=14.0 batched/frame=420.0 (3D
+11:19:08.919 [engine] [?25h[?25l[d3d8wrap]+ 310.0) promoted batches/frame=12.9 deferred sets/frame=420.0 single 
+11:19:08.919 [engine] [?25h[?25l[d3d8wrap]+ replays/frame=0.0 flushes/frame state=13.0 otherdraw=0.0 full=0.0
+11:19:08.921 [engine] [?25h[?25l[d3d8wrap]+ frame=1.0 othercall=0.0 lock=0.0 stride=0.0 kind=0.0
+11:19:08.922 [engine] [?25h[?25l[d3d8wrap] merge: DrawPrimitive not batched/frame novb=0.0 fvf=0.0
+11:19:08.923 [engine] [?25h[?25l[d3d8wrap]+ state=0.0 xform=0.0 range=0.0 type=0.0
+11:19:08.923 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=64.8 on=7% draws/frame=420.0
+11:19:08.924 [engine] [?25h[?25l[d3d8wrap] adaptive: switches game=13.0 sent=13.0 moved=0.1 barriers=0.0
+11:19:08.971 [engine] [?25h[?25l[bench] t=86s fps=68.5 frame_ms_avg=14.34 frame_ms_max=46.0
+11:19:10.973 [engine] [?25h[?25l[bench] t=88s fps=70.4 frame_ms_avg=13.95 frame_ms_max=57.0
+11:19:11.162 [engine] [?25h[MIPS] count=100 raw=280 avg=262 min=238 max=284 warmAvg=266 warmSamples=81
+11:19:11.361 [jit] new code in the last 5 s: 4 blocks were not in the cache and had to be translated live (up to 4 within one second); 2 came from the cache
+11:19:12.984 [engine] [?25l[bench] t=90s fps=67.1 frame_ms_avg=14.64 frame_ms_max=45.0
+11:19:13.929 [engine] [?25h[?25l[d3d8wrap] window 5.0s frames=343 fps=68.5 mode=merge dropped=0
+11:19:13.932 [engine] [?25h[?25l[d3d8wrap] frame time % of frames: <=17ms 95.3 18-25 3.2 26-34 0.5
+11:19:13.934 [engine] [?25h[?25l[d3d8wrap]+ 35-50 0.5 51-100 0.2 >100 0.0 | longest frame ms=57
+11:19:13.935 [engine] [?25h[?25l[d3d8wrap] draws/frame=420.0 (DP 310.0 DIP 0.0 DPUP 110.0 DIPUP 0.0)
+11:19:13.936 [engine] [?25h[?25l[d3d8wrap]+ prims/draw=0.0 verts/frame=0.0 UPbytes/frame=0.0 types/frame list=0.
+11:19:13.937 [engine] [?25h[?25l[d3d8wrap]+ strip=0.0 fan=0.0 line/pt=0.0
+11:19:13.937 [engine] [?25h[?25l[d3d8wrap] runs/frame state-identical=0.0 mergeable=0.0
+11:19:13.938 [engine] [?25h[?25l[d3d8wrap]+ avg-merge-run=144060.0 UPcontiguous/frame=0.0
+11:19:13.939 [engine] [?25h[?25l[d3d8wrap] merge-run lengths (runs/frame:draws/frame) 1=0.0:0.0
+11:19:13.939 [engine] [?25h[?25l[d3d8wrap]+ 2=0.0:0.0 3-4=0.0:0.0 5-8=0.0:0.0 9-16=0.0:0.0 17-32=0.0:0.0
+11:19:13.940 [engine] [?25h[?25l[d3d8wrap]+ 33-64=0.0:0.0 65+=0.0:0.0
+11:19:13.941 [engine] [?25h[?25l[d3d8wrap] run-breaks/frame (any|alone)
+11:19:13.941 [engine] [?25h[?25l[d3d8wrap] render-state changes/frame (id:n)
+11:19:13.942 [engine] [?25h[?25l[d3d8wrap] texture-stage changes/frame (stage.type:n)
+11:19:13.942 [engine] [?25h[?25l[d3d8wrap] texture switches between draws/frame=0.0
+11:19:13.943 [engine] [?25h[?25l[d3d8wrap] calls/frame(redundant) SRS=81.8(5.0) SetTexture=7.0(0.0)
+11:19:13.944 [engine] [?25h[?25l[d3d8wrap]+ TSS=0.0(0.0) Xform=355.0(1.0) Viewport=0.0(0.0) VS=14.0(0.0) PS=0.0
+11:19:13.944 [engine] [?25h[?25l[d3d8wrap]+ VSconst=0.0(0.0) PSconst=0.0 Stream=7.0(0.0) Indices=0.0(0.0) Mat=0.
+11:19:13.945 [engine] [?25h[?25l[d3d8wrap]+ Light=0.0 LightEn=0.0
+11:19:13.946 [engine] [?25h[?25l[d3d8wrap] other/frame Clear=1.0 Begin=1.0 RT=0.0
+11:19:13.946 [engine] [?25h[?25l[d3d8wrap]+ CopyRects/UpdateTex=0.0 VBlock=0.0 IBlock=0.0 lockedBytes=0.0
+11:19:13.947 [engine] [?25h[?25l[d3d8wrap]+ wholeBufLocks=0.0 discard=0.0 nooverwrite=0.0 readonly=0.0
+11:19:13.947 [engine] [?25h[?25l[d3d8wrap]+ CreateVB/IB(window)=0/0
+11:19:13.948 [engine] [?25h[?25l[d3d8wrap] merge: issued draws/frame=14.0 batched/frame=420.0 (3D
+11:19:13.949 [engine] [?25h[?25l[d3d8wrap]+ 310.0) promoted batches/frame=12.9 deferred sets/frame=419.5 single 
+11:19:13.950 [engine] [?25h[?25l[d3d8wrap]+ replays/frame=0.0 flushes/frame state=13.0 otherdraw=0.0 full=0.0
+11:19:13.951 [engine] [?25h[?25l[d3d8wrap]+ frame=1.0 othercall=0.0 lock=0.0 stride=0.0 kind=0.0
+11:19:13.952 [engine] [?25h[?25l[d3d8wrap] merge: DrawPrimitive not batched/frame novb=0.0 fvf=0.0
+11:19:13.952 [engine] [?25h[?25l[d3d8wrap]+ state=0.0 xform=0.0 range=0.0 type=0.0
+11:19:13.953 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=68.2 on=0% draws/frame=420.0
+11:19:13.953 [engine] [?25h[?25l[d3d8wrap] adaptive: switches game=13.0 sent=13.0 moved=0.0 barriers=0.0
+11:19:14.988 [engine] [?25h[?25l[bench] t=92s fps=64.8 frame_ms_avg=15.16 frame_ms_max=44.0
+11:19:16.998 [engine] [?25h[?25l[bench] t=94s fps=66.2 frame_ms_avg=14.81 frame_ms_max=43.0
+11:19:17.629 [memory] added up 583 MB (highest 631 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB | game files 0.0 MB | other files 0.1 MB | Wine image 0.0 MB of 96 MB in memory (1 reads waited for, 4 ms, slowest 4 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time) | JIT code 35 MB in 430 groups (7000 blocks) | JIT cache code 36 MB (108 of 129 groups in use)
+11:19:18.964 [engine] [?25h[?25l[d3d8wrap] window 5.0s frames=316 fps=63.0 mode=merge dropped=0
+11:19:18.966 [engine] [?25h[?25l[d3d8wrap] frame time % of frames: <=17ms 80.0 18-25 18.6 26-34 0.0
+11:19:18.966 [engine] [?25h[?25l[d3d8wrap]+ 35-50 1.2 51-100 0.0 >100 0.0 | longest frame ms=46
+11:19:18.967 [engine] [?25h[?25l[d3d8wrap] draws/frame=420.0 (DP 310.0 DIP 0.0 DPUP 110.0 DIPUP 0.0)
+11:19:18.968 [engine] [?25h[?25l[d3d8wrap]+ prims/draw=0.0 verts/frame=0.0 UPbytes/frame=0.0 types/frame list=0.
+11:19:18.968 [engine] [?25h[?25l[d3d8wrap]+ strip=0.0 fan=0.0 line/pt=0.0
+11:19:18.969 [engine] [?25h[?25l[d3d8wrap] runs/frame state-identical=0.0 mergeable=0.0
+11:19:18.969 [engine] [?25h[?25l[d3d8wrap]+ avg-merge-run=132720.0 UPcontiguous/frame=0.0
+11:19:18.970 [engine] [?25h[?25l[d3d8wrap] merge-run lengths (runs/frame:draws/frame) 1=0.0:0.0
+11:19:18.971 [engine] [?25h[?25l[d3d8wrap]+ 2=0.0:0.0 3-4=0.0:0.0 5-8=0.0:0.0 9-16=0.0:0.0 17-32=0.0:0.0
+11:19:18.971 [engine] [?25h[?25l[d3d8wrap]+ 33-64=0.0:0.0 65+=0.0:0.0
+11:19:18.972 [engine] [?25h[?25l[d3d8wrap] run-breaks/frame (any|alone)
+11:19:18.972 [engine] [?25h[?25l[d3d8wrap] render-state changes/frame (id:n)
+11:19:18.973 [engine] [?25h[?25l[d3d8wrap] texture-stage changes/frame (stage.type:n)
+11:19:18.973 [engine] [?25h[?25l[d3d8wrap] texture switches between draws/frame=0.0
+11:19:18.974 [engine] [?25h[?25l[d3d8wrap] calls/frame(redundant) SRS=81.7(4.2) SetTexture=7.0(0.0)
+11:19:18.975 [engine] [?25h[?25l[d3d8wrap]+ TSS=0.0(0.0) Xform=355.0(1.0) Viewport=0.0(0.0) VS=13.9(0.0) PS=0.0
+11:19:18.975 [engine] [?25h[?25l[d3d8wrap]+ VSconst=0.0(0.0) PSconst=0.0 Stream=7.0(0.0) Indices=0.0(0.0) Mat=0.
+11:19:18.976 [engine] [?25h[?25l[d3d8wrap]+ Light=0.0 LightEn=0.0
+11:19:18.979 [engine] [?25h[?25l[d3d8wrap] other/frame Clear=1.0 Begin=1.0 RT=0.0
+11:19:18.980 [engine] [?25h[?25l[d3d8wrap]+ CopyRects/UpdateTex=0.0 VBlock=0.0 IBlock=0.0 lockedBytes=0.0
+11:19:18.982 [engine] [?25h[?25l[d3d8wrap]+ wholeBufLocks=0.0 discard=0.0 nooverwrite=0.0 readonly=0.0
+11:19:18.982 [engine] [?25h[?25l[d3d8wrap]+ CreateVB/IB(window)=0/0
+11:19:18.986 [engine] [?25h[?25l[d3d8wrap] merge: issued draws/frame=13.9 batched/frame=420.0 (3D
+11:19:18.987 [engine] [?25h[?25l[d3d8wrap]+ 310.0) promoted batches/frame=12.9 deferred sets/frame=420.0 single 
+11:19:18.987 [engine] [?25h[?25l[d3d8wrap]+ replays/frame=0.0 flushes/frame state=12.9 otherdraw=0.0 full=0.0
+11:19:18.988 [engine] [?25h[?25l[d3d8wrap]+ frame=0.9 othercall=0.0 lock=0.0 stride=0.0 kind=0.0
+11:19:18.989 [engine] [?25h[?25l[d3d8wrap] merge: DrawPrimitive not batched/frame novb=0.0 fvf=0.0
+11:19:18.989 [engine] [?25h[?25l[d3d8wrap]+ state=0.0 xform=0.0 range=0.0 type=0.0
+11:19:18.990 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=62.7 on=19% draws/frame=420.0
+11:19:18.990 [engine] [?25h[?25l[d3d8wrap] adaptive: switches game=13.0 sent=12.9 moved=0.5 barriers=0.1
+11:19:19.010 [engine] [?25h[?25l[bench] t=96s fps=58.6 frame_ms_avg=16.77 frame_ms_max=47.0
+11:19:21.024 [engine] [?25h[?25l[bench] t=98s fps=60.6 frame_ms_avg=16.20 frame_ms_max=47.0
+11:19:21.211 [engine] [?25h[MIPS] count=110 raw=258 avg=256 min=238 max=280 warmAvg=265 warmSamples=91
+11:19:21.232 [stall] last minute: 0 stalls of 250 ms or more, longest 0 ms; site housekeeping in total: memory count 19 ms, file saving 1 ms, log panel 898 ms, log database 5 ms, log backup 9 ms
+11:19:21.383 [jit] new code in the last 5 s: 8 blocks were not in the cache and had to be translated live (up to 8 within one second); 0 came from the cache
+11:19:23.024 [engine] [?25l[bench] t=100s fps=66.0 frame_ms_avg=14.90 frame_ms_max=45.0
+11:19:24.001 [engine] [?25h[?25l[d3d8wrap] window 5.0s frames=315 fps=62.8 mode=merge dropped=0
+11:19:24.004 [engine] [?25h[?25l[d3d8wrap] frame time % of frames: <=17ms 83.4 18-25 15.5 26-34 0.0
+11:19:24.005 [engine] [?25h[?25l[d3d8wrap]+ 35-50 0.9 51-100 0.0 >100 0.0 | longest frame ms=48
+11:19:24.007 [engine] [?25h[?25l[d3d8wrap] draws/frame=420.0 (DP 310.0 DIP 0.0 DPUP 110.0 DIPUP 0.0)
+11:19:24.008 [engine] [?25h[?25l[d3d8wrap]+ prims/draw=0.0 verts/frame=0.0 UPbytes/frame=0.0 types/frame list=0.
+11:19:24.008 [engine] [?25h[?25l[d3d8wrap]+ strip=0.0 fan=0.0 line/pt=0.0
+11:19:24.009 [engine] [?25h[?25l[d3d8wrap] runs/frame state-identical=0.0 mergeable=0.0
+11:19:24.010 [engine] [?25h[?25l[d3d8wrap]+ avg-merge-run=132300.0 UPcontiguous/frame=0.0
+11:19:24.011 [engine] [?25h[?25l[d3d8wrap] merge-run lengths (runs/frame:draws/frame) 1=0.0:0.0
+11:19:24.012 [engine] [?25h[?25l[d3d8wrap]+ 2=0.0:0.0 3-4=0.0:0.0 5-8=0.0:0.0 9-16=0.0:0.0 17-32=0.0:0.0
+11:19:24.013 [engine] [?25h[?25l[d3d8wrap]+ 33-64=0.0:0.0 65+=0.0:0.0
+11:19:24.013 [engine] [?25h[?25l[d3d8wrap] run-breaks/frame (any|alone)
+11:19:24.014 [engine] [?25h[?25l[d3d8wrap] render-state changes/frame (id:n)
+11:19:24.015 [engine] [?25h[?25l[d3d8wrap] texture-stage changes/frame (stage.type:n)
+11:19:24.015 [engine] [?25h[?25l[d3d8wrap] texture switches between draws/frame=0.0
+11:19:24.016 [engine] [?25h[?25l[d3d8wrap] calls/frame(redundant) SRS=81.1(3.8) SetTexture=7.0(0.0)
+11:19:24.016 [engine] [?25h[?25l[d3d8wrap]+ TSS=0.0(0.0) Xform=355.0(1.0) Viewport=0.0(0.0) VS=13.9(0.0) PS=0.0
+11:19:24.017 [engine] [?25h[?25l[d3d8wrap]+ VSconst=0.0(0.0) PSconst=0.0 Stream=7.0(0.0) Indices=0.0(0.0) Mat=0.
+11:19:24.018 [engine] [?25h[?25l[d3d8wrap]+ Light=0.0 LightEn=0.0
+11:19:24.018 [engine] [?25h[?25l[d3d8wrap] other/frame Clear=1.0 Begin=1.0 RT=0.0
+11:19:24.019 [engine] [?25h[?25l[d3d8wrap]+ CopyRects/UpdateTex=0.0 VBlock=0.0 IBlock=0.0 lockedBytes=0.0
+11:19:24.019 [engine] [?25h[?25l[d3d8wrap]+ wholeBufLocks=0.0 discard=0.0 nooverwrite=0.0 readonly=0.0
+11:19:24.020 [engine] [?25h[?25l[d3d8wrap]+ CreateVB/IB(window)=0/0
+11:19:24.021 [engine] [?25h[?25l[d3d8wrap] merge: issued draws/frame=13.9 batched/frame=420.0 (3D
+11:19:24.021 [engine] [?25h[?25l[d3d8wrap]+ 310.0) promoted batches/frame=12.8 deferred sets/frame=419.7 single 
+11:19:24.022 [engine] [?25h[?25l[d3d8wrap]+ replays/frame=0.0 flushes/frame state=12.9 otherdraw=0.0 full=0.0
+11:19:24.023 [engine] [?25h[?25l[d3d8wrap]+ frame=0.9 othercall=0.0 lock=0.0 stride=0.0 kind=0.0
+11:19:24.023 [engine] [?25h[?25l[d3d8wrap] merge: DrawPrimitive not batched/frame novb=0.0 fvf=0.0
+11:19:24.024 [engine] [?25h[?25l[d3d8wrap]+ state=0.0 xform=0.0 range=0.0 type=0.0
+11:19:24.024 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=62.5 on=27% draws/frame=420.0
+11:19:24.025 [engine] [?25h[?25l[d3d8wrap] adaptive: switches game=13.0 sent=12.9 moved=1.5 barriers=0.2
+11:19:25.045 [engine] [?25h[?25l[bench] t=102s fps=59.6 frame_ms_avg=16.55 frame_ms_max=44.0
+11:19:26.384 [jit] new code in the last 5 s: 10 blocks were not in the cache and had to be translated live (up to 9 within one second); 0 came from the cache
+11:19:27.039 [engine] [?25h[?25l[bench] t=104s fps=61.4 frame_ms_avg=15.99 frame_ms_max=43.0
+11:19:27.663 [memory] added up 583 MB (highest 631 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB | game files 0.0 MB | other files 0.1 MB | Wine image 0.0 MB of 96 MB in memory (1 reads waited for, 4 ms, slowest 4 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time) | JIT code 35 MB in 430 groups (7000 blocks) | JIT cache code 36 MB (108 of 129 groups in use)
+11:19:29.028 [engine] [?25h[?25l[d3d8wrap] window 5.0s frames=301 fps=60.1 mode=merge dropped=0
+11:19:29.033 [engine] [?25h[?25l[d3d8wrap] frame time % of frames: <=17ms 82.0 18-25 16.2 26-34 0.3
+11:19:29.035 [engine] [?25h[?25l[d3d8wrap]+ 35-50 0.9 51-100 0.3 >100 0.0 | longest frame ms=68
+11:19:29.036 [engine] [?25h[?25l[d3d8wrap] draws/frame=420.0 (DP 310.0 DIP 0.0 DPUP 110.0 DIPUP 0.0)
+11:19:29.037 [engine] [?25h[?25l[d3d8wrap]+ prims/draw=0.0 verts/frame=0.0 UPbytes/frame=0.0 types/frame list=0.
+11:19:29.038 [engine] [?25h[?25l[d3d8wrap]+ strip=0.0 fan=0.0 line/pt=0.0
+11:19:29.040 [engine] [?25h[?25l[d3d8wrap] runs/frame state-identical=0.0 mergeable=0.0
+11:19:29.041 [engine] [?25h[?25l[d3d8wrap]+ avg-merge-run=126420.0 UPcontiguous/frame=0.0
+11:19:29.041 [engine] [?25h[?25l[d3d8wrap] merge-run lengths (runs/frame:draws/frame) 1=0.0:0.0
+11:19:29.042 [engine] [?25h[?25l[d3d8wrap]+ 2=0.0:0.0 3-4=0.0:0.0 5-8=0.0:0.0 9-16=0.0:0.0 17-32=0.0:0.0
+11:19:29.043 [engine] [?25h[?25l[d3d8wrap]+ 33-64=0.0:0.0 65+=0.0:0.0
+11:19:29.043 [engine] [?25h[?25l[d3d8wrap] run-breaks/frame (any|alone)
+11:19:29.044 [engine] [?25h[?25l[d3d8wrap] render-state changes/frame (id:n)
+11:19:29.044 [engine] [?25h[?25l[d3d8wrap] texture-stage changes/frame (stage.type:n)
+11:19:29.045 [engine] [?25h[?25l[d3d8wrap] texture switches between draws/frame=0.0
+11:19:29.046 [engine] [?25h[?25l[d3d8wrap] calls/frame(redundant) SRS=82.1(5.0) SetTexture=7.0(0.0)
+11:19:29.046 [engine] [?25h[?25l[d3d8wrap]+ TSS=0.0(0.0) Xform=355.0(1.0) Viewport=0.0(0.0) VS=14.0(0.0) PS=0.0
+11:19:29.047 [engine] [?25h[?25l[d3d8wrap]+ VSconst=0.0(0.0) PSconst=0.0 Stream=7.0(0.0) Indices=0.0(0.0) Mat=0.
+11:19:29.047 [engine] [?25h[?25l[d3d8wrap]+ Light=0.0 LightEn=0.0
+11:19:29.048 [engine] [?25h[?25l[d3d8wrap] other/frame Clear=1.0 Begin=1.0 RT=0.0
+11:19:29.049 [engine] [?25h[?25l[d3d8wrap]+ CopyRects/UpdateTex=0.0 VBlock=0.0 IBlock=0.0 lockedBytes=0.0
+11:19:29.049 [engine] [?25h[?25l[d3d8wrap]+ wholeBufLocks=0.0 discard=0.0 nooverwrite=0.0 readonly=0.0
+11:19:29.050 [engine] [?25h[?25l[d3d8wrap]+ CreateVB/IB(window)=0/0
+11:19:29.052 [engine] [?25h[?25l[d3d8wrap] merge: issued draws/frame=14.0 batched/frame=420.0 (3D
+11:19:29.053 [engine] [?25h[?25l[d3d8wrap]+ 310.0) promoted batches/frame=13.0 deferred sets/frame=419.8 single 
+11:19:29.054 [engine] [?25h[?25l[d3d8wrap]+ replays/frame=0.0 flushes/frame state=13.0 otherdraw=0.0 full=0.0
+11:19:29.054 [engine] [?25h[?25l[d3d8wrap]+ frame=1.0 othercall=0.0 lock=0.0 stride=0.0 kind=0.0
+11:19:29.055 [engine] [?25h[?25l[d3d8wrap] merge: DrawPrimitive not batched/frame novb=0.0 fvf=0.0
+11:19:29.056 [engine] [?25h[?25l[d3d8wrap]+ state=0.0 xform=0.0 range=0.0 type=0.0
+11:19:29.056 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=59.8 on=0% draws/frame=420.0
+11:19:29.057 [engine] [?25h[?25l[d3d8wrap] adaptive: switches game=13.0 sent=13.0 moved=0.0 barriers=0.0
+11:19:29.058 [engine] [?25h[?25l[bench] t=106s fps=58.4 frame_ms_avg=16.83 frame_ms_max=53.0
+11:19:31.070 [engine] [?25h[?25l[bench] t=108s fps=58.2 frame_ms_avg=16.83 frame_ms_max=44.0
+11:19:31.259 [engine] [?25h[MIPS] count=120 raw=229 avg=243 min=217 max=265 warmAvg=262 warmSamples=101
+11:19:31.404 [jit] new code in the last 5 s: 7 blocks were not in the cache and had to be translated live (up to 5 within one second); 0 came from the cache
+11:19:33.082 [engine] [?25l[bench] t=110s fps=60.6 frame_ms_avg=16.19 frame_ms_max=46.0
+11:19:34.059 [engine] [?25h[?25l[d3d8wrap] window 5.0s frames=299 fps=59.7 mode=merge dropped=0
+11:19:34.061 [engine] [?25h[?25l[d3d8wrap] frame time % of frames: <=17ms 74.5 18-25 24.4 26-34 0.0
+11:19:34.062 [engine] [?25h[?25l[d3d8wrap]+ 35-50 1.0 51-100 0.0 >100 0.0 | longest frame ms=49
+11:19:34.063 [engine] [?25h[?25l[d3d8wrap] draws/frame=420.0 (DP 310.0 DIP 0.0 DPUP 110.0 DIPUP 0.0)
+11:19:34.064 [engine] [?25h[?25l[d3d8wrap]+ prims/draw=0.0 verts/frame=0.0 UPbytes/frame=0.0 types/frame list=0.
+11:19:34.065 [engine] [?25h[?25l[d3d8wrap]+ strip=0.0 fan=0.0 line/pt=0.0
+11:19:34.065 [engine] [?25h[?25l[d3d8wrap] runs/frame state-identical=0.0 mergeable=0.0
+11:19:34.066 [engine] [?25h[?25l[d3d8wrap]+ avg-merge-run=125580.0 UPcontiguous/frame=0.0
+11:19:34.067 [engine] [?25h[?25l[d3d8wrap] merge-run lengths (runs/frame:draws/frame) 1=0.0:0.0
+11:19:34.068 [engine] [?25h[?25l[d3d8wrap]+ 2=0.0:0.0 3-4=0.0:0.0 5-8=0.0:0.0 9-16=0.0:0.0 17-32=0.0:0.0
+11:19:34.068 [engine] [?25h[?25l[d3d8wrap]+ 33-64=0.0:0.0 65+=0.0:0.0
+11:19:34.069 [engine] [?25h[?25l[d3d8wrap] run-breaks/frame (any|alone)
+11:19:34.069 [engine] [?25h[?25l[d3d8wrap] render-state changes/frame (id:n)
+11:19:34.070 [engine] [?25h[?25l[d3d8wrap] texture-stage changes/frame (stage.type:n)
+11:19:34.071 [engine] [?25h[?25l[d3d8wrap] texture switches between draws/frame=0.0
+11:19:34.072 [engine] [?25h[?25l[d3d8wrap] calls/frame(redundant) SRS=83.1(5.0) SetTexture=7.0(0.0)
+11:19:34.072 [engine] [?25h[?25l[d3d8wrap]+ TSS=0.0(0.0) Xform=355.0(1.0) Viewport=0.0(0.0) VS=14.0(0.0) PS=0.0
+11:19:34.073 [engine] [?25h[?25l[d3d8wrap]+ VSconst=0.0(0.0) PSconst=0.0 Stream=7.0(0.0) Indices=0.0(0.0) Mat=0.
+11:19:34.074 [engine] [?25h[?25l[d3d8wrap]+ Light=0.0 LightEn=0.0
+11:19:34.075 [engine] [?25h[?25l[d3d8wrap] other/frame Clear=1.0 Begin=1.0 RT=0.0
+11:19:34.075 [engine] [?25h[?25l[d3d8wrap]+ CopyRects/UpdateTex=0.0 VBlock=0.0 IBlock=0.0 lockedBytes=0.0
+11:19:34.076 [engine] [?25h[?25l[d3d8wrap]+ wholeBufLocks=0.0 discard=0.0 nooverwrite=0.0 readonly=0.0
+11:19:34.077 [engine] [?25h[?25l[d3d8wrap]+ CreateVB/IB(window)=0/0
+11:19:34.078 [engine] [?25h[?25l[d3d8wrap] merge: issued draws/frame=14.0 batched/frame=420.0 (3D
+11:19:34.078 [engine] [?25h[?25l[d3d8wrap]+ 310.0) promoted batches/frame=12.9 deferred sets/frame=420.7 single 
+11:19:34.079 [engine] [?25h[?25l[d3d8wrap]+ replays/frame=0.0 flushes/frame state=13.0 otherdraw=0.0 full=0.0
+11:19:34.080 [engine] [?25h[?25l[d3d8wrap]+ frame=1.0 othercall=0.0 lock=0.0 stride=0.0 kind=0.0
+11:19:34.081 [engine] [?25h[?25l[d3d8wrap] merge: DrawPrimitive not batched/frame novb=0.0 fvf=0.0
+11:19:34.081 [engine] [?25h[?25l[d3d8wrap]+ state=0.0 xform=0.0 range=0.0 type=0.0
+11:19:34.082 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=59.5 on=0% draws/frame=420.0
+11:19:34.083 [engine] [?25h[?25l[d3d8wrap] adaptive: switches game=13.0 sent=13.0 moved=0.0 barriers=0.0
+11:19:35.092 [engine] [?25h[?25l[bench] t=112s fps=60.7 frame_ms_avg=16.22 frame_ms_max=59.0
+11:19:37.095 [engine] [?25h[?25l[bench] t=114s fps=52.9 frame_ms_avg=18.56 frame_ms_max=57.0
+11:19:37.685 [memory] added up 583 MB (highest 631 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB | game files 0.0 MB | other files 0.1 MB | Wine image 0.0 MB of 96 MB in memory (1 reads waited for, 4 ms, slowest 4 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time) | JIT code 35 MB in 430 groups (7000 blocks) | JIT cache code 36 MB (108 of 129 groups in use)
+11:19:39.097 [engine] [?25h[?25l[d3d8wrap] window 5.0s frames=282 fps=56.2 mode=merge dropped=0
+11:19:39.099 [engine] [?25h[?25l[d3d8wrap] frame time % of frames: <=17ms 57.0 18-25 40.0 26-34 0.7
+11:19:39.101 [engine] [?25h[?25l[d3d8wrap]+ 35-50 1.0 51-100 1.0 >100 0.0 | longest frame ms=84
+11:19:39.102 [engine] [?25h[?25l[d3d8wrap] draws/frame=420.0 (DP 310.0 DIP 0.0 DPUP 110.0 DIPUP 0.0)
+11:19:39.103 [engine] [?25h[?25l[d3d8wrap]+ prims/draw=0.0 verts/frame=0.0 UPbytes/frame=0.0 types/frame list=0.
+11:19:39.103 [engine] [?25h[?25l[d3d8wrap]+ strip=0.0 fan=0.0 line/pt=0.0
+11:19:39.104 [engine] [?25h[?25l[d3d8wrap] runs/frame state-identical=0.0 mergeable=0.0
+11:19:39.105 [engine] [?25h[?25l[d3d8wrap]+ avg-merge-run=118440.0 UPcontiguous/frame=0.0
+11:19:39.105 [engine] [?25h[?25l[d3d8wrap] merge-run lengths (runs/frame:draws/frame) 1=0.0:0.0
+11:19:39.106 [engine] [?25h[?25l[d3d8wrap]+ 2=0.0:0.0 3-4=0.0:0.0 5-8=0.0:0.0 9-16=0.0:0.0 17-32=0.0:0.0
+11:19:39.106 [engine] [?25h[?25l[d3d8wrap]+ 33-64=0.0:0.0 65+=0.0:0.0
+11:19:39.107 [engine] [?25h[?25l[d3d8wrap] run-breaks/frame (any|alone)
+11:19:39.108 [engine] [?25h[?25l[d3d8wrap] render-state changes/frame (id:n)
+11:19:39.108 [engine] [?25h[?25l[d3d8wrap] texture-stage changes/frame (stage.type:n)
+11:19:39.109 [engine] [?25h[?25l[d3d8wrap] texture switches between draws/frame=0.0
+11:19:39.109 [engine] [?25h[?25l[d3d8wrap] calls/frame(redundant) SRS=81.3(2.8) SetTexture=7.0(0.0)
+11:19:39.110 [engine] [?25h[?25l[d3d8wrap]+ TSS=0.0(0.0) Xform=355.0(1.0) Viewport=0.0(0.0) VS=13.9(0.0) PS=0.0
+11:19:39.111 [engine] [?25h[?25l[d3d8wrap]+ VSconst=0.0(0.0) PSconst=0.0 Stream=7.0(0.0) Indices=0.0(0.0) Mat=0.
+11:19:39.111 [engine] [?25h[?25l[d3d8wrap]+ Light=0.0 LightEn=0.0
+11:19:39.112 [engine] [?25h[?25l[d3d8wrap] other/frame Clear=1.0 Begin=1.0 RT=0.0
+11:19:39.112 [engine] [?25h[?25l[d3d8wrap]+ CopyRects/UpdateTex=0.0 VBlock=0.0 IBlock=0.0 lockedBytes=0.0
+11:19:39.113 [engine] [?25h[?25l[d3d8wrap]+ wholeBufLocks=0.0 discard=0.0 nooverwrite=0.0 readonly=0.0
+11:19:39.113 [engine] [?25h[?25l[d3d8wrap]+ CreateVB/IB(window)=0/0
+11:19:39.114 [engine] [?25h[?25l[d3d8wrap] merge: issued draws/frame=13.9 batched/frame=420.0 (3D
+11:19:39.115 [engine] [?25h[?25l[d3d8wrap]+ 310.0) promoted batches/frame=12.9 deferred sets/frame=420.7 single 
+11:19:39.115 [engine] [?25h[?25l[d3d8wrap]+ replays/frame=0.0 flushes/frame state=12.9 otherdraw=0.0 full=0.0
+11:19:39.116 [engine] [?25h[?25l[d3d8wrap]+ frame=0.9 othercall=0.0 lock=0.0 stride=0.0 kind=0.0
+11:19:39.117 [engine] [?25h[?25l[d3d8wrap] merge: DrawPrimitive not batched/frame novb=0.0 fvf=0.0
+11:19:39.118 [engine] [?25h[?25l[d3d8wrap]+ state=0.0 xform=0.0 range=0.0 type=0.0
+11:19:39.118 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=56.0 on=53% draws/frame=420.0
+11:19:39.119 [engine] [?25h[?25l[d3d8wrap] adaptive: switches game=13.0 sent=12.9 moved=2.1 barriers=0.5
+11:19:39.120 [engine] [?25h[?25l[bench] t=116s fps=56.3 frame_ms_avg=17.49 frame_ms_max=50.0
+11:19:41.127 [engine] [?25h[?25l[bench] t=118s fps=62.3 frame_ms_avg=15.81 frame_ms_max=46.0
+11:19:41.319 [engine] [?25h[MIPS] count=130 raw=234 avg=234 min=217 max=260 warmAvg=259 warmSamples=111
+11:19:41.431 [jit] new code in the last 5 s: 1 blocks were not in the cache and had to be translated live (up to 1 within one second); 2 came from the cache
+11:19:43.133 [engine] [?25l[bench] t=120s fps=59.4 frame_ms_avg=16.54 frame_ms_max=43.0
+11:19:44.130 [engine] [?25h[?25l[d3d8wrap] window 5.0s frames=308 fps=61.4 mode=merge dropped=0
+11:19:44.131 [engine] [?25h[?25l[d3d8wrap] frame time % of frames: <=17ms 82.1 18-25 15.9 26-34 0.3
+11:19:44.132 [engine] [?25h[?25l[d3d8wrap]+ 35-50 1.6 51-100 0.0 >100 0.0 | longest frame ms=46
+11:19:44.133 [engine] [?25h[?25l[d3d8wrap] draws/frame=420.0 (DP 310.0 DIP 0.0 DPUP 110.0 DIPUP 0.0)
+11:19:44.133 [engine] [?25h[?25l[d3d8wrap]+ prims/draw=0.0 verts/frame=0.0 UPbytes/frame=0.0 types/frame list=0.
+11:19:44.134 [engine] [?25h[?25l[d3d8wrap]+ strip=0.0 fan=0.0 line/pt=0.0
+11:19:44.135 [engine] [?25h[?25l[d3d8wrap] runs/frame state-identical=0.0 mergeable=0.0
+11:19:44.135 [engine] [?25h[?25l[d3d8wrap]+ avg-merge-run=129360.0 UPcontiguous/frame=0.0
+11:19:44.163 [engine] [?25h[?25l[d3d8wrap] merge-run lengths (runs/frame:draws/frame) 1=0.0:0.0
+11:19:44.165 [engine] [?25h[?25l[d3d8wrap]+ 2=0.0:0.0 3-4=0.0:0.0 5-8=0.0:0.0 9-16=0.0:0.0 17-32=0.0:0.0
+11:19:44.166 [engine] [?25h[?25l[d3d8wrap]+ 33-64=0.0:0.0 65+=0.0:0.0
+11:19:44.166 [engine] [?25h[?25l[d3d8wrap] run-breaks/frame (any|alone)
+11:19:44.167 [engine] [?25h[?25l[d3d8wrap] render-state changes/frame (id:n)
+11:19:44.168 [engine] [?25h[?25l[d3d8wrap] texture-stage changes/frame (stage.type:n)
+11:19:44.169 [engine] [?25h[?25l[d3d8wrap] texture switches between draws/frame=0.0
+11:19:44.169 [engine] [?25h[?25l[d3d8wrap] calls/frame(redundant) SRS=82.0(5.0) SetTexture=7.0(0.0)
+11:19:44.170 [engine] [?25h[?25l[d3d8wrap]+ TSS=0.0(0.0) Xform=355.0(1.0) Viewport=0.0(0.0) VS=14.0(0.0) PS=0.0
+11:19:44.171 [engine] [?25h[?25l[d3d8wrap]+ VSconst=0.0(0.0) PSconst=0.0 Stream=7.0(0.0) Indices=0.0(0.0) Mat=0.
+11:19:44.171 [engine] [?25h[?25l[d3d8wrap]+ Light=0.0 LightEn=0.0
+11:19:44.172 [engine] [?25h[?25l[d3d8wrap] other/frame Clear=1.0 Begin=1.0 RT=0.0
+11:19:44.172 [engine] [?25h[?25l[d3d8wrap]+ CopyRects/UpdateTex=0.0 VBlock=0.0 IBlock=0.0 lockedBytes=0.0
+11:19:44.173 [engine] [?25h[?25l[d3d8wrap]+ wholeBufLocks=0.0 discard=0.0 nooverwrite=0.0 readonly=0.0
+11:19:44.174 [engine] [?25h[?25l[d3d8wrap]+ CreateVB/IB(window)=0/0
+11:19:44.174 [engine] [?25h[?25l[d3d8wrap] merge: issued draws/frame=14.0 batched/frame=420.0 (3D
+11:19:44.175 [engine] [?25h[?25l[d3d8wrap]+ 310.0) promoted batches/frame=12.8 deferred sets/frame=419.6 single 
+11:19:44.175 [engine] [?25h[?25l[d3d8wrap]+ replays/frame=0.0 flushes/frame state=13.0 otherdraw=0.0 full=0.0
+11:19:44.176 [engine] [?25h[?25l[d3d8wrap]+ frame=1.0 othercall=0.0 lock=0.0 stride=0.0 kind=0.0
+11:19:44.177 [engine] [?25h[?25l[d3d8wrap] merge: DrawPrimitive not batched/frame novb=0.0 fvf=0.0
+11:19:44.177 [engine] [?25h[?25l[d3d8wrap]+ state=0.0 xform=0.0 range=0.0 type=0.0
+11:19:44.178 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=60.8 on=0% draws/frame=420.0
+11:19:44.178 [engine] [?25h[?25l[d3d8wrap] adaptive: switches game=13.0 sent=13.0 moved=0.0 barriers=0.0
+11:19:45.144 [engine] [?25h[?25l[bench] t=122s fps=63.1 frame_ms_avg=15.56 frame_ms_max=70.0
+11:19:47.159 [engine] [?25h[?25l[bench] t=124s fps=62.6 frame_ms_avg=15.65 frame_ms_max=44.0
+11:19:47.712 [memory] added up 583 MB (highest 631 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB | game files 0.0 MB | other files 0.1 MB | Wine image 0.0 MB of 96 MB in memory (1 reads waited for, 4 ms, slowest 4 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time) | JIT code 35 MB in 430 groups (7000 blocks) | JIT cache code 36 MB (108 of 129 groups in use)
