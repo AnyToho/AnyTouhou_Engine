@@ -1,0 +1,48 @@
+0 ran []
+1 ran []
+2 ran []
+3 ran []
+4 ran []
+5 ran []
+6 ran []
+7 ran []
+8 ran []
+9 ran []
+== start 9 private MB 2671 {'files': 17, 'heap': 162, 'wasm memory/huge region': 562, 'other anonymous': 1727, 'JIT code': 201}
+10 ran []
+11 ran []
+12 ran []
+13 ran []
+14 ran []
+15 ran []
+16 ran []
+[  476.053552] aPaintingThread[5683]: segfault at 1 ip 00007f4a1c673bf7 sp 00007f4950ffb650 error 4 in libWPEWebKit-2.0.so.2.4.0[a73bf7,7f4a1c63e000+4fc6000] likely on CPU 1 (core 0, socket 0)
+17 crash Page.evaluate: Target page, context or browser has been closed
+18 ran []
+19 ran []
+== start 19 private MB 2655 {'files': 17, 'heap': 80, 'wasm memory/huge region': 658, 'other anonymous': 1697, 'JIT code': 202}
+20 ran []
+21 ran []
+22 ran []
+23 ran []
+24 ran []
+25 ran []
+[  476.053552] aPaintingThread[5683]: segfault at 1 ip 00007f4a1c673bf7 sp 00007f4950ffb650 error 4 in libWPEWebKit-2.0.so.2.4.0[a73bf7,7f4a1c63e000+4fc6000] likely on CPU 1 (core 0, socket 0)
+[  709.074238] traps: WPEWebProcess[8408] trap invalid opcode ip:7fdda6c81954 sp:7ffdaa1dfe20 error:0 in li
+26 crash Page.evaluate: Target page, context or browser has been closed
+27 ran []
+28 ran []
+29 ran []
+== start 29 private MB 1736 {'files': 17, 'heap': 90, 'other anonymous': 1303, 'wasm memory/huge region': 215, 'JIT code': 111}
+30 ran []
+31 ran []
+32 ran []
+33 ran []
+34 ran []
+35 ran []
+36 ran []
+37 ran []
+38 ran []
+39 ran []
+== start 39 private MB 1832 {'files': 17, 'heap': 181, 'other anonymous': 1310, 'wasm memory/huge region': 215, 'JIT code': 107}
+RESULT starts ok 38 {'crash': 2, 'error': 0, 'timeout': 0}
