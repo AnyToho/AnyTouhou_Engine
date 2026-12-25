@@ -65,16 +65,22 @@ async def main():
         await pg.wait_for_function("(()=>{try{return !!window.FS.lookupPath('/boxedwine.zip').node && !document.getElementById('run-exe').disabled}catch{return false}})()", timeout=180000)
         mem('1-loaded')
         await pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
+        if os.environ.get('GCLOAD'):
+            for _ in range(3): await pg.request_gc(); await pg.wait_for_timeout(1000)
+            mem('1b-gc')
         await pg.select_option('#exe', '/game/' + EXE); await pg.click('#run-exe')
         await pg.wait_for_timeout(35000); mem('2-early')
         await pg.wait_for_timeout(WARM * 1000); mem('3-steady')
+        for _ in range(3):
+            await pg.request_gc(); await pg.wait_for_timeout(1500)
+        mem('4-gc')
         try:
             r = await pg.evaluate('''()=>{const h=new Uint32Array((Module.HEAPU32||HEAPU32).buffer);const n=h.length>>12;let z=0;for(let i=0;i<n;i++){for(let j=i<<12,e=j+4096;j<e;j++)if(h[j]){z++;break;}}return {heapMB:h.length*4/1048576,touched16kMB:z*16/1024,title:document.title}}''')
             print(json.dumps(r))
         except Exception as e: print('heap', str(e)[:200])
         log = await pg.evaluate("document.getElementById('log-view').value"); open(OUT + '.log', 'w').write(log)
         for pat in ('Engine build', r'\[memory\] added', 'adaptive: fps', r'\[MIPS\]', 'Error|FAILED|Aborted'):
-            for l in [l for l in log.splitlines() if re.search(pat, l)][-3:]: print(l[:600])
+            for l in [l for l in log.splitlines() if re.search(pat, l)][-1:]: print(l[:600])
         await pg.screenshot(path=OUT + '.png')
         await ctx.close()
 try: asyncio.run(main())

@@ -17,11 +17,10 @@ jobs:
       max-parallel: 5
       matrix:
         include:
-          - {os: ubuntu-24.04, name: l-micro, q: micro}
-          - {os: ubuntu-24.04, name: l-llint, q: "?engine=jitLegacyNoTail&lazy=1", opts: "JSC_useBBQJIT=0 JSC_useOMGJIT=0"}
-          - {os: ubuntu-24.04, name: l-bbq, q: "?engine=jitLegacyNoTail&lazy=1", opts: "JSC_useOMGJIT=0"}
-          - {os: ubuntu-24.04, name: l-ipint, q: "?engine=jitLegacyNoTail&lazy=1", opts: "JSC_useWasmIPInt=1 JSC_useWasmLLInt=0"}
-          - {os: ubuntu-24.04, name: l-dump, q: dump}
+          - {os: ubuntu-24.04, name: l-base, q: "?engine=jitLegacyNoTail&lazy=1", opts: "GCLOAD=1"}
+          - {os: ubuntu-24.04, name: l-lean, q: "?engine=jitLegacyNoTail&lazy=1&lean=1", opts: "GCLOAD=1"}
+          - {os: ubuntu-24.04, name: l-nocache, q: "?engine=jitLegacyNoTail&lazy=1&lean=1&jitcache=off", opts: "GCLOAD=1"}
+          - {os: ubuntu-24.04, name: l-omg0, q: "?engine=jitLegacyNoTail&lazy=1&lean=1", opts: "JSC_useOMGJIT=0"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
