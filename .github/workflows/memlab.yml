@@ -14,13 +14,18 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 12
       matrix:
         include:
-          - {os: ubuntu-24.04, name: l-lean4, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: l-lean4b, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: l-base2, q: "?lazy=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: l-base3, q: "?lazy=1&engine=jitLegacyNoTail"}
+          - {os: ubuntu-24.04, name: l-lean5, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
+          - {os: ubuntu-24.04, name: l-lean5b, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
+          - {os: ubuntu-24.04, name: l-lean5t1, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail&tidy=1"}
+          - {os: ubuntu-24.04, name: s-base, mode: stress, q: "?lazy=1&engine=jitLegacyNoTail"}
+          - {os: ubuntu-24.04, name: s-base2, mode: stress, q: "?lazy=1&engine=jitLegacyNoTail"}
+          - {os: ubuntu-24.04, name: s-lean, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
+          - {os: ubuntu-24.04, name: s-lean2, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
+          - {os: ubuntu-24.04, name: s-notidy, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail&tidy=0"}
+          - {os: ubuntu-24.04, name: s-notidy2, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail&tidy=0"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -37,6 +42,7 @@ jobs:
           mkdir -p out
           (cd site && python3 ../serve.py >/dev/null 2>&1 &) ; sleep 2
           for o in ${{ matrix.opts }}; do export "$o"; done
+          if [ "${{ matrix.mode }}" = stress ]; then python3 stress.py "${{ matrix.q }}" bench.zip benchl.exe 2>&1 | grep -v "^    [0-9]" | tee out/${{ matrix.name }}.txt; exit 0; fi
           if [ "${{ matrix.q }}" = micro ]; then python3 micro.py 2>&1 | tee out/${{ matrix.name }}.txt; exit 0; fi
           if [ "${{ matrix.q }}" = dump ]; then (JSC_dumpOptions=3 DEBUG=pw:browser timeout 60 python3 micro.py 2>&1 | grep -iE "wasm|webassembly|IPInt|LLInt|BBQ|OMG|jitMemory|gc" | sort -u | head -150) > out/${{ matrix.name }}.txt; exit 0; fi
           python3 lab.py "${{ matrix.q }}" bench.zip benchl.exe out/${{ matrix.name }} 2>&1 | tee out/${{ matrix.name }}.txt || true

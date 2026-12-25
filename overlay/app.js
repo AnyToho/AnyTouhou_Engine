@@ -244,43 +244,58 @@
   let startup = Promise.resolve();
   let exeList = [];
   let running = false;    // true once a program has been started
-  // ?lean=1 on Safari: make the browser throw away what is no longer used. Safari's collector only counts JavaScript
-  // memory, so it does not notice hundreds of MB of unused emulator memory and compiled code. After a reload even the
-  // whole emulator of the page before stays (measured in WebKit 18.2: 2.7 GB instead of 1.3 GB). Empty ArrayBuffers
-  // count for the collector but take no real memory, because nothing is ever written to them. Two groups of canaries tell
-  // when it worked: new ones, which any collection removes, and ones that survived that, which only a full one removes.
-  // Half of a group is enough: Safari also keeps objects whose address happens to be on the stack.
-  const NEEDS_NUDGE = LEAN && /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg\//.test(navigator.userAgent) && typeof WeakRef === 'function';
+  // ?lean=1 on Safari: help the browser throw away what is no longer used. Safari's collector mostly looks at the size of
+  // the JavaScript heap, so hundreds of MB of unused emulator memory and compiled code can wait for a long time. After a
+  // reload even the whole emulator of the page before may stay (measured in WebKit 18.2: up to 2.7 GB instead of 1.2 GB).
+  // Two hints are used. Removing an iframe tells WebKit that a page's objects were abandoned, which brings its next full
+  // collection forward. Empty ArrayBuffers count for the collector but take no real memory, as nothing is written to them.
+  // Canary objects show when a full collection has happened. Before the game runs both hints are repeated until then
+  // (tidyMemory); during play only an iframe is removed now and then (hintTidy), which cannot stop the game.
+  // ?tidy=0 switches this off, ?tidy=1 leaves out the hints during play.
+  const NEEDS_NUDGE = LEAN && IS_WEBKIT_ENGINE && typeof WeakRef === 'function' && PAGE_PARAMS.get('tidy') !== '0';
+  const TIDY_LIMIT = 6000; // ms
+  function abandonFrame() {
+    const frame = document.createElement('iframe');
+    frame.hidden = true;
+    document.body.append(frame);
+    frame.remove();
+  }
   let tidying = null;
   function tidyMemory(reason) {
     if (!NEEDS_NUDGE) return Promise.resolve(false);
     tidying ||= (async () => {
       const started = performance.now();
-      let spent = 0;
       const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
       const COUNT = 16;
       const canaries = () => Array.from({ length: COUNT }, (_, n) => ({ canary: n }));
       const watch = (list) => list.map((c) => new WeakRef(c));
+      let rounds = 0;
+      // Half of a group is enough: Safari also keeps objects whose address happens to be on the stack.
       const until = async (refs) => {
         while (refs.filter((r) => r.deref()).length > COUNT / 2) {
-          if (spent >= 6144) return false;
-          new ArrayBuffer(64 * 1048576); // never touched
-          spent += 64;
-          await pause(30); // a WeakRef that was looked at stays alive until the current task ends
+          if (performance.now() - started > TIDY_LIMIT) return false;
+          for (let i = 0; i < 4; i++) abandonFrame();
+          new ArrayBuffer(32 * 1048576); // never touched
+          rounds++;
+          await pause(40); // a WeakRef that was looked at stays alive until the current task ends
         }
         return true;
       };
       let ok = false;
       try {
+        // Any collection removes new objects. Those that survived one are only removed by a full one.
         const holder = { old: canaries() };
         const old = watch(holder.old);
         ok = await until(watch(canaries()));
         if (ok) { holder.old = null; ok = await until(old); }
       } catch (error) { log(`Lean: tidying stopped (${error.message || error}).`, 'memory'); }
-      log(`Lean: memory tidied ${reason}: ${ok ? 'full collection done' : 'no full collection seen'} after ${Math.round(performance.now() - started)} ms (${spent} MB of empty buffers).`, 'memory');
+      log(`Lean: memory tidied ${reason}: ${ok ? 'full collection done' : 'no full collection seen'} after ${Math.round(performance.now() - started)} ms (${rounds} rounds).`, 'memory');
       return ok;
     })().finally(() => { tidying = null; });
     return tidying;
+  }
+  function hintTidy() {
+    if (NEEDS_NUDGE && PAGE_PARAMS.get('tidy') !== '1') setInterval(abandonFrame, 10000);
   }
 
   let leanFile = null;    // ?lean=1: the Wine image as a file in browser storage
@@ -3473,7 +3488,7 @@
 
   function runProgram() {
     leanFile?.start(); // from here on, pieces of the Wine image that nobody reads are forgotten
-    for (const seconds of [20, 45, 90]) setTimeout(() => tidyMemory(`${seconds} s after the start`), seconds * 1000);
+    hintTidy();
     try {
       // The engine adds LANG/LC_ALL=en_US.UTF-8 only when they are not given. glibc lets LC_ALL
       // override LANG, so this one value is enough. The shell's env parameter needs quoted
