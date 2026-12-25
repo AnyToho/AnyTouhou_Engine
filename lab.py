@@ -53,6 +53,7 @@ async def main():
         ctx = await p.webkit.launch_persistent_context(tempfile.mkdtemp(), viewport={'width': 900, 'height': 700})
         pg = await ctx.new_page()
         pg.on('pageerror', lambda e: print('pageerror', str(e)[:300])); pg.on('crash', lambda *_: print('PAGE CRASH'))
+        seen = set()
         async def opened():
             await pg.goto('http://localhost:8766/' + Q, wait_until='load'); await pg.wait_for_timeout(5000)
             await pg.wait_for_function("document.getElementById('base-status') && /cached|ready|Downloaded|loaded/i.test(document.getElementById('base-status').textContent)", timeout=180000)
@@ -62,15 +63,18 @@ async def main():
             await pg.wait_for_function("(()=>{try{return !!window.FS.lookupPath('/boxedwine.zip').node && !document.getElementById('run-exe').disabled}catch{return false}})()", timeout=180000)
             await pg.wait_for_timeout(3000)
             await pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
+        async def lean():
+            for l in (await pg.evaluate("document.getElementById('log-view').value")).splitlines():
+                if 'Lean: mem' in l and l not in seen: seen.add(l); print('   ', l[:240])
         async def run():
             await pg.select_option('#exe', '/game/' + EXE); await pg.click('#run-exe')
         await opened()
         await pg.set_input_files('#zip', ZIP); await pg.wait_for_timeout(1500)
         await pg.click('#launch'); await pg.wait_for_timeout(20000)
-        await play(); await run(); await pg.wait_for_timeout(45000); mem('0-first-visit')
-        await opened(); await play(); mem('1-loaded'); await run()
-        await pg.wait_for_timeout(25000); mem('2-early')
-        await pg.wait_for_timeout(WARM * 1000); mem('3-steady')
+        await play(); await run(); await pg.wait_for_timeout(45000); mem('0-first-visit'); await lean()
+        await opened(); await play(); mem('1-loaded'); await lean(); await run()
+        await pg.wait_for_timeout(25000); mem('2-early'); await lean()
+        await pg.wait_for_timeout(WARM * 1000); mem('3-steady'); await lean()
         if os.environ.get('NUDGE'):
             await pg.evaluate(NUDGE); await pg.wait_for_timeout(12000); mem('4-nudged')
         for _ in range(3):

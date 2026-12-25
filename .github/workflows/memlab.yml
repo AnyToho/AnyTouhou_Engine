@@ -17,10 +17,10 @@ jobs:
       max-parallel: 5
       matrix:
         include:
-          - {os: ubuntu-24.04, name: l-lean3, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: l-lean3b, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: l-base, q: "?lazy=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: l-interp, q: "?lazy=1&lean=1&engine=releaseLegacy"}
+          - {os: ubuntu-24.04, name: l-lean4, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
+          - {os: ubuntu-24.04, name: l-lean4b, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
+          - {os: ubuntu-24.04, name: l-base2, q: "?lazy=1&engine=jitLegacyNoTail"}
+          - {os: ubuntu-24.04, name: l-base3, q: "?lazy=1&engine=jitLegacyNoTail"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
