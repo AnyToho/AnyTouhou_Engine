@@ -1,0 +1,84 @@
+== 0-first-visit private MB 1756 {'files': 17, 'heap': 66, 'wasm memory/huge region': 221, 'other anonymous': 1319, 'JIT code': 132}
+    213 of 512 rw-p 
+    192 of 192 rw-p 
+    159 of 192 rw-p 
+    144 of 176 rw-p 
+    136 of 159 rw-p 
+    66 of 129 rw-p [heap]
+    61 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    49 of 99 rw-p 
+    46 of 46 rw-p 
+    45 of 52 rw-p 
+    34 of 47 rw-p 
+== 1-loaded private MB 1708 {'files': 17, 'heap': 78, 'wasm memory/huge region': 350, 'other anonymous': 1155, 'JIT code': 106}
+    213 of 512 rw-p 
+    159 of 192 rw-p 
+    134 of 53312 rw-p 
+    103 of 113 rw-p 
+    97 of 198 rw-p 
+    78 of 139 rw-p [heap]
+    61 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    49 of 53 rw-p 
+    22 of 63 rw-p 
+    15 of 23 rw-p 
+    15 of 15 rw-p 
+== 2-early private MB 2629 {'files': 17, 'heap': 81, 'wasm memory/huge region': 566, 'other anonymous': 1740, 'JIT code': 222}
+    214 of 512 rw-p 
+    213 of 512 rw-p 
+    176 of 224 rw-p 
+    159 of 192 rw-p 
+    136 of 53312 rw-p 
+    100 of 104 rw-p 
+    96 of 96 rw-p 
+    96 of 112 rw-p 
+    81 of 81 rw-p 
+    81 of 141 rw-p [heap]
+    61 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+== 3-steady private MB 2710 {'files': 17, 'heap': 77, 'wasm memory/huge region': 567, 'other anonymous': 1811, 'JIT code': 237}
+    239 of 288 rw-p 
+    215 of 512 rw-p 
+    213 of 512 rw-p 
+    159 of 192 rw-p 
+    136 of 53312 rw-p 
+    100 of 104 rw-p 
+    96 of 96 rw-p 
+    96 of 112 rw-p 
+    81 of 81 rw-p 
+    77 of 139 rw-p [heap]
+    61 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+== 5-forced-gc private MB 1225 {'files': 17, 'heap': 75, 'wasm memory/huge region': 319, 'other anonymous': 704, 'JIT code': 108}
+    215 of 512 rw-p 
+    102 of 53312 rw-p 
+    75 of 139 rw-p [heap]
+    61 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    29 of 53 rw-p 
+    18 of 63 rw-p 
+    10 of 10 r--p /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    9 of 25 rw-p 
+    9 of 9 rw-p 
+    7 of 7 rw-p 
+    7 of 7 rw-p 
+11:56:29.056 [memory] added up 679 MB (highest 679 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB | game files 0.0 MB | other files 96 MB | largest: /boxedwine.zip 96 MB | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time) | JIT code 35 MB in 429 groups (7000 blocks) | JIT cache code 36 MB (108 of 129 groups in use)
+11:55:07.602 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=114.2 on=0% draws/frame=420.0
+11:55:12.638 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=118.5 on=25% draws/frame=420.0
+11:55:17.672 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=121.7 on=0% draws/frame=420.0
+11:55:22.711 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=117.1 on=25% draws/frame=420.0
+11:55:27.774 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=120.3 on=19% draws/frame=420.0
+11:55:32.802 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=119.9 on=5% draws/frame=420.0
+11:55:37.830 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=117.7 on=25% draws/frame=420.0
+11:55:42.866 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=120.5 on=0% draws/frame=420.0
+11:55:47.901 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=119.1 on=25% draws/frame=420.0
+11:55:52.936 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=119.9 on=0% draws/frame=420.0
+11:55:57.966 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=119.1 on=25% draws/frame=420.0
+11:56:03.004 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=121.5 on=21% draws/frame=420.0
+11:56:08.035 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=122.6 on=2% draws/frame=420.0
+11:56:13.074 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=118.9 on=25% draws/frame=420.0
+11:56:18.107 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=120.8 on=0% draws/frame=420.0
+11:56:23.135 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=113.0 on=26% draws/frame=420.0
+11:56:28.164 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=126.7 on=2% draws/frame=420.0
+11:56:24.144 [engine] [?25h[MIPS] count=130 raw=490 avg=499 min=462 max=542 warmAvg=483 warmSamples=111
