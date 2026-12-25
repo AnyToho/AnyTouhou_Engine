@@ -238,6 +238,41 @@
   let startup = Promise.resolve();
   let exeList = [];
   let running = false;    // true once a program has been started
+  // ?lean=1 on Safari: make the browser throw away what is no longer used. Safari's collector only counts JavaScript
+  // memory, so it does not notice hundreds of MB of unused emulator memory and compiled code. After a reload even the
+  // whole emulator of the page before stays (measured in WebKit 18.2: 2.7 GB instead of 1.3 GB). Empty ArrayBuffers
+  // count for the collector but take no real memory, because nothing is ever written to them. Two canaries tell when
+  // it worked: the first is new, so any collection removes it; the second has survived one by then, so only a full one does.
+  const NEEDS_NUDGE = LEAN && /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg\//.test(navigator.userAgent) && typeof WeakRef === 'function';
+  let tidying = null;
+  function tidyMemory(reason) {
+    if (!NEEDS_NUDGE) return Promise.resolve(false);
+    tidying ||= (async () => {
+      const started = performance.now();
+      let spent = 0;
+      const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const until = async (ref) => {
+        while (ref.deref()) {
+          if (spent >= 6144) return false;
+          new ArrayBuffer(64 * 1048576); // never touched
+          spent += 64;
+          await pause(30); // a WeakRef that was looked at stays alive until the current task ends
+        }
+        return true;
+      };
+      let ok = false;
+      try {
+        const holder = { old: { canary: 1 } };
+        const old = new WeakRef(holder.old);
+        ok = await until((() => new WeakRef({ canary: 2 }))());
+        if (ok) { holder.old = null; ok = await until(old); }
+      } catch (error) { log(`Lean: tidying stopped (${error.message || error}).`, 'memory'); }
+      log(`Lean: memory tidied ${reason}: ${ok ? 'full collection done' : 'no full collection seen'} after ${Math.round(performance.now() - started)} ms (${spent} MB of empty buffers).`, 'memory');
+      return ok;
+    })().finally(() => { tidying = null; });
+    return tidying;
+  }
+
   let leanFile = null;    // ?lean=1: the Wine image as a file in browser storage
   let baseImage = null;   // Promise<Uint8Array> for boxedwine.zip (a Blob with ?lean=1)
 
@@ -2891,6 +2926,7 @@
       engineLoaded = true;
       checkEngineHooks();
       await waitUntilReady();
+      await tidyMemory('after loading the engine');
       if (leanBlob) {
         leanFile = Dock.installer.createLeanFile({ FS: window.FS, path: `/${ROOT_ZIP}`, blob: leanBlob, listKey: 'anytouhou-lean-base', log: (text) => log(text, 'memory') });
         await leanFile.preload();
@@ -3427,6 +3463,7 @@
 
   function runProgram() {
     leanFile?.start(); // from here on, pieces of the Wine image that nobody reads are forgotten
+    for (const seconds of [20, 45, 90]) setTimeout(() => tidyMemory(`${seconds} s after the start`), seconds * 1000);
     try {
       // The engine adds LANG/LC_ALL=en_US.UTF-8 only when they are not given. glibc lets LC_ALL
       // override LANG, so this one value is enough. The shell's env parameter needs quoted
@@ -3550,7 +3587,7 @@
     setupTouch();
     // On a first visit the service worker reloads the page straight away, which would
     // cut this download short. Launch starts it later if it did not start here.
-    if (window.crossOriginIsolated) startBaseImage();
+    if (window.crossOriginIsolated) tidyMemory('at page start (the page before this one)').finally(() => { if (!baseImage) startBaseImage(); });
     else showBase(0, 'Setting up the page. It reloads once on the first visit.');
     $('base-reload').addEventListener('click', () => startBaseImage(true));
     $('refresh-files').addEventListener('click', refreshSiteFiles);

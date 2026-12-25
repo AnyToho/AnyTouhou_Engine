@@ -17,10 +17,11 @@ jobs:
       max-parallel: 5
       matrix:
         include:
-          - {os: ubuntu-24.04, name: l-base, q: "?engine=jitLegacyNoTail&lazy=1", opts: "NUDGE=1"}
-          - {os: ubuntu-24.04, name: l-lean, q: "?engine=jitLegacyNoTail&lazy=1&lean=1", opts: "NUDGE=1"}
-          - {os: ubuntu-24.04, name: l-nocache, q: "?engine=jitLegacyNoTail&lazy=1&lean=1&jitcache=off", opts: "NUDGE=1"}
-          - {os: ubuntu-24.04, name: l-interp, q: "?engine=releaseLegacy&lazy=1&lean=1", opts: "NUDGE=1"}
+          - {os: ubuntu-24.04, name: l-lean, q: "?engine=jitLegacyNoTail&lazy=1&lean=1"}
+          - {os: ubuntu-24.04, name: l-lean2, q: "?engine=jitLegacyNoTail&lazy=1&lean=1", eng: eng-lean}
+          - {os: ubuntu-24.04, name: l-lean2-nocache, q: "?engine=jitLegacyNoTail&lazy=1&lean=1&jitcache=off", eng: eng-lean}
+          - {os: ubuntu-24.04, name: l-nobbq, q: "?engine=jitLegacyNoTail&lazy=1&lean=1", opts: "JSC_thresholdForBBQOptimizeAfterWarmUp=2000000000 JSC_thresholdForBBQOptimizeSoon=2000000000"}
+          - {os: ubuntu-24.04, name: l-noomg, q: "?engine=jitLegacyNoTail&lazy=1&lean=1", opts: "JSC_thresholdForOMGOptimizeAfterWarmUp=2000000000 JSC_thresholdForOMGOptimizeSoon=2000000000"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -30,6 +31,7 @@ jobs:
           ls -l site/base.zip
           perl -pi -e "s#ROOT_ZIP_URL = .https[^;]*;#ROOT_ZIP_URL = 'base.zip';#" site/app.js; grep -n "ROOT_ZIP_URL =" site/app.js
           [ -d overlay ] && cp -R overlay/. site/ || true
+          [ -n "${{ matrix.eng }}" ] && cp ${{ matrix.eng }}/* site/ || true
           python3 -m pip install --break-system-packages playwright==1.49.1 2>&1 | tail -1
           python3 -m playwright install --with-deps webkit 2>&1 | tail -4
       - run: |
