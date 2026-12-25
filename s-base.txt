@@ -1,0 +1,19 @@
+0 ran []
+1 ran []
+== start 1 private MB 2621 {'files': 17, 'heap': 77, 'wasm memory/huge region': 546, 'other anonymous': 1760, 'JIT code': 219}
+2 ran []
+3 ran []
+4 ran []
+5 ran []
+== start 5 private MB 2660 {'files': 17, 'heap': 115, 'wasm memory/huge region': 431, 'other anonymous': 1876, 'JIT code': 220}
+6 ran []
+7 ran []
+8 crash Page.evaluate: Target page, context or browser has been closed
+9 ran []
+== start 9 private MB 1679 {'files': 17, 'heap': 62, 'wasm memory/huge region': 314, 'other anonymous': 1160, 'JIT code': 125}
+10 ran []
+11 ran []
+12 ran []
+13 ran []
+== start 13 private MB 2431 {'files': 17, 'heap': 102, 'wasm memory/huge region': 544, 'other anonymous': 1547, 'JIT code': 219}
+RESULT starts ok 13 {'crash': 1, 'error': 0, 'timeout': 0}
