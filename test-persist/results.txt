@@ -1,0 +1,952 @@
+Test concurrent X11 initialization ... OK
+Test DSP Audio Write Math ... OK
+Test fast mode selection helpers ... OK
+Test single-thread scheduler timed turns ... OK
+Test single-thread scheduler timer deadlines ... OK
+Test WASM JIT materialized flag conditions ... OK
+Test WASM JIT loop carried registers ... OK
+Test WASM JIT loop carried fault state ... OK
+Test WASM JIT loop carried code write state ... OK
+Test WASM JIT forward branches within loops ... OK
+Test WASM JIT forward branches across blocks and loops ... OK
+Test WASM JIT REP MOVSD cached state ... OK
+Test WASM JIT loop reachability and cleanup jumps ... OK
+Test WASM JIT multiple separate loops ... OK
+Test WASM JIT conditional side exits ... OK
+Test WASM JIT SSE compare conditions ... OK
+Test WASM JIT x87 stack cache ... OK
+Test WASM JIT x87 cache memory paths ... OK
+Test WASM JIT x87 cached integer stores ... OK
+Test WASM JIT x87 cached 64-bit integers ... OK
+Test WASM JIT x87 inline raw integer conversion ... OK
+Test WASM JIT x87 cached integer faults ... OK
+Test WASM JIT x87 cached extended transfers ... OK
+Test WASM JIT x87 cached BCD transfers ... OK
+Test WASM JIT x87 inline extended stores ... OK
+Test WASM JIT x87 inline extended store loops ... OK
+Test WASM JIT x87 inline BCD decoding ... OK
+Test WASM JIT x87 inline BCD stores ... OK
+Test WASM JIT x87 inline BCD store loops ... OK
+Test WASM JIT x87 cached ten-byte faults ... OK
+Test WASM JIT x87 cached classification ... OK
+Test WASM JIT x87 register math calls ... OK
+Test WASM JIT x87 math result sequences ... OK
+Test WASM JIT x87 math result representations ... OK
+Test WASM JIT x87 math representation loops ... OK
+Test WASM JIT x87 math representation faults ... OK
+Test WASM JIT x87 math loops ... OK
+Test WASM JIT x87 math fault state ... OK
+Test WASM JIT x87 cached remainders ... OK
+Test WASM JIT x87 inline remainder input classes ... OK
+Test WASM JIT x87 inline remainder conversion loops ... OK
+Test WASM JIT x87 inline remainder conversion faults ... OK
+Test WASM JIT x87 remainder quotient limits ... OK
+Test WASM JIT x87 extended remainder special values ... OK
+Test WASM JIT x87 remainder special loops ... OK
+Test WASM JIT x87 remainder special faults ... OK
+Test WASM JIT x87 exact extended remainders ... OK
+Test WASM JIT x87 exact remainder inputs ... OK
+Test WASM JIT x87 exact remainder loops ... OK
+Test WASM JIT x87 exact remainder faults ... OK
+Test WASM JIT x87 exact zero quotients ... OK
+Test WASM JIT x87 power-of-two divisors ... OK
+Test WASM JIT x87 power-of-two remainder loops ... OK
+Test WASM JIT x87 power-of-two remainder faults ... OK
+Test WASM JIT x87 dyadic extended remainders ... OK
+Test WASM JIT x87 dyadic remainder boundaries ... OK
+Test WASM JIT x87 dyadic remainder loops ... OK
+Test WASM JIT x87 dyadic remainder faults ... OK
+Test WASM JIT x87 cached scale and extraction ... OK
+Test WASM JIT x87 complete inline extraction ... OK
+Test WASM JIT x87 inline scaling range ... OK
+Test WASM JIT x87 inline nonfinite scaling ... OK
+Test WASM JIT x87 nonfinite scaling loops ... OK
+Test WASM JIT x87 nonfinite scaling faults ... OK
+Test WASM JIT x87 extended scaling rounding ... OK
+Test WASM JIT x87 extended scaling special values ... OK
+Test WASM JIT x87 extended scaling loops ... OK
+Test WASM JIT x87 extended scaling faults ... OK
+Test WASM JIT x87 extraction and scaling range loops ... OK
+Test WASM JIT x87 special arithmetic loops ... OK
+Test WASM JIT x87 special arithmetic fault state ... OK
+Test WASM JIT x87 inline extended conversion ... OK
+Test WASM JIT x87 inline conversion loops ... OK
+Test WASM JIT x87 inline conversion fault state ... OK
+Test WASM JIT x87 cached environments ... OK
+Test WASM JIT x87 cached environment loops ... OK
+Test WASM JIT x87 cached environment faults ... OK
+Test WASM JIT x87 full state transfers ... OK
+Test WASM JIT x87 saved double conversion ... OK
+Test WASM JIT x87 full state loops ... OK
+Test WASM JIT x87 full state faults ... OK
+Test WASM JIT x87 cache exit boundaries ... OK
+Test WASM JIT x87 cached comparisons and status ... OK
+Test WASM JIT x87 cached register and unary operations ... OK
+Test WASM JIT x87 cached conditional operations ... OK
+Test WASM JIT x87 cached division and rounding ... OK
+Test WASM JIT x87 cached division and rounding faults ... OK
+Test WASM JIT x87 cache fault state ... OK
+Test WASM JIT XMM cache transitions ... OK
+Test WASM JIT XMM cache fault state ... OK
+Test WASM JIT subblock entries and invalidation ... OK
+Test WASM JIT fixed replacement backend preparation is transactional ... OK
+Test WASM JIT runtime module merger ... OK
+Test WASM JIT runtime batch policy ... OK
+Test WASM JIT abandoned block runs in the interpreter ... OK
+Test WASM JIT mapped file range ... OK
+Test WASM JIT cold string fallback ... OK
+Test ST WASM JIT instruction budget ... OK
+Test WASM JIT runtime grouping ... OK
+Test WASM JIT pending lifecycle ... OK
+Test WASM JIT tiny anonymous promotion ... OK
+Test WASM JIT grouped OOM recovery ... OK
+Test WASM JIT OOM retry after release ... OK
+Test WASM JIT indirect cache state ... OK
+Test flags across indirect JIT block boundary ... OK
+Test JIT overlapping direct jump target ... OK
+Test JIT branch target at block end ... OK
+Test JIT OpenGL state and code invalidation ... OK
+Test JIT direct arithmetic flags ... OK
+Test JIT direct INC/DEC flags ... OK
+Test JIT direct NEG flags ... OK
+Test JIT direct ADC/SBB flags ... OK
+Test JIT direct nonzero shift flags ... OK
+Test JIT direct nonzero double-shift flags ... OK
+Test JIT direct bit-test carry ... OK
+Test JIT direct count-one rotate flags ... OK
+Test JIT decoded chain boundary ... OK
+Test 32-bit Memory Access ... OK
+Test 16-bit Memory Access ... OK
+Test Add R8,R8 000 ... OK
+Test Add E8,R8 000 ... OK
+Test Add R16,R16 001 ... OK
+Test Add E16,R16 001 ... OK
+Test Add R32,R32 001 ... OK
+Test Add E32,R32 001 ... OK
+Test Add R8,R8 002 ... OK
+Test Add R8,E8 002 ... OK
+Test Add R16,R16 003 ... OK
+Test Add R16,E16 003 ... OK
+Test Add R32,R32 003 ... OK
+Test Add R32,E32 003 ... OK
+Test Add AL,Ib 004 ... OK
+Test Add AX,Iw 005 ... OK
+Test Add EAX,Id 005 ... OK
+Test Push ES 006 ... OK
+Test Push ES 206 ... OK
+Test Pop ES 007 ... OK
+Test Pop ES 207 ... OK
+Test Or R8,R8 008 ... OK
+Test Or E8,R8 008 ... OK
+Test Or R16,R16 009 ... OK
+Test Or E16,R16 009 ... OK
+Test Or R32,R32 009 ... OK
+Test Or E32,R32 009 ... OK
+Test Or R8,R8 00a ... OK
+Test Or R8,E8 00a ... OK
+Test Or R16,R16 00b ... OK
+Test Or R16,E16 00b ... OK
+Test Or R32,R32 00b ... OK
+Test Or R32,E32 00b ... OK
+Test Or AL,Ib 00c ... OK
+Test Or AX,Iw 00d ... OK
+Test Or EAX,Id 00d ... OK
+Test Push CS 00e ... OK
+Test Push CS 20e ... OK
+Test Adc R8,R8 010 ... OK
+Test Adc E8,R8 010 ... OK
+Test Adc R16,R16 011 ... OK
+Test Adc E16,R16 011 ... OK
+Test Adc R32,R32 011 ... OK
+Test Adc E32,R32 011 ... OK
+Test Adc R8,R8 012 ... OK
+Test Adc R8,E8 012 ... OK
+Test Adc R16,R16 013 ... OK
+Test Adc R16,E16 013 ... OK
+Test Adc R32,R32 013 ... OK
+Test Adc R32,E32 013 ... OK
+Test Adc AL,Ib 014 ... OK
+Test Adc AX,Iw 015 ... OK
+Test Adc EAX,Id 015 ... OK
+Test Push SS 016 ... OK
+Test Push SS 216 ... OK
+Test Pop SS 017 ... OK
+Test Pop SS 217 ... OK
+Test Sbb R8,R8 018 ... OK
+Test Sbb E8,R8 018 ... OK
+Test Sbb R16,R16 019 ... OK
+Test Sbb E16,R16 019 ... OK
+Test Sbb R32,R32 019 ... OK
+Test Sbb E32,R32 019 ... OK
+Test Sbb R8,R8 01a ... OK
+Test Sbb R8,E8 01a ... OK
+Test Sbb R16,R16 01b ... OK
+Test Sbb R16,E16 01b ... OK
+Test Sbb R32,R32 01b ... OK
+Test Sbb R32,E32 01b ... OK
+Test Sbb AL,Ib 01c ... OK
+Test Sbb AX,Iw 01d ... OK
+Test Sbb EAX,Id 01d ... OK
+Test Push DS 01e ... OK
+Test Push DS 21e ... OK
+Test Pop DS 01f ... OK
+Test Pop DS 21f ... OK
+Test And R8,R8 020 ... OK
+Test And E8,R8 020 ... OK
+Test And R16,R16 021 ... OK
+Test And E16,R16 021 ... OK
+Test And R32,R32 021 ... OK
+Test And E32,R32 021 ... OK
+Test And R8,R8 022 ... OK
+Test And R8,E8 022 ... OK
+Test And R16,R16 023 ... OK
+Test And R16,E16 023 ... OK
+Test And R32,R32 023 ... OK
+Test And R32,E32 023 ... OK
+Test And AL,Ib 024 ... OK
+Test And AX,Iw 025 ... OK
+Test And EAX,Id 025 ... OK
+Test Seg ES 026 ... OK
+Test Seg ES 226 ... OK
+Test DAA 027 ... OK
+Test Sub R8,R8 028 ... OK
+Test Sub E8,R8 028 ... OK
+Test Sub R16,R16 029 ... OK
+Test Sub E16,R16 029 ... OK
+Test Sub R32,R32 029 ... OK
+Test Sub E32,R32 029 ... OK
+Test Sub R8,R8 02a ... OK
+Test Sub R8,E8 02a ... OK
+Test Sub R16,R16 02b ... OK
+Test Sub R16,E16 02b ... OK
+Test Sub R32,R32 02b ... OK
+Test Sub R32,E32 02b ... OK
+Test Sub AL,Ib 02c ... OK
+Test Sub AX,Iw 02d ... OK
+Test Sub EAX,Id 02d ... OK
+Test Seg CS 02e ... OK
+Test Seg CS 22e ... OK
+Test DAS 02f ... OK
+Test Xor R8,R8 030 ... OK
+Test Xor E8,R8 030 ... OK
+Test Xor R16,R16 031 ... OK
+Test Xor E16,R16 031 ... OK
+Test Xor R32,R32 031 ... OK
+Test Xor E32,R32 031 ... OK
+Test Xor R8,R8 032 ... OK
+Test Xor R8,E8 032 ... OK
+Test Xor R16,R16 033 ... OK
+Test Xor R16,E16 033 ... OK
+Test Xor R32,R32 033 ... OK
+Test Xor R32,E32 033 ... OK
+Test Xor AL,Ib 034 ... OK
+Test Xor AX,Iw 035 ... OK
+Test Xor EAX,Id 035 ... OK
+Test Seg SS 036 ... OK
+Test Seg SS 236 ... OK
+Test AAA 037 ... OK
+Test Cmp R8,R8 038 ... OK
+Test Cmp E8,R8 038 ... OK
+Test Cmp R16,R16 039 ... OK
+Test Cmp E16,R16 039 ... OK
+Test Cmp R32,R32 039 ... OK
+Test Cmp E32,R32 039 ... OK
+Test Cmp R8,R8 03a ... OK
+Test Cmp R8,E8 03a ... OK
+Test Cmp R16,R16 03b ... OK
+Test Cmp R16,E16 03b ... OK
+Test Cmp R32,R32 03b ... OK
+Test Cmp R32,E32 03b ... OK
+Test Cmp AL,Ib 03c ... OK
+Test Cmp AX,Iw 03d ... OK
+Test Cmp EAX,Id 03d ... OK
+Test Seg DS 03e ... OK
+Test Seg DS 23e ... OK
+Test AAS 03f ... OK
+Test Inc R16 040 ... OK
+Test Inc R32 240 ... OK
+Test Dec R16 048 ... OK
+Test Dec R32 248 ... OK
+Test Push R16 050 ... OK
+Test Push R32 250 ... OK
+Test Pop R16 058 ... OK
+Test Pop R32 258 ... OK
+Test PushA 060 ... OK
+Test PushA 260 ... OK
+Test PopA 061 ... OK
+Test PopA 261 ... OK
+Test Bound R16,M16 062 ... OK
+Test Bound R32,M32 262 ... OK
+Test Seg FS 064 ... OK
+Test Seg FS 264 ... OK
+Test Seg GS 065 ... OK
+Test Seg GS 265 ... OK
+Test Operand size prefix 066 ... OK
+Test Operand size prefix 266 ... OK
+Test Address prefix 067 ... OK
+Test Address prefix 267 ... OK
+Test Push Iw 068 ... OK
+Test Push Id 268 ... OK
+Test IMul R16,E16,Iw 069 ... OK
+Test IMul R32,E32,Id 269 ... OK
+Test Push Ib 06a ... OK
+Test Push Ib 26a ... OK
+Test IMul R16,E16,Ib 06b ... OK
+Test IMul R32,E32,Ib 26b ... OK
+Test JO 070 ... OK
+Test JO 270 ... OK
+Test JNO 071 ... OK
+Test JNO 271 ... OK
+Test JB 072 ... OK
+Test JB 272 ... OK
+Test JNB 073 ... OK
+Test JNB 273 ... OK
+Test JZ 074 ... OK
+Test JZ 274 ... OK
+Test JNZ 075 ... OK
+Test JNZ 275 ... OK
+Test JBE 076 ... OK
+Test JBE 276 ... OK
+Test JNBE 077 ... OK
+Test JNBE 277 ... OK
+Test JS 078 ... OK
+Test JS 278 ... OK
+Test JNS 079 ... OK
+Test JNS 279 ... OK
+Test JP 07a ... OK
+Test JP 27a ... OK
+Test JNP 07b ... OK
+Test JNP 27b ... OK
+Test JL 07c ... OK
+Test JL 27c ... OK
+Test JNL 07d ... OK
+Test JNL 27d ... OK
+Test JLE 07e ... OK
+Test JLE 27e ... OK
+Test JNLE 07f ... OK
+Test JNLE 27f ... OK
+Test Add E8,Ib 080 ... OK
+Test Or E8,Ib 080 ... OK
+Test Adc E8,Ib 080 ... OK
+Test Sbb E8,Ib 080 ... OK
+Test And E8,Ib 080 ... OK
+Test Sub E8,Ib 080 ... OK
+Test Xor E8,Ib 080 ... OK
+Test Cmp E8,Ib 080 ... OK
+Test Add E8,Ib 280 ... OK
+Test Or E8,Ib 280 ... OK
+Test Adc E8,Ib 280 ... OK
+Test Sbb E8,Ib 280 ... OK
+Test And E8,Ib 280 ... OK
+Test Sub E8,Ib 280 ... OK
+Test Xor E8,Ib 280 ... OK
+Test Cmp E8,Ib 280 ... OK
+Test Add E16,Iw 081 ... OK
+Test Or E16,Iw 081 ... OK
+Test Adc E16,Iw 081 ... OK
+Test Sbb E16,Iw 081 ... OK
+Test And E16,Iw 081 ... OK
+Test Sub E16,Iw 081 ... OK
+Test Xor E16,Iw 081 ... OK
+Test Cmp E16,Iw 081 ... OK
+Test Add E32,Id 281 ... OK
+Test Or E32,Id 281 ... OK
+Test Adc E32,Id 281 ... OK
+Test Sbb E32,Id 281 ... OK
+Test And E32,Id 281 ... OK
+Test Sub E32,Id 281 ... OK
+Test Xor E32,Id 281 ... OK
+Test Cmp E32,Id 281 ... OK
+Test Add E8,Ib 082 ... OK
+Test Or E8,Ib 082 ... OK
+Test Adc E8,Ib 082 ... OK
+Test Sbb E8,Ib 082 ... OK
+Test And E8,Ib 082 ... OK
+Test Sub E8,Ib 082 ... OK
+Test Xor E8,Ib 082 ... OK
+Test Cmp E8,Ib 082 ... OK
+Test Add E8,Ib 282 ... OK
+Test Or E8,Ib 282 ... OK
+Test Adc E8,Ib 282 ... OK
+Test Sbb E8,Ib 282 ... OK
+Test And E8,Ib 282 ... OK
+Test Sub E8,Ib 282 ... OK
+Test Xor E8,Ib 282 ... OK
+Test Cmp E8,Ib 282 ... OK
+Test Add E16,Ib 083 ... OK
+Test Or E16,Ib 083 ... OK
+Test Adc E16,Ib 083 ... OK
+Test Sbb E16,Ib 083 ... OK
+Test And E16,Ib 083 ... OK
+Test Sub E16,Ib 083 ... OK
+Test Xor E16,Ib 083 ... OK
+Test Cmp E16,Ib 083 ... OK
+Test Add E32,Ib 283 ... OK
+Test Or E32,Ib 283 ... OK
+Test Adc E32,Ib 283 ... OK
+Test Sbb E32,Ib 283 ... OK
+Test And E32,Ib 283 ... OK
+Test Sub E32,Ib 283 ... OK
+Test Xor E32,Ib 283 ... OK
+Test Cmp E32,Ib 283 ... OK
+Test Test R8,R8 084 ... OK
+Test Test E8,R8 084 ... OK
+Test Test R8,R8 284 ... OK
+Test Test E8,R8 284 ... OK
+Test Test R16,R16 085 ... OK
+Test Test E16,R16 085 ... OK
+Test Test R32,R32 285 ... OK
+Test Test E32,R32 285 ... OK
+Test Xchg R8,R8 086 ... OK
+Test Xchg E8,R8 086 ... OK
+Test Xchg R8,R8 286 ... OK
+Test Xchg E8,R8 286 ... OK
+Test Xchg R16,R16 087 ... OK
+Test Xchg E16,R16 087 ... OK
+Test Xchg R32,R32 287 ... OK
+Test Xchg E32,R32 287 ... OK
+Test Mov R8,R8 088 ... OK
+Test Mov E8,R8 088 ... OK
+Test Mov R8,R8 288 ... OK
+Test Mov E8,R8 288 ... OK
+Test Mov R16,R16 089 ... OK
+Test Mov E16,R16 089 ... OK
+Test Mov R32,R32 289 ... OK
+Test Mov E32,R32 289 ... OK
+Test Mov R8,R8 08a ... OK
+Test Mov R8,E8 08a ... OK
+Test Mov R8,R8 28a ... OK
+Test Mov R8,E8 28a ... OK
+Test Mov R16,R16 08b ... OK
+Test Mov R16,E16 08b ... OK
+Test Mov R32,R32 28b ... OK
+Test Mov R32,E32 28b ... OK
+Test Mov E16,Sreg 08c ... OK
+Test Mov E32,Sreg 28c ... OK
+Test Lea R16,M 08d ... OK
+Test Lea R32,M 28d ... OK
+Test Mov Sreg,E16 08e ... OK
+Test Mov Sreg,E32 28e ... OK
+Test Pop E16 08f ... OK
+Test Pop E32 28f ... OK
+Test Xchg AX,AX 090 ... OK
+Test Xchg EAX,EAX 290 ... OK
+Test Xchg CX,AX 091 ... OK
+Test Xchg ECX,EAX 291 ... OK
+Test Xchg DX,AX 092 ... OK
+Test Xchg EDX,EAX 292 ... OK
+Test Xchg BX,AX 093 ... OK
+Test Xchg EBX,EAX 293 ... OK
+Test Xchg SP,AX 094 ... OK
+Test Xchg ESP,EAX 294 ... OK
+Test Xchg BP,AX 095 ... OK
+Test Xchg EBP,EAX 295 ... OK
+Test Xchg SI,AX 096 ... OK
+Test Xchg ESI,EAX 296 ... OK
+Test Xchg DI,AX 097 ... OK
+Test Xchg EDI,EAX 297 ... OK
+Test CmpXchg E8,R8 1b0 ... OK
+Test CmpXchg E8,R8 3b0 ... OK
+Test CmpXchg E16,R16 1b1 ... OK
+Test CmpXchg E32,R32 3b1 ... OK
+Test JIT cmpxchg branch after emulated op ... OK
+Test JIT cmpxchg emulate sync ... OK
+Test JIT cmpxchg prefix-skipped entry ... OK
+Test Cbw 098 ... OK
+Test Cwde 298 ... OK
+Test Cwd 099 ... OK
+Test Cdq 299 ... OK
+Test Pushf 09c ... OK
+Test Pushf 29c ... OK
+Test Cli raises protection fault ... OK
+Test prefixed cli raises protection fault ... OK
+Test overlong prefixed cli does not poison code cache ... OK
+Test int 2d raises interrupt protection fault ... OK
+Test int 3 immediate raises breakpoint ... OK
+Test int 4 raises overflow trap ... OK
+Test into raises conditional overflow trap ... OK
+Test integer divide fault metadata ... OK
+Test bound exceptions ... OK
+Test CPU exception instruction metadata ... OK
+Test absent segment exception metadata ... OK
+Test page fault metadata ... OK
+Test resume flag suppresses one execution breakpoint ... OK
+Test port I/O raises protection fault ... OK
+Test descriptor table queries ... OK
+Test descriptor selector queries ... OK
+Test hlt raises protection fault ... OK
+Test invalid interrupt raises protection fault ... OK
+Test control register access raises protection fault ... OK
+Test null segment moffs raises protection fault ... OK
+Test pop ss from code selector raises protection fault ... OK
+Test instruction fetch fault sets execute bit ... OK
+Test single-step raises trap ... OK
+Test single-step raises trap after ret ... OK
+Test icebp raises single-step trap ... OK
+Test divps raises SIMD exception ... OK
+Test divss raises SIMD exception ... OK
+Test SSE divide fast path decision ... OK
+Test x87 divide fast path decision ... OK
+Test x87 exception summary state ... OK
+Test x87 fwait raises pending exception ... OK
+Test JIT signal pending reset ... OK
+Test JIT signal pending queued signal ... OK
+Test JIT signal pending dispatch ... OK
+Test hardware breakpoint raises trap ... OK
+Test hardware breakpoint ignores non-executable address ... OK
+Test dormant execution breakpoints keep block execution ... OK
+Test execution breakpoint mapping changes ... OK
+Test execution breakpoint shared address space ... OK
+Test data hardware breakpoint raises trap ... OK
+Test default user segments use GDT selectors ... OK
+Test signal handler segments use GDT selectors ... OK
+Test Win16 pointer arithmetic ... OK
+Test segment fault leaves compiled block ... OK
+Test signal return refreshes code segment size ... OK
+Test alternate signal stack delivery semantics ... OK
+Test SA_ONSTACK without an alternate stack ... OK
+Test sigaltstack reports actual stack state ... OK
+Test signal return preserves loaded invalid TLS selector ... OK
+Test signal return discards handler lazy flags ... OK
+Test signal handler clears trace flag until return ... OK
+Test Sahf 09e ... OK
+Test Sahf 29e ... OK
+Test Lahf 09f ... OK
+Test Lahf 29f ... OK
+Test Mov AL,Ob 0a0 ... OK
+Test Mov AL,Ob 2a0 ... OK
+Test Mov AX,Ow 0a1 ... OK
+Test Mov EAX,Od 2a1 ... OK
+Test Mov Ob,AL 0a2 ... OK
+Test Mov Ob,AL 2a2 ... OK
+Test Mov Ow,AX 0a3 ... OK
+Test Mov Od,EAX 2a3 ... OK
+Test Call Far16 09a ... OK
+Test Call Far32 29a ... OK
+Test Movsb 0a4 ... OK
+Test Movsb 2a4 ... OK
+Test Movsw 0a5 ... OK
+Test Movsd 2a5 ... FAILED
+Test Cmpsb 0a6 ... OK
+Test Cmpsb 2a6 ... OK
+Test Cmpsw 0a7 ... OK
+Test Cmpsd 2a7 ... OK
+Test Test AL,Ib 0a8 ... OK
+Test Test AL,Ib 2a8 ... OK
+Test Test AX,Iw 0a9 ... OK
+Test Test EAX,Id 2a9 ... OK
+Test Stosb 0aa ... OK
+Test Stosb 2aa ... OK
+Test Stosw 0ab ... OK
+Test Stosd 2ab ... OK
+Test Lodsb 0ac ... OK
+Test Lodsb 2ac ... OK
+Test Lodsw 0ad ... OK
+Test Lodsd 2ad ... OK
+Test Scasb 0ae ... OK
+Test Scasb 2ae ... OK
+Test Scasw 0af ... OK
+Test Scasd 2af ... OK
+Test MMX Movd 36e/37e ... OK
+Test MMX Movq 36f/37f ... OK
+Test MMX Unpack/Pack/Compare ... OK
+Test MMX Shift Imm 371/372/373 ... OK
+Test MMX Shift Reg ... OK
+Test MMX Saturating Arithmetic ... OK
+Test MMX Multiply/Subtract ... OK
+Test MMX Padd 3fc/3fd/3fe ... OK
+Test MMX Logic 3db/3df/3eb/3ef ... OK
+Test SSE Movups 310/311 ... OK
+Test SSE Movss f310/f311 ... OK
+Test SSE Logic 354/355/356/357 ... OK
+Test SSE Addps 358 ... OK
+Test SSE Move/Unpack 312/313/316/317/328/329 ... OK
+Test SSE Movntps 32b ... OK
+Test SSE Convert 32a/32c/32d ... OK
+Test SSE Compare Flags 32e/32f ... OK
+Test SSE Movmsk/Approx 350/351/352/353 ... OK
+Test SSE Arithmetic 358/359/35c/35d/35e/35f ... OK
+Test SSE Pshufw 370 ... OK
+Test SSE2 Move ... OK
+Test SSE2 Unpack/Shuffle ... OK
+Test SSE2 Pack/Compare ... OK
+Test SSE2 Shift ... OK
+Test SSE2 Convert ... OK
+Test SSE2 Compare Flags ... OK
+Test SSE2 Arithmetic ... OK
+Test SSE2 Transfers ... OK
+Test SSE2 Packed Arithmetic ... OK
+Test Mov R8,Ib 0b0 ... OK
+Test Mov R8,Ib 2b0 ... OK
+Test Mov R16,Iw 0b8 ... OK
+Test Mov R32,Id 2b8 ... OK
+Test Shift E8,Ib 0c0 ... OK
+Test Shift E8,Ib 2c0 ... OK
+Test Shift E16,Ib 0c1 ... OK
+Test Shift E32,Ib 2c1 ... OK
+Test Mov E8,Ib 0c6 ... OK
+Test Mov E8,Ib 2c6 ... OK
+Test Mov E16,Iw 0c7 ... OK
+Test Mov E32,Id 2c7 ... OK
+Test Les R16,M16 c4 ... OK
+Test Les R32,M32 2c4 ... OK
+Test Lds R16,M16 c5 ... OK
+Test Lds R32,M32 2c5 ... OK
+Test Retn16,Iw 0c2 ... OK
+Test Retn32,Iw 2c2 ... OK
+Test Retn16 0c3 ... OK
+Test Retn32 2c3 ... OK
+Test Call Jw 0e8 ... OK
+Test Call Jd 2e8 ... OK
+Test Call R16 0ff ... OK
+Test Call E16 0ff ... OK
+Test Call Far E16 0ff ... OK
+Test Call R32 2ff ... OK
+Test Call E32 2ff ... OK
+Test Call Far E32 2ff ... OK
+Test Enter16 0c8 ... OK
+Test Enter32 2c8 ... OK
+Test Leave16 0c9 ... OK
+Test Leave32 2c9 ... OK
+Test Shift E8,1 0d0 ... OK
+Test Shift E8,1 2d0 ... OK
+Test Shift E16,1 0d1 ... OK
+Test Shift E32,1 2d1 ... OK
+Test Shift E8,CL 0d2 ... OK
+Test Shift E8,CL 2d2 ... OK
+Test Shift E16,CL 0d3 ... OK
+Test Shift E32,CL 2d3 ... OK
+Test SHR/RCL bit reversal with LOOPNZ ... OK
+Test rotate preserves lazy ZF/SF across block entries ... OK
+Test AAM 0d4 ... OK
+Test AAD 0d5 ... OK
+Test Salc 0d6 ... OK
+Test Salc 2d6 ... OK
+Test Xlat 0d7 ... OK
+Test Xlat 2d7 ... OK
+Test FPU D8 0d8 ... OK
+Test FPU D8 2d8 ... OK
+Test FPU D9 0d9 ... OK
+Test FPU D9 2d9 ... OK
+Test FPU DA 0da ... OK
+Test FPU DA 2da ... OK
+Test FPU DB 0db ... OK
+Test FPU DB 2db ... OK
+Test FPU DC 0dc ... OK
+Test FPU DC 2dc ... OK
+Test FPU DD 0dd ... OK
+Test FPU DD 2dd ... OK
+Test FPU DE 0de ... OK
+Test FPU DE 2de ... OK
+Test FPU DF 0df ... OK
+Test FPU DF 2df ... OK
+Test LoopNZ 0e0 ... OK
+Test LoopNZ 2e0 ... OK
+Test LoopZ 0e1 ... OK
+Test LoopZ 2e1 ... OK
+Test Loop 0e2 ... OK
+Test Loop 2e2 ... OK
+Test Jcxz 0e3 ... OK
+Test Jecxz 2e3 ... OK
+Test Jmp Jw 0e9 ... OK
+Test Jmp Jd 2e9 ... OK
+Test Cmc 0f5 ... OK
+Test Cmc 2f5 ... OK
+Test Test E8,Ib 0f6 ... OK
+Test Test E8,Ib /1 0f6 ... OK
+Test Not E8 0f6 ... OK
+Test Neg E8 0f6 ... OK
+Test Mul R8/E8 0f6 ... OK
+Test IMul R8/E8 0f6 ... OK
+Test Div R8/E8 0f6 ... OK
+Test IDiv R8/E8 0f6 ... OK
+Test Test E8,Ib 2f6 ... OK
+Test Test E8,Ib /1 2f6 ... OK
+Test Not E8 2f6 ... OK
+Test Neg E8 2f6 ... OK
+Test Mul R8/E8 2f6 ... OK
+Test IMul R8/E8 2f6 ... OK
+Test Div R8/E8 2f6 ... OK
+Test IDiv R8/E8 2f6 ... OK
+Test Test E16,Iw 0f7 ... OK
+Test Test E16,Iw /1 0f7 ... OK
+Test Not E16 0f7 ... OK
+Test Neg E16 0f7 ... OK
+Test Mul R16/E16 0f7 ... OK
+Test IMul R16/E16 0f7 ... OK
+Test Div R16/E16 0f7 ... OK
+Test IDiv R16/E16 0f7 ... OK
+Test Test E32,Id 2f7 ... OK
+Test Test E32,Id /1 2f7 ... OK
+Test Not E32 2f7 ... OK
+Test Neg E32 2f7 ... OK
+Test Mul R32/E32 2f7 ... OK
+Test IMul R32/E32 2f7 ... OK
+Test Div R32/E32 2f7 ... OK
+Test IDiv R32/E32 2f7 ... OK
+Test Clc 0f8 ... OK
+Test Clc 2f8 ... OK
+Test Stc 0f9 ... OK
+Test Stc 2f9 ... OK
+Test Inc R8 0fe ... OK
+Test Inc E8 0fe ... OK
+Test Dec R8 0fe ... OK
+Test Dec E8 0fe ... OK
+Test Inc E16 0ff ... OK
+Test Dec E16 0ff ... OK
+Test Jmp E16 0ff ... OK
+Test Jmp Far E16 0ff ... OK
+Test Push E16 0ff ... OK
+Test Inc E32 2ff ... OK
+Test Dec E32 2ff ... OK
+Test Jmp E32 2ff ... OK
+Test Jmp Far E32 2ff ... OK
+Test Push E32 2ff ... OK
+Test Cmov R16,E16 140-14f ... OK
+Test Cmov R32,E32 340-34f ... OK
+Test Set E8 190-19f ... OK
+Test Set E8 390-39f ... OK
+Test Bt E16,R16 1a3 ... OK
+Test Bt E32,R32 3a3 ... OK
+Test Shld E16,R16,Ib 1a4 ... OK
+Test Shld E32,R32,Ib 3a4 ... OK
+Test Shld E16,R16,CL 1a5 ... OK
+Test Shld E32,R32,CL 3a5 ... OK
+Test Bts E16,R16 1ab ... OK
+Test Bts E32,R32 3ab ... OK
+Test Shrd E16,R16,Ib 1ac ... OK
+Test Shrd E32,R32,Ib 3ac ... OK
+Test Shrd E16,R16,CL 1ad ... OK
+Test Shrd E32,R32,CL 3ad ... OK
+Test IMUL R16,E16 1af ... OK
+Test IMUL R32,E32 3af ... OK
+Test Lss R16,M16 1b2 ... OK
+Test Lss R32,M32 3b2 ... OK
+Test Lfs R16,M16 1b4 ... OK
+Test Lfs R32,M32 3b4 ... OK
+Test Lgs R16,M16 1b5 ... OK
+Test Lgs R32,M32 3b5 ... OK
+Test Btr E16,R16 1b3 ... OK
+Test Btr E32,R32 3b3 ... OK
+Test Movzx R16,E8 1b6 ... OK
+Test Movzx R32,E8 3b6 ... OK
+Test Movzx R32,E16 3b7 ... OK
+Test Group8 E16,Ib 1ba ... OK
+Test Group8 E32,Ib 3ba ... OK
+Test Btc E16,R16 1bb ... OK
+Test Btc E32,R32 3bb ... OK
+Test Bsf R16,E16 1bc ... OK
+Test Bsf R32,E32 3bc ... OK
+Test Bsr R16,E16 1bd ... OK
+Test Bsr R32,E32 3bd ... OK
+Test Movsx R16,E8 1be ... OK
+Test Movsx R32,E8 3be ... OK
+Test Movsx R32,E16 3bf ... OK
+Test Xadd E8,R8 1c0 ... OK
+Test Xadd E8,R8 3c0 ... OK
+Test Xadd E16,R16 1c1 ... OK
+Test Xadd E32,R32 3c1 ... OK
+Test SSE Compare Immediate 3c2 ... OK
+Test SSE Insert/Extract/Shuffle ... OK
+Test SSE shuffle all masks and aliases ... OK
+Test ARM scalar truncation boundaries ... OK
+Test CmpXchg8b 3c7 ... OK
+Test Bswap 3c8-3cf ... OK
+Test Fxsave 3ae ... OK
+Test Fxrstor 3ae ... OK
+Test MMX Pmovmskb 3d7 ... OK
+Test MMX Pminub 3da ... OK
+Test MMX Pmaxub 3de ... OK
+Test MMX Pavgb 3e0 ... OK
+Test MMX Pavgw 3e3 ... OK
+Test MMX Pmulhuw 3e4 ... OK
+Test MMX Movntq 3e7 ... OK
+Test MMX Pminsw 3ea ... OK
+Test MMX Pmaxsw 3ee ... OK
+Test MMX Psadbw 3f6 ... OK
+Test MMX Maskmovq 3f7 ... OK
+Test Self Modifying Code ... OK
+Test Self Modifying Code using movsb ... OK
+Test Self Modifying Code Same Block(Previous) ... OK
+Test Self Modifying Code Same Block(Next) ... OK
+Test code-page copy-on-write references ... OK
+Test linear-memory alias and fault handling ... OK
+Test linear-memory fallback across unrelated backing pages ... OK
+Test linear-memory file and COW first touches ... OK
+Test linear-memory wraparound loads and stores ... OK
+Test JIT memory operand fault recovery ... OK
+Test JIT memory load preserves fault state ... OK
+Test linear-memory COW and shared clone mappings ... OK
+Test linear-memory code invalidation ... OK
+Test OpenGL linear-memory spans and fallback ... OK
+Test OpenGL linear-memory COW and code writes ... OK
+Test OpenGL guest pointer widths ... OK
+Test decoded op large-range removal ... OK
+Test JIT overlapping block unmap ... OK
+Test JIT overlapping block code removal ... OK
+Test JIT overlapping block ownership ... OK
+Test waitpid child selection ... OK
+Test X11 image IncludeInferiors and child coordinates ... OK
+Test X11 ClearArea backgrounds, clipping and exposures ... OK
+Test X11 map and remap backgrounds ... OK
+Test X11 image scanline padding ... OK
+Test X11 image capture bounds and padding ... OK
+Test X11 monochrome copy bit offsets, bounds and overlap ... OK
+Test X11 window readback and cursor save/restore ... OK
+Test X11 paletted drawing and clipping ... OK
+Test X11 tiled and stippled rectangle fills ... OK
+Test X11 shared palette invalidation ... OK
+Test X11 hidden window redraw invalidation ... OK
+Test X11 focus returns to a closing dialog's owner ... OK
+Test X11 display close and process exit destroy owned windows ... OK
+Test X11 window attributes across clients and remapping ... OK
+Test X11 pointer grab ownership across clients ... OK
+Test waitpid process publication lock order ... OK
+Test process signal wakes sigwait mask ... OK
+Test last thread deletion retains memory wrapper ... OK
+Test exit_group publishes status after cleanup ... OK
+Test termination pins thread during lookup ... OK
+Test native thread CPU affinity ... OK
+Test thread start publishes handle before entry ... OK
+Test hard links share identity, data, and xattrs ... OK
+Test mapped-file cache identity survives rename and hard link ... OK
+Test host folder sync updates loaded children ... OK
+Test writable host mounts preserve explicit permissions ... OK
+Test shared file mapping stays shared after growth ... OK
+Test shared file mapping clears resident bytes after truncate ... OK
+Test shared mapped write is visible to pread ... OK
+Test mapped-file cache linear block alignment ... OK
+Test pwrite updates resident shared mapping ... OK
+Test extending pwrite advances mapped-file cache length ... OK
+Test mapped-file mutation operation ordering ... OK
+Test mmap length reconcile orders with file mutation ... OK
+Test writeback preparation orders with file mutation ... OK
+Test mapped append descriptor writeback is positioned ... OK
+Test mapped writeback result semantics ... OK
+Test mapped append without positioned write target fails cleanly ... OK
+Test exact-end msync persists shared mapped bytes ... OK
+Test private msync does not persist COW bytes ... OK
+Test mapped cache teardown persists shared bytes ... OK
+Test final mapped retirement orders with descriptor mutation ... OK
+Test mapped writeback preparation allocation failure ... OK
+Test mapped retirement survives process destruction ... OK
+Test final mapped retirement I/O error is retryable ... OK
+Test final mapped retirement short write is retryable ... OK
+Test final mapped retirement serializes a new retain ... OK
+Test mmap rejects file offset overflow before replacement ... OK
+Test mlock validates mapped accessible ranges ... OK
+Test initial stack linear alignment ... OK
+Test ARM linear read address ... OK
+Test ARM scalar zero lanes ... OK
+Test ARM scalar zero fault recovery ... OK
+Test CLONE_VM child enters compiled parent code ... OK
+Test mmap thread stack end alignment ... OK
+Test ELF interpreter program header count ... OK
+Test ARM scalar zero lane propagation ... OK
+Test ARM direct scalar zero-lane operations ... OK
+Test JIT scalar SSE regions ... OK
+Test JIT divide fallback runs once ... OK
+Test JIT fallback EIP uses the live CS base ... OK
+Test lock-prefixed 32-bit read-modify-write ... OK
+Test lock-prefixed cmpxchg8b ... OK
+Test conditions on run-time lazy flag types ... OK
+Test native x87 math helpers ... OK
+Test native known lazy flag type ... OK
+Test native known lazy flag fault recovery ... OK
+Test msync rejects unmapped file range ... OK
+Test msync flushes range across fixed file overlay ... OK
+Test msync validates arguments and accepts anonymous ranges ... OK
+Test msync snapshot survives concurrent prefix trim ... OK
+Test mremap rounds non-aligned shrink ... OK
+Test file-backed mremap growth is rejected ... OK
+Test mprotect rejects write across read-only shared mapping ... OK
+Test native memory unmap removes offset reservation ... OK
+Test mapped-file offset page-index boundary ... OK
+Test middle fixed overlay rekeys right file mapping ... OK
+Test clone preserves mapped lease piece grouping ... OK
+Test clone retirement diagnostics are independent ... OK
+Test clone new lease rehash failure is transactional ... OK
+Test clone reused lease insertion failure is transactional ... OK
+Test clone post-lease failure does not publish a process ... OK
+Test clone memory and mapped-file snapshot is atomic ... OK
+Test clone reservation defers final mapped retirement ... OK
+Test concurrent mapped lease detach retires exactly once ... OK
+Test concurrent process cleanup runs once ... OK
+Test failed CLONE_VM construction preserves source memory ... OK
+Test process publication is final ... OK
+Test child visibility mutex binds once ... OK
+Test Windows no-throw code write flushes instruction cache ... OK
+Test mapped record allocation failure containment ... OK
+Test BHashTable rehash failure preserves entries ... OK
+Test mapped-file page load retries after mutation ... OK
+Test mmap cache acquisition does not hold guest memory lock ... OK
+Test native heap small free queue failure is retryable ... OK
+Test cached positioned read uses checked offset and seek ... OK
+Test ftruncate backend length boundaries ... OK
+Test private mapped write does not change pread ... OK
+Test memfd pwrite updates resident shared mapping ... OK
+Test memfd pwrite rejects unrepresentable offset ... OK
+Test process_vm_readv uses remote file mapping context ... OK
+Test read on directory returns EISDIR ... OK
+Test utimensat preserves access time in stat ... OK
+Test futimens preserves access time in fstat ... OK
+Test futimens time64 sign-extended seconds in fstat ... OK
+Test directory reparse sidecar replacement after recreate ... OK
+Test ./.. resolves to parent directory ... OK
+Test Linux pathname resolution semantics ... OK
+Test UTF-8 file names survive native filesystem reload ... OK
+Test native file paths beyond MAX_PATH ... OK
+Test trailing-dot file names can be unlinked ... OK
+Test directory seek can store opaque position ... OK
+Test inotify reports child directory create ... OK
+Test inotify reports child file create ... OK
+Test inotify reports file rename pair ... OK
+Test inotify reports renameat pair ... OK
+Test inotify reports fchmod attributes ... OK
+Test inotify reports file write modification ... OK
+Test inotify reports cross-directory move sides ... OK
+Test inotify reports hard-link creation ... OK
+Test inotify reports unlinkat deletion ... OK
+Test inotify follows watched symlink target ... OK
+Test inotify poll reports child directory delete ... OK
+Test inotify async signals SIGIO on delete ... OK
+Test startup args Wine DLL overrides ... OK
+Test startup args default UTF-8 locale environment ... OK
+Test startup args linear-memory option ... OK
+Test startup args mouse sensitivity ... OK
+Test startup args safe-memory option ... OK
+Test startup args automation availability ... OK
+Test captured mouse sensitivity and recentering ... OK
+Test unmapped shared futex returns EFAULT ... OK
+Test Unix socket POLLOUT poll cleanup removes peer condition ... OK
+Test Unix socket stream sendmsg payload can be read ... OK
+Test Unix socket writev invalid second iov after zero-length first returns EFAULT ... OK
+Test Unix socket writev invalid second iov does not partially write first ... OK
+Test Unix socket pending connections only make listeners readable ... OK
+Test soft ring buffer concurrent writers preserve data ... OK
+Test poll registration can signal parent condition ... OK
+Test native socket SO_OOBINLINE can be read back ... OK
+Test native socket recvmsg receives OOB data ... OK
+Test native socket nonblocking connect completion ... OK
+Test native socket blocking connect does not block zero-timeout poll ... OK
+Test native datagram socket poll does not report hangup ... OK
+Test native datagram recvmsg peek scatters once ... OK
+Test native datagram recvmsg scatters one message ... OK
+Test native datagram recvmsg reports truncation ... OK
+Test native stream zero-iov recvmsg does not consume data ... OK
+Test native socket bind unavailable address returns EADDRNOTAVAIL ... OK
+Test guest write preserves partial progress ... OK
+Test read-only create preserves ZIP file contents ... OK
+Test ZIP random access and handle lifetime ... OK
+Test ZIP entry times are UTC ... OK
+Test disc image layouts and CUE sheets beside BINs ... OK
+Test ISO file types, seeks and disc changes ... OK
+Test UDF mounts, Unicode and disc changes ... OK
+Test UDF fragmented, inline and large files ... OK
+Test malformed UDF image rejection ... OK
+Test UDF data-session offsets and backup anchors ... OK
+Test malformed ISO directory rejection ... OK
+Test CUE command line before filesystem initialization ... OK
+Test statx empty path uses open file identity ... OK
+Test XInput valuator guest ABI layout ... OK
+1 tests FAILED in 849s
