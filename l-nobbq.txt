@@ -1,0 +1,78 @@
+== 0-first-visit private MB 848 {'files': 17, 'heap': 14, 'wasm memory/huge region': 118, 'other anonymous': 668, 'JIT code': 29}
+    117 of 512 rw-p 
+    88 of 88 rw-p 
+    56 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    44 of 45 rw-p 
+    42 of 86 rw-p 
+    29 of 1024 rwxp 
+    24 of 63 rw-p 
+    23 of 39 rw-p 
+    17 of 17 rw-p 
+    17 of 35 rw-p 
+    16 of 32 rw-p 
+== 1-loaded private MB 310 {'files': 17, 'heap': 19, 'wasm memory/huge region': 0, 'other anonymous': 269, 'JIT code': 3}
+    56 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    45 of 46 rw-p 
+    42 of 44 rw-p 
+    24 of 63 rw-p 
+    19 of 39 rw-p [heap]
+    13 of 13 rw-p 
+    10 of 10 rw-p 
+    10 of 10 r--p /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    8 of 13 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    6 of 6 r--p /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    6 of 24 r-xp /usr/lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.5
+== 2-early private MB 621 {'files': 17, 'heap': 19, 'wasm memory/huge region': 102, 'other anonymous': 466, 'JIT code': 16}
+    101 of 768 rw-p 
+    56 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    45 of 46 rw-p 
+    24 of 63 rw-p 
+    19 of 39 rw-p [heap]
+    18 of 18 rw-p 
+    15 of 27 rw-p 
+    13 of 13 rw-p 
+    13 of 13 rw-p 
+    12 of 12 rw-p 
+    11 of 11 rw-p 
+pageerror Out of bounds memory access (evaluating 'func()')
+== 3-steady private MB 795 {'files': 17, 'heap': 33, 'wasm memory/huge region': 170, 'other anonymous': 525, 'JIT code': 48}
+    169 of 768 rw-p 
+    57 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    36 of 46 rw-p 
+    33 of 54 rw-p [heap]
+    19 of 63 rw-p 
+    18 of 18 rw-p 
+    16 of 38 rw-p 
+    15 of 27 rw-p 
+    13 of 13 rw-p 
+    12 of 12 rw-p 
+    11 of 11 rw-p 
+== 5-forced-gc private MB 792 {'files': 17, 'heap': 33, 'wasm memory/huge region': 170, 'other anonymous': 522, 'JIT code': 48}
+    169 of 512 rw-p 
+    57 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    36 of 46 rw-p 
+    33 of 54 rw-p [heap]
+    19 of 63 rw-p 
+    18 of 18 rw-p 
+    16 of 38 rw-p 
+    15 of 27 rw-p 
+    13 of 13 rw-p 
+    12 of 12 rw-p 
+    11 of 11 rw-p 
+11:17:21.323 [memory] Lean: memory tidied 20 s after the start: full collection done after 3265 ms (3584 MB of empty buffers).
+11:17:46.338 [memory] Lean: memory tidied at page start (the page before this one): no full collection seen after 2980 ms (6144 MB of empty buffers).
+11:17:52.117 [memory] Lean: memory tidied after loading the engine: no full collection seen after 2958 ms (6144 MB of empty buffers).
+11:17:52.266 [memory] Lean: 166 pieces of the Wine image loaded in advance (41 MB of 96 MB).
+11:18:18.366 [memory] Lean: memory tidied 20 s after the start: no full collection seen after 5566 ms (6144 MB of empty buffers).
+11:18:40.308 [memory] Lean: memory tidied 45 s after the start: full collection done after 2508 ms (2752 MB of empty buffers).
+11:19:25.741 [memory] Lean: memory tidied 90 s after the start: no full collection seen after 2952 ms (6144 MB of empty buffers).
+11:20:09.280 [memory] added up 553 MB (highest 582 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB | game files 0.0 MB | other files 0.1 MB | Wine image 0.0 MB of 96 MB in memory (113 reads waited for, 323 ms, slowest 17 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time) | JIT code 5.9 MB in 159 groups (2000 blocks) | JIT cache code 35 MB (107 of 129 groups in use)
+11:19:04.872 [engine] [MIPS] count=70 raw=2 avg=8 min=0 max=41 warmAvg=31 warmSamples=51
+11:18:48.821 [console.log] [WASM JIT batching] compiledBlocks=2000 browserModules=161 functionsPerGroup=11.9 mapped=2000 anonymous=0 rawBytes=8474996 mergedBytes=6174401 flushes[count=2 bytes=3 urgent=156 processCap=0] groups[live=159 created=161 released=2] cancelled=3 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+11:19:09.663 [error] RuntimeError: Out of bounds memory access (evaluating 'func()') at http://localhost:8766/boxedwine-jit-legacy-notail.js?v=20261224c:1:339 <?>.wasm-function[4506]@[wasm code]
+11:19:09.664 [engine-err] RuntimeError: Out of bounds memory access (evaluating 'func()') at http://localhost:8766/boxedwine-jit-legacy-notail.js?v=20261224c:1:339
