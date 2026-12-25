@@ -17,11 +17,9 @@ jobs:
       max-parallel: 5
       matrix:
         include:
-          - {os: ubuntu-24.04, name: l-lean, q: "?engine=jitLegacyNoTail&lazy=1&lean=1"}
           - {os: ubuntu-24.04, name: l-lean2, q: "?engine=jitLegacyNoTail&lazy=1&lean=1", eng: eng-lean}
-          - {os: ubuntu-24.04, name: l-lean2-nocache, q: "?engine=jitLegacyNoTail&lazy=1&lean=1&jitcache=off", eng: eng-lean}
-          - {os: ubuntu-24.04, name: l-nobbq, q: "?engine=jitLegacyNoTail&lazy=1&lean=1", opts: "JSC_thresholdForBBQOptimizeAfterWarmUp=2000000000 JSC_thresholdForBBQOptimizeSoon=2000000000"}
-          - {os: ubuntu-24.04, name: l-noomg, q: "?engine=jitLegacyNoTail&lazy=1&lean=1", opts: "JSC_thresholdForOMGOptimizeAfterWarmUp=2000000000 JSC_thresholdForOMGOptimizeSoon=2000000000"}
+          - {os: ubuntu-24.04, name: l-eng2, q: "?engine=jitLegacyNoTail&lazy=1", eng: eng-lean}
+          - {os: ubuntu-24.04, name: l-lean2b, q: "?engine=jitLegacyNoTail&lazy=1&lean=1", eng: eng-lean}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4

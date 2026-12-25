@@ -241,8 +241,9 @@
   // ?lean=1 on Safari: make the browser throw away what is no longer used. Safari's collector only counts JavaScript
   // memory, so it does not notice hundreds of MB of unused emulator memory and compiled code. After a reload even the
   // whole emulator of the page before stays (measured in WebKit 18.2: 2.7 GB instead of 1.3 GB). Empty ArrayBuffers
-  // count for the collector but take no real memory, because nothing is ever written to them. Two canaries tell when
-  // it worked: the first is new, so any collection removes it; the second has survived one by then, so only a full one does.
+  // count for the collector but take no real memory, because nothing is ever written to them. Two groups of canaries tell
+  // when it worked: new ones, which any collection removes, and ones that survived that, which only a full one removes.
+  // Half of a group is enough: Safari also keeps objects whose address happens to be on the stack.
   const NEEDS_NUDGE = LEAN && /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg\//.test(navigator.userAgent) && typeof WeakRef === 'function';
   let tidying = null;
   function tidyMemory(reason) {
@@ -251,8 +252,11 @@
       const started = performance.now();
       let spent = 0;
       const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-      const until = async (ref) => {
-        while (ref.deref()) {
+      const COUNT = 16;
+      const canaries = () => Array.from({ length: COUNT }, (_, n) => ({ canary: n }));
+      const watch = (list) => list.map((c) => new WeakRef(c));
+      const until = async (refs) => {
+        while (refs.filter((r) => r.deref()).length > COUNT / 2) {
           if (spent >= 6144) return false;
           new ArrayBuffer(64 * 1048576); // never touched
           spent += 64;
@@ -262,9 +266,9 @@
       };
       let ok = false;
       try {
-        const holder = { old: { canary: 1 } };
-        const old = new WeakRef(holder.old);
-        ok = await until((() => new WeakRef({ canary: 2 }))());
+        const holder = { old: canaries() };
+        const old = watch(holder.old);
+        ok = await until(watch(canaries()));
         if (ok) { holder.old = null; ok = await until(old); }
       } catch (error) { log(`Lean: tidying stopped (${error.message || error}).`, 'memory'); }
       log(`Lean: memory tidied ${reason}: ${ok ? 'full collection done' : 'no full collection seen'} after ${Math.round(performance.now() - started)} ms (${spent} MB of empty buffers).`, 'memory');
