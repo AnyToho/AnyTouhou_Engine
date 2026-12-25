@@ -36,7 +36,7 @@ jobs:
           python3 -m playwright install --with-deps webkit 2>&1 | tail -4
       - run: |
           mkdir -p out
-          (cd site && python3 -m http.server 8766 >/dev/null 2>&1 &) ; sleep 2
+          (cd site && python3 ../serve.py >/dev/null 2>&1 &) ; sleep 2
           python3 lab.py "${{ matrix.q }}" bench.zip benchs.exe out/${{ matrix.name }} 2>&1 | tee out/${{ matrix.name }}.txt || true
       - if: always()
         run: |
