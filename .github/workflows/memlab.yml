@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (c) 2026 ToFo (GitHub: AnyToho)
+# Runs the live AnyTouhou site with our own test program in WebKit on a Mac and records where the tab's memory goes.
+name: memlab
+on:
+  push:
+    branches: [memlab]
+permissions:
+  contents: write
+jobs:
+  lab:
+    runs-on: macos-15
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - {name: base, q: "?engine=jitLegacyNoTail&lazy=1"}
+          - {name: nocache, q: "?engine=jitLegacyNoTail&lazy=1&jitcache=off"}
+          - {name: interp, q: "?engine=releaseLegacy&lazy=1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {repository: AnyToho/AnyTouhou, path: site}
+      - run: |
+          curl -sSL --retry 3 -o site/base.zip https://huggingface.co/datasets/AnyToho/boxedwine-base/resolve/main/TinyCore15Wine11.0-web-ja.zip
+          ls -l site/base.zip
+          sed -i '' "s#ROOT_ZIP_URL = 'https[^']*'#ROOT_ZIP_URL = 'base.zip'#" site/app.js; grep -n "ROOT_ZIP_URL =" site/app.js
+          [ -d overlay ] && cp -R overlay/. site/ || true
+          python3 -m pip install --break-system-packages playwright 2>&1 | tail -1
+          python3 -m playwright install webkit 2>&1 | tail -2
+      - run: |
+          mkdir -p out
+          (cd site && python3 -m http.server 8766 >/dev/null 2>&1 &) ; sleep 2
+          python3 lab.py "${{ matrix.q }}" bench.zip benchs.exe out/${{ matrix.name }} 2>&1 | tee out/${{ matrix.name }}.txt || true
+      - if: always()
+        run: |
+          mkdir pub && cd pub && git init -q && git config user.name bot && git config user.email noreply@github.com
+          cp -R ../out/. . ; git checkout -q -b "memlab-out-${{ matrix.name }}"; git add -A; git commit -qm "memlab ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "memlab-out-${{ matrix.name }}"
