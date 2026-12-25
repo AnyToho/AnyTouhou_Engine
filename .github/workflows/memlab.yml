@@ -17,15 +17,10 @@ jobs:
       max-parallel: 20
       matrix:
         include:
-          - {os: ubuntu-24.04, name: f-base-a, mode: lab, q: "?lazy=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: f-notidy-a, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail&tidy=0"}
-          - {os: ubuntu-24.04, name: f-lean-a, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: f-base-b, mode: lab, q: "?lazy=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: f-notidy-b, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail&tidy=0"}
-          - {os: ubuntu-24.04, name: f-lean-b, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: f-base-c, mode: lab, q: "?lazy=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: f-notidy-c, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail&tidy=0"}
-          - {os: ubuntu-24.04, name: f-lean-c, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
+          - {os: ubuntu-24.04, name: g-lean-a, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
+          - {os: ubuntu-24.04, name: g-lean-b, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
+          - {os: ubuntu-24.04, name: g-lean-c, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
+          - {os: ubuntu-24.04, name: g-lean-d, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4

@@ -247,13 +247,14 @@
   // ?lean=1 on Safari: help the browser throw away what is no longer used. Safari's collector mostly looks at the size of
   // the JavaScript heap, so hundreds of MB of unused emulator memory and compiled code can wait for a long time. After a
   // reload even the whole emulator of the page before may stay (measured in WebKit 18.2: up to 2.7 GB instead of 1.2 GB).
-  // Empty ArrayBuffers count for the collector but take no real memory, as nothing is written to them, so making many of
-  // them brings a full collection. Canary objects show when it has happened. (Removing iframes, which WebKit takes as a
-  // hint too, made it worse: every iframe leaves objects of its own behind.)
-  // This runs while nobody plays: at page start, after loading, and once while Wine starts. ?tidy=0 switches it off.
+  // WebKit does run a full collection by itself when a page creates several WebAssembly memories, because it only allows
+  // a few at a time. They are reserved address space that nobody writes to, so they take no real memory. Canary objects
+  // show when the collection has happened. (Two other ways were tried and dropped: large empty ArrayBuffers, which WebKit
+  // sometimes does fill, and removing iframes, which leave objects of their own behind.)
+  // This runs while nobody plays: at page start, after loading, and twice while Wine and the game start. ?tidy=0: off.
   const NEEDS_NUDGE = LEAN && IS_WEBKIT_ENGINE && typeof WeakRef === 'function' && PAGE_PARAMS.get('tidy') !== '0';
   let tidying = null;
-  function tidyMemory(reason, limit = 5000) { // limit in ms
+  function tidyMemory(reason) {
     if (!NEEDS_NUDGE) return Promise.resolve(false);
     tidying ||= (async () => {
       const started = performance.now();
@@ -262,13 +263,16 @@
       const canaries = () => Array.from({ length: COUNT }, (_, n) => ({ canary: n }));
       const watch = (list) => list.map((c) => new WeakRef(c));
       let rounds = 0;
+      let longest = 0;
       // Half of a group is enough: Safari also keeps objects whose address happens to be on the stack.
       const until = async (refs) => {
         while (refs.filter((r) => r.deref()).length > COUNT / 2) {
-          if (performance.now() - started > limit) return false;
-          new ArrayBuffer(64 * 1048576); // never touched
+          if (rounds >= 40) return false;
           rounds++;
-          await pause(25); // a WeakRef that was looked at stays alive until the current task ends
+          const t0 = performance.now();
+          try { new WebAssembly.Memory({ initial: 8192, maximum: 8192 }); } catch { /* no room: WebKit has just collected */ }
+          longest = Math.max(longest, performance.now() - t0);
+          await pause(30); // a WeakRef that was looked at stays alive until the current task ends
         }
         return true;
       };
@@ -280,11 +284,12 @@
         ok = await until(watch(canaries()));
         if (ok) { holder.old = null; ok = await until(old); }
       } catch (error) { log(`Lean: tidying stopped (${error.message || error}).`, 'memory'); }
-      log(`Lean: memory tidied ${reason}: ${ok ? 'full collection done' : 'no full collection seen'} after ${Math.round(performance.now() - started)} ms (${rounds} rounds).`, 'memory');
+      log(`Lean: memory tidied ${reason}: ${ok ? 'full collection done' : 'no full collection seen'} after ${Math.round(performance.now() - started)} ms (${rounds} rounds, longest pause ${Math.round(longest)} ms).`, 'memory');
       return ok;
     })().finally(() => { tidying = null; });
     return tidying;
   }
+
   let leanFile = null;    // ?lean=1: the Wine image as a file in browser storage
   let baseImage = null;   // Promise<Uint8Array> for boxedwine.zip (a Blob with ?lean=1)
 
@@ -3487,7 +3492,8 @@
 
   function runProgram() {
     leanFile?.start(); // from here on, pieces of the Wine image that nobody reads are forgotten
-    setTimeout(() => tidyMemory('while Wine starts', 2000), 12000);
+    setTimeout(() => tidyMemory('while Wine starts'), 12000);
+    setTimeout(() => tidyMemory('while the game starts'), 30000);
     try {
       // The engine adds LANG/LC_ALL=en_US.UTF-8 only when they are not given. glibc lets LC_ALL
       // override LANG, so this one value is enough. The shell's env parameter needs quoted
