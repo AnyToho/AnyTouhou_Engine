@@ -26,11 +26,13 @@
 (() => {
   // Engine files sit next to index.html. Paths are relative, so project pages work too.
   // Test switches, all optional, set in the page address (for example ?engine=jit&glthread=0):
-  //   engine=jit (default) | multiThreadedJit | multiThreaded | release | jitLegacy | jitLegacyNoTail | releaseLegacy | jitLegacyNoTailO3 | jitLegacyNoTailProf   which engine build to run.
+  //   engine=jit (default) | multiThreadedJit | multiThreaded | release | jitLegacy | jitLegacyNoTail | releaseLegacy | jitLegacyNoTailO3 | jitLegacyNoTailProf | jitLegacyNoTailLean   which engine build to run.
   //                   jitLegacyNoTailO3 is jitLegacyNoTail with the engine's own code compiled harder (-O3); it uses the same JIT cache.
+  //                   jitLegacyNoTailLean is jitLegacyNoTail with smaller JIT code (engine-patches/0002); ?lean=1 picks it.
   //                   jitLegacyNoTailProf is jitLegacyNoTail with the engine's timing counters on: it logs a long "[WASM JIT profile]" line every 5 seconds and runs without the JIT cache (the cache does not fit it), so expect a slow start.
   //                   jitLegacy is picked automatically in browsers without the newer exception format (Safari before 18.4).
   //   jitkeep=1       with the merged JIT cache, keep the engine's copies of blocks it translates during play (memory + storage), as before 20261216c
+  //   lean=1          test switch: use less memory (see LEAN below); added 2026-12-25
   //   jitshare=1      engines jit and jitLegacy also use the merged JIT cache recorded on jitLegacyNoTail (default before 20261216d; off now because it gave rougher frame pacing on Android)
   //   watch=off       switch off the page's own diagnostics (stall watch, [jit] lines, memory report), to see whether they cost any speed
   //   glthread=0      draw Direct3D on the main thread instead of the engine's GL thread
@@ -73,8 +75,8 @@
   //   disableWasmJitForWrittenCode=true   do not JIT code a program writes itself
   // The log also gets a "[memory]" line whenever the memory use changes by 8 MB or more (see startMemoryReporter).
   const PAGE_PARAMS = new URLSearchParams(location.search);
-  const ENGINE_VARIANTS = ['multiThreadedJit', 'multiThreaded', 'jit', 'release', 'jitLegacy', 'jitLegacyNoTail', 'releaseLegacy', 'jitLegacyNoTailO3', 'jitLegacyNoTailProf'];
-  const LEGACY_VARIANTS = ['jitLegacy', 'jitLegacyNoTail', 'releaseLegacy', 'jitLegacyNoTailO3', 'jitLegacyNoTailProf']; // made with the older exception format
+  const ENGINE_VARIANTS = ['multiThreadedJit', 'multiThreaded', 'jit', 'release', 'jitLegacy', 'jitLegacyNoTail', 'releaseLegacy', 'jitLegacyNoTailO3', 'jitLegacyNoTailProf', 'jitLegacyNoTailLean'];
+  const LEGACY_VARIANTS = ['jitLegacy', 'jitLegacyNoTail', 'releaseLegacy', 'jitLegacyNoTailO3', 'jitLegacyNoTailProf', 'jitLegacyNoTailLean']; // made with the older exception format
   // Which WebAssembly exception format this browser understands. These are two tiny modules that
   // only validate where the format is known: one returns an exnref value (Chrome/Edge 137+, Firefox
   // 131+, Safari 18.4+), the other uses the older try block (Chrome 95+, Firefox 100+, Safari 15.2+).
@@ -88,6 +90,11 @@
   const SUPPORTS_TAIL_CALLS = wasmValid([...HEAD, 1, 4, 1, 96, 0, 0, 3, 2, 1, 0, 10, 6, 1, 4, 0, 0x12, 0, 11]); // return_call
   let VARIANT = ENGINE_VARIANTS.includes(PAGE_PARAMS.get('engine')) ? PAGE_PARAMS.get('engine') : 'jit';
   if (!SUPPORTS_NEW_EH && !LEGACY_VARIANTS.includes(VARIANT)) VARIANT = (SUPPORTS_TAIL_CALLS && !IS_WEBKIT_ENGINE) ? 'jitLegacy' : 'jitLegacyNoTail'; // old Safari/WebKit or no tail calls: the build without them
+  // ?lean=1: test switch, use less memory. The Wine image stays in browser storage (createLeanFile in installer.js), the page
+  // makes Safari drop unused memory (tidyMemory), and the no-tail engine is replaced by the build that makes smaller JIT code
+  // (engine-patches/0002, with its own merged cache). Added 2026-12-25.
+  const LEAN = PAGE_PARAMS.get('lean') === '1';
+  if (LEAN && VARIANT === 'jitLegacyNoTail') VARIANT = 'jitLegacyNoTailLean';
   // Flat file names, so every file can be uploaded without folders.
   const IS_TOUCH_APPLE = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1; // iPads report as Macintosh
   // Devices where every megabyte counts: Apple touch devices, and anything that says it has 4 GB or less
@@ -97,7 +104,6 @@
   const DEVICE_MEMORY_GB = Number(navigator.deviceMemory) || 0;
   const LOW_MEMORY_DEVICE = IS_TOUCH_APPLE || (DEVICE_MEMORY_GB > 0 ? DEVICE_MEMORY_GB <= 4 : IS_ANDROID);
   const COARSE_POINTER = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches; // a finger, not a mouse
-  const LEAN = PAGE_PARAMS.get('lean') === '1'; // test switch: use less memory (the Wine image stays in browser storage, see createLeanFile in installer.js)
   const RECORDING = PAGE_PARAMS.get('record') === '1'; // test switch: record the JIT cache
   const REG_MINIMAL = PAGE_PARAMS.get('reg') === 'minimal'; // test switch: hide the base image's registry, as before build j
   // Wine starts from reg-sound.zip, the near-empty registry plus the sound device class.
@@ -178,7 +184,7 @@
   }
   const D3D8WRAP_ZIP = D3D8WRAP ? `d3d8wrap-${BREAKS ? 'breaks' : D3D8WRAP}.zip` : ''; // overlay: C:/webgl/d3d8.dll (the wrapper), d3d8_real.dll (the original) and C:/d3d8wrap.cfg
   if (AUTOPILOT) document.documentElement.classList.add('blind');
-  const ENGINE_BASE = { multiThreadedJit: 'boxedwine', jitLegacy: 'boxedwine-jit-legacy', jitLegacyNoTail: 'boxedwine-jit-legacy-notail', releaseLegacy: 'boxedwine-release-legacy', jitLegacyNoTailO3: 'boxedwine-jit-legacy-notail-o3', jitLegacyNoTailProf: 'boxedwine-jit-legacy-notail-prof' }[VARIANT] || `boxedwine-${VARIANT}`;
+  const ENGINE_BASE = { multiThreadedJit: 'boxedwine', jitLegacy: 'boxedwine-jit-legacy', jitLegacyNoTail: 'boxedwine-jit-legacy-notail', releaseLegacy: 'boxedwine-release-legacy', jitLegacyNoTailO3: 'boxedwine-jit-legacy-notail-o3', jitLegacyNoTailProf: 'boxedwine-jit-legacy-notail-prof', jitLegacyNoTailLean: 'boxedwine-jit-legacy-notail-lean' }[VARIANT] || `boxedwine-${VARIANT}`;
   // The engine's JavaScript glue carries AnyTouhou patches (shared JIT cache groups, 20261216c), so it is fetched per build.
   const ENGINE_JS = `${ENGINE_BASE}.js?v=${BUILD_ID}`;
   // Each engine build gets its own JIT cache file; the page asks for that one first (see the fetch hook).
@@ -299,7 +305,7 @@
   const LAZY_JIT_MAX = PAGE_PARAMS.get('jitmax') === 'all' ? Infinity : (Number(PAGE_PARAMS.get('jitmax')) > 0 ? Math.floor(Number(PAGE_PARAMS.get('jitmax'))) : 2000);
   const LAZY_JIT_FORMAT = 2;              // stored index layout; a different number means unpack again
   const LAZY_JIT_BATCH = 48;              // blocks inflated at the same time while unpacking
-  const LAZY_JIT_VARIANTS = ['jit', 'jitLegacy', 'jitLegacyNoTail', 'jitLegacyNoTailO3']; // single-thread builds; the others register blocks natively
+  const LAZY_JIT_VARIANTS = ['jit', 'jitLegacy', 'jitLegacyNoTail', 'jitLegacyNoTailO3', 'jitLegacyNoTailLean']; // single-thread builds; the others register blocks natively
   const JIT_NAME = /^(v\d+-[0-9a-f]+-[0-9a-f]+)\.wasm$/;
   const lazyJit = {
     mode: ['eager', 'off', 'reload', 'flat'].includes(PAGE_PARAMS.get('jitcache')) ? PAGE_PARAMS.get('jitcache') : (VARIANT === 'jitLegacyNoTailProf' ? 'off' : 'lazy'),

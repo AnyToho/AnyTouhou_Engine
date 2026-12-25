@@ -77,8 +77,8 @@ async def main():
             await pg.request_gc(); await pg.wait_for_timeout(1500)
         await pg.wait_for_timeout(8000); mem('5-forced-gc')
         log = await pg.evaluate("document.getElementById('log-view').value"); open(OUT + '.log', 'w').write(log)
-        for pat, n in (('Lean: mem', 12), (r'\[memory\] added', 1), ('adaptive: fps', 26), (r'\[MIPS\]', 1), ('WASM JIT batching', 1), ('Error|FAILED|Aborted', 4)):
-            for l in [l for l in log.splitlines() if re.search(pat, l)][-n:]: print(l[:900])
+        for pat, n in (('Lean: mem', 12), ('JIT cache: wasm', 1), ('Device memory', 1), ('Engine build', 1), (r'\[memory\] added', 1), ('adaptive: fps', 26), (r'\[MIPS\]', 1), ('WASM JIT batching', 1), ('Error|FAILED|Aborted', 4)):
+            for l in [l for l in log.splitlines() if re.search(pat, l)][-n:]: print(l[:500])
         await ctx.close()
 try: asyncio.run(main())
 except Exception as e: print('FAILED', str(e)[:600])
