@@ -1,0 +1,1 @@
+cd /home/claude/w/lab; for n in "$@"; do git fetch -q -f origin memlab-out-$n:refs/remotes/origin/o-$n 2>/dev/null && { echo "=== $n $(git log -1 --format='%s %cr' origin/o-$n)"; git show origin/o-$n:$n.txt | cut -c1-${W:-420}; }; done; true

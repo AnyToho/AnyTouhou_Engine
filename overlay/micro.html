@@ -1,0 +1,22 @@
+<!doctype html><!-- SPDX-License-Identifier: GPL-2.0-or-later; Copyright (c) 2026 ToFo (GitHub: AnyToho). What does WebKit spend on our JIT modules? --><meta charset=utf8><script>
+let mods=[];const S={M:[],I:[]};
+async function load(){ // the published Wine-only cache of the site
+  const b=new Uint8Array(await (await fetch('wasm-jit-grouped-jitLegacyNoTail.zip')).arrayBuffer());const d=new DataView(b.buffer);let e=b.length-22;while(d.getUint32(e,true)!==0x06054b50)e--;
+  let n=d.getUint16(e+10,true),p=d.getUint32(e+16,true);const out=[];
+  for(let i=0;i<n;i++){const m=d.getUint16(p+10,true),cs=d.getUint32(p+20,true),nl=d.getUint16(p+28,true),xl=d.getUint16(p+30,true),cl=d.getUint16(p+32,true),off=d.getUint32(p+42,true);const name=new TextDecoder().decode(b.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+    if(!name.endsWith('.wasm'))continue;const s=off+30+d.getUint16(off+26,true)+d.getUint16(off+28,true);let raw=b.slice(s,s+cs);if(m===8)raw=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());out.push(raw)}
+  mods=out;return [out.length,out.reduce((a,x)=>a+x.length,0)/1048576]}
+function leb(b,p){let r=0,s=0,c;do{c=b[p++];r+=(c&127)*2**s;s+=7}while(c&128);return[r,p]}
+const enc=n=>{const o=[];do{let c=n&127;n>>>=7;if(n)c|=128;o.push(c)}while(n);return o};
+function parse(b){let p=8,types=[],imps=[];while(p<b.length){const id=b[p++];let sz;[sz,p]=leb(b,p);const e=p+sz;if(id===1){let c;[c,p]=leb(b,p);for(let i=0;i<c;i++){const s=p;p++;let k;[k,p]=leb(b,p);p+=k;[k,p]=leb(b,p);p+=k;types.push(b.slice(s,p))}}
+  if(id===2){let c;[c,p]=leb(b,p);for(let i=0;i<c;i++){let l;[l,p]=leb(b,p);const m=new TextDecoder().decode(b.slice(p,p+l));p+=l;[l,p]=leb(b,p);const f=new TextDecoder().decode(b.slice(p,p+l));p+=l;const k=b[p++];if(k===0){let t;[t,p]=leb(b,p);imps.push([m,f,types[t]])}else if(k===2){const g=b[p++];let x;[x,p]=leb(b,p);if(g&1)[x,p]=leb(b,p);imps.push([m,f,null])}else if(k===3){p+=2;imps.push([m,f,'g'])}}}
+  p=e}return imps}
+const fcache={};function func(t){const k=t.join();if(fcache[k])return fcache[k];const res=t[t.length-1]&&t[t.length-2]===1?t[t.length-1]:0;const body=res===0x7f?[0,0x41,0,0xb]:res===0x7c?[0,0x44,0,0,0,0,0,0,0,0,0xb]:[0,0xb];
+  const m=new Uint8Array([0,97,115,109,1,0,0,0,1,...enc(t.length+1),1,...t,3,2,1,0,7,5,1,1,102,0,0,10,...enc(body.length+2),1,...enc(body.length),...body]);return fcache[k]=new WebAssembly.Instance(new WebAssembly.Module(m)).exports.f}
+let memory;const imports={};
+function prep(){memory=new WebAssembly.Memory({initial:8192,maximum:49152});for(const b of mods)for(const[m,f,t]of parse(b)){imports[m]=imports[m]||{};if(!(f in imports[m]))imports[m][f]=t===null?memory:t==='g'?0:func(t)}return Object.keys(imports).map(k=>k+':'+Object.keys(imports[k]).length)}
+const compile=()=>{for(const b of mods)S.M.push(new WebAssembly.Module(b));return S.M.length};
+const inst=n=>{for(let i=0;i<n;i++)for(const m of S.M)S.I.push(new WebAssembly.Instance(m,imports));return S.I.length};
+const dropBytes=()=>{mods=[];return 0};
+const one=()=>S.M.slice(0,1).map(m=>WebAssembly.Module.exports(m).length);
+</script>
