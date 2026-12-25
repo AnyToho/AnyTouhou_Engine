@@ -1,0 +1,44 @@
+webkit ?
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15
+== 1-loaded private MB 610 {'files': 17, 'heap': 14, 'wasm memory/huge region': 97, 'other anonymous': 479, 'JIT code': 2}
+    96 of 160 rw-p 
+    96 of 59655 rw-p 
+    54 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    49 of 50 rw-p 
+    39 of 40 rw-p 
+    26 of 26 rw-p 
+    24 of 73 rw-p 
+    24 of 63 rw-p 
+    22 of 51 rw-p 
+    21 of 21 rw-p 
+    14 of 34 rw-p [heap]
+== 2-early private MB 1616 {'files': 17, 'heap': 67, 'wasm memory/huge region': 314, 'other anonymous': 1110, 'JIT code': 107}
+    383 of 480 rw-p 
+    214 of 512 rw-p 
+    100 of 100 rw-p 
+    98 of 59655 rw-p 
+    96 of 96 rw-p 
+    67 of 131 rw-p [heap]
+    67 of 99 rw-p 
+    60 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    48 of 102 rw-p 
+    35 of 50 rw-p 
+    27 of 27 rwxp 
+PAGE CRASH
+== 3-steady private MB 74 {'files': 17, 'heap': 8, 'wasm memory/huge region': 0, 'other anonymous': 48, 'JIT code': 0}
+    49 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    37 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    26 of 64 rw-p 
+    10 of 10 r--p /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    8 of 28 rw-p [heap]
+    8 of 24 r-xp /usr/lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.5
+    6 of 6 r--p /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    6 of 6 rw-p 
+    5 of 5 rw-p 
+    4 of 18 r--p /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    3 of 3 r--p /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    2 of 15 r--p /usr/lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.5
+heap Page.evaluate: Target crashed 
+FAILED Page.evaluate: Target crashed 
