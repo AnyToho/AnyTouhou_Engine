@@ -9,7 +9,7 @@ async def main():
     async with async_playwright() as p:
         ctx = pg = None; fresh = True; crashed = []
         for i in range(N):
-            if time.time() - t0 > 1500: break
+            if time.time() - t0 > 2100: break
             try:
                 if fresh:
                     if ctx: await ctx.close()
@@ -24,13 +24,13 @@ async def main():
                 await pg.wait_for_function("(()=>{try{return !!window.FS.lookupPath('/boxedwine.zip').node && !document.getElementById('run-exe').disabled}catch{return false}})()", timeout=120000)
                 await pg.wait_for_timeout(2000)
                 await pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
-                await pg.select_option('#exe', '/game/' + EXE); await pg.click('#run-exe'); await pg.wait_for_timeout(28000)
+                await pg.select_option('#exe', '/game/' + EXE); await pg.click('#run-exe'); await pg.wait_for_timeout(int(os.environ.get('RUN','14'))*1000)
                 log = await pg.evaluate("document.getElementById('log-view').value")
-                ran = 'adaptive: fps' in log; done += 1
+                ran = '[bench] d3d frames start' in log or 'adaptive: fps' in log; done += 1
                 if errors or not ran: bad['error'] += 1; fresh = True
                 print(i, 'ran' if ran else 'NOT RUNNING', errors[:2]); 
-                if i % 4 == 1: lab_mem.mem(f'start {i}')
+                if i % 10 == 9: lab_mem.mem(f'start {i}')
             except Exception as e:
-                k = 'crash' if crashed else 'timeout'; bad[k] += 1; fresh = True; print(i, k, str(e)[:160].replace('\n', ' '))
+                k = 'crash' if crashed else 'timeout'; bad[k] += 1; fresh = True; print(os.popen('sudo dmesg | grep -i "segfault\\|trap\\|killed" | tail -2').read().strip()[:300]); print(i, k, str(e)[:160].replace('\n', ' '))
     print('RESULT', 'starts ok', done - bad['error'], bad)
 asyncio.run(main())

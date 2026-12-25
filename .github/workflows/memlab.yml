@@ -11,21 +11,28 @@ permissions:
 jobs:
   lab:
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
+    timeout-minutes: 55
     strategy:
       fail-fast: false
-      max-parallel: 12
+      max-parallel: 20
       matrix:
         include:
-          - {os: ubuntu-24.04, name: l-lean5, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: l-lean5b, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: l-lean5t1, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail&tidy=1"}
-          - {os: ubuntu-24.04, name: s-base, mode: stress, q: "?lazy=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: s-base2, mode: stress, q: "?lazy=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: s-lean, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: s-lean2, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: s-notidy, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail&tidy=0"}
-          - {os: ubuntu-24.04, name: s-notidy2, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail&tidy=0"}
+          - {os: ubuntu-24.04, name: s-base-a, mode: stress, q: "?lazy=1&engine=jitLegacyNoTail", eng: "", opts: "N=40"}
+          - {os: ubuntu-24.04, name: s-nosh-a, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail&tidy=0", eng: "eng-noshare", opts: "N=40"}
+          - {os: ubuntu-24.04, name: s-full-a, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail&tidy=0", eng: "", opts: "N=40"}
+          - {os: ubuntu-24.04, name: s-tidy-a, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail", eng: "", opts: "N=40"}
+          - {os: ubuntu-24.04, name: s-base-b, mode: stress, q: "?lazy=1&engine=jitLegacyNoTail", eng: "", opts: "N=40"}
+          - {os: ubuntu-24.04, name: s-nosh-b, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail&tidy=0", eng: "eng-noshare", opts: "N=40"}
+          - {os: ubuntu-24.04, name: s-full-b, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail&tidy=0", eng: "", opts: "N=40"}
+          - {os: ubuntu-24.04, name: s-tidy-b, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail", eng: "", opts: "N=40"}
+          - {os: ubuntu-24.04, name: s-base-c, mode: stress, q: "?lazy=1&engine=jitLegacyNoTail", eng: "", opts: "N=40"}
+          - {os: ubuntu-24.04, name: s-nosh-c, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail&tidy=0", eng: "eng-noshare", opts: "N=40"}
+          - {os: ubuntu-24.04, name: s-full-c, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail&tidy=0", eng: "", opts: "N=40"}
+          - {os: ubuntu-24.04, name: s-tidy-c, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail", eng: "", opts: "N=40"}
+          - {os: ubuntu-24.04, name: s-base-d, mode: stress, q: "?lazy=1&engine=jitLegacyNoTail", eng: "", opts: "N=40"}
+          - {os: ubuntu-24.04, name: s-nosh-d, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail&tidy=0", eng: "eng-noshare", opts: "N=40"}
+          - {os: ubuntu-24.04, name: s-full-d, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail&tidy=0", eng: "", opts: "N=40"}
+          - {os: ubuntu-24.04, name: s-tidy-d, mode: stress, q: "?lazy=1&lean=1&engine=jitLegacyNoTail", eng: "", opts: "N=40"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4

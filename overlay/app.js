@@ -247,21 +247,13 @@
   // ?lean=1 on Safari: help the browser throw away what is no longer used. Safari's collector mostly looks at the size of
   // the JavaScript heap, so hundreds of MB of unused emulator memory and compiled code can wait for a long time. After a
   // reload even the whole emulator of the page before may stay (measured in WebKit 18.2: up to 2.7 GB instead of 1.2 GB).
-  // Two hints are used. Removing an iframe tells WebKit that a page's objects were abandoned, which brings its next full
-  // collection forward. Empty ArrayBuffers count for the collector but take no real memory, as nothing is written to them.
-  // Canary objects show when a full collection has happened. Before the game runs both hints are repeated until then
-  // (tidyMemory); during play only an iframe is removed now and then (hintTidy), which cannot stop the game.
-  // ?tidy=0 switches this off, ?tidy=1 leaves out the hints during play.
+  // Empty ArrayBuffers count for the collector but take no real memory, as nothing is written to them, so making many of
+  // them brings a full collection. Canary objects show when it has happened. (Removing iframes, which WebKit takes as a
+  // hint too, made it worse: every iframe leaves objects of its own behind.)
+  // This runs while nobody plays: at page start, after loading, and once while Wine starts. ?tidy=0 switches it off.
   const NEEDS_NUDGE = LEAN && IS_WEBKIT_ENGINE && typeof WeakRef === 'function' && PAGE_PARAMS.get('tidy') !== '0';
-  const TIDY_LIMIT = 6000; // ms
-  function abandonFrame() {
-    const frame = document.createElement('iframe');
-    frame.hidden = true;
-    document.body.append(frame);
-    frame.remove();
-  }
   let tidying = null;
-  function tidyMemory(reason) {
+  function tidyMemory(reason, limit = 5000) { // limit in ms
     if (!NEEDS_NUDGE) return Promise.resolve(false);
     tidying ||= (async () => {
       const started = performance.now();
@@ -273,11 +265,10 @@
       // Half of a group is enough: Safari also keeps objects whose address happens to be on the stack.
       const until = async (refs) => {
         while (refs.filter((r) => r.deref()).length > COUNT / 2) {
-          if (performance.now() - started > TIDY_LIMIT) return false;
-          for (let i = 0; i < 4; i++) abandonFrame();
-          new ArrayBuffer(32 * 1048576); // never touched
+          if (performance.now() - started > limit) return false;
+          new ArrayBuffer(64 * 1048576); // never touched
           rounds++;
-          await pause(40); // a WeakRef that was looked at stays alive until the current task ends
+          await pause(25); // a WeakRef that was looked at stays alive until the current task ends
         }
         return true;
       };
@@ -294,10 +285,6 @@
     })().finally(() => { tidying = null; });
     return tidying;
   }
-  function hintTidy() {
-    if (NEEDS_NUDGE && PAGE_PARAMS.get('tidy') !== '1') setInterval(abandonFrame, 10000);
-  }
-
   let leanFile = null;    // ?lean=1: the Wine image as a file in browser storage
   let baseImage = null;   // Promise<Uint8Array> for boxedwine.zip (a Blob with ?lean=1)
 
@@ -456,6 +443,7 @@
       get: () => (jitNoKeep.live ? null : db),   // the shell clears the store at start-up; nothing is written during play
       set: (value) => { db = value; },
     });
+    if (LEAN) Module.wasmJitDropSaves = true; // the lean engine then does not even copy them
     log('JIT cache: blocks translated during play are not kept in memory or written to browser storage (?jitkeep=1 keeps them)', 'jit');
   }
 
@@ -1193,6 +1181,17 @@
     let guestRam = 0;
     const sized = /(\d+)\s*(KB|MB|GB)\s*$/.exec(document.title || '');
     if (sized) guestRam = Number(sized[1]) * ({ KB: 1024, MB: 1048576, GB: 1073741824 })[sized[2]];
+    // The engine reserves 512 MB but only the parts it has written to take real memory. Looking at 16 numbers in every
+    // 16 KB finds nearly all of those (it takes about a millisecond).
+    let touched = 0;
+    if (LEAN && heap) {
+      try {
+        const words = engine.HEAPU32;
+        for (let page = 0; page < words.length; page += 4096) {
+          for (let i = page + 5; i < page + 4096; i += 256) if (words[i]) { touched += 16384; break; }
+        }
+      } catch { touched = 0; }
+    }
     const files = fsUsage();
     const jitBytes = jitMem ? jitMem.merged : 0;
     // Merged JIT cache: the engine compiles a group's module the first time the game needs one of its blocks.
@@ -1210,7 +1209,7 @@
     if (lazy) lazy.update();
     const leanBytes = leanFile ? leanFile.stats.residentBytes : 0;
     const lazyBytes = lazy ? lazy.stats.residentBytes : 0;
-    const total = (guestRam || heap) + (files ? files.game + files.other : 0) + lazyBytes + leanBytes + jitBytes + cacheBytes; // the JS heap already contains typed arrays such as the files, so it is shown but not added
+    const total = (guestRam || touched || heap) + (files ? files.game + files.other : 0) + lazyBytes + leanBytes + jitBytes + cacheBytes; // the JS heap already contains typed arrays such as the files, so it is shown but not added
     memPeak = Math.max(memPeak, total);
     if (now - memDiskAt > 10000 && navigator.storage && navigator.storage.estimate) {
       memDiskAt = now;
@@ -1228,7 +1227,7 @@
     const parts = [`added up ${MB(total)} (highest ${MB(memPeak)}; the browser's real use is higher, see the start of the report)`];
     parts.push(guestRam
       ? `emulated RAM in use ${MB(guestRam)} (reserved ${MB(heap)})`
-      : `emulator memory reserved ${engine ? MB(heap) : 'not started'}`);
+      : `emulator memory reserved ${engine ? MB(heap) : 'not started'}${touched ? `, about ${MB(touched)} of it used` : ''}`);
     if (files) {
       parts.push(`game files ${MB(files.game)}`);
       parts.push(`other files ${MB(files.other)}`);
@@ -3488,7 +3487,7 @@
 
   function runProgram() {
     leanFile?.start(); // from here on, pieces of the Wine image that nobody reads are forgotten
-    hintTidy();
+    setTimeout(() => tidyMemory('while Wine starts', 2000), 12000);
     try {
       // The engine adds LANG/LC_ALL=en_US.UTF-8 only when they are not given. glibc lets LC_ALL
       // override LANG, so this one value is enough. The shell's env parameter needs quoted
