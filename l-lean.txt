@@ -1,0 +1,77 @@
+== 0-first-visit private MB 1188 {'files': 17, 'heap': 69, 'other anonymous': 777, 'wasm memory/huge region': 215, 'JIT code': 108}
+    214 of 512 rw-p 
+    89 of 90 rw-p 
+    69 of 130 rw-p [heap]
+    61 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    42 of 42 rw-p 
+    36 of 46 rw-p 
+    33 of 39 rw-p 
+    24 of 24 rwxp 
+    17 of 63 rw-p 
+    17 of 17 rw-p 
+    15 of 31 rw-p 
+== 1-loaded private MB 507 {'files': 17, 'heap': 79, 'other anonymous': 404, 'wasm memory/huge region': 0, 'JIT code': 4}
+    79 of 139 rw-p [heap]
+    64 of 64 rw-p 
+    64 of 64 rw-p 
+    61 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    43 of 47 rw-p 
+    23 of 63 rw-p 
+    19 of 20 rw-p 
+    13 of 13 rw-p 
+    10 of 10 rw-p 
+    10 of 10 r--p /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    6 of 6 r--p /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+== 2-early private MB 1630 {'files': 17, 'heap': 80, 'other anonymous': 1214, 'wasm memory/huge region': 216, 'JIT code': 101}
+    321 of 321 rw-p 
+    214 of 516 rw-p 
+    192 of 192 rw-p 
+    80 of 140 rw-p [heap]
+    61 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    35 of 47 rw-p 
+    19 of 63 rw-p 
+    16 of 16 rw-p 
+    15 of 31 rw-p 
+    13 of 13 rw-p 
+    12 of 13 rw-p 
+== 3-steady private MB 1139 {'files': 17, 'heap': 75, 'other anonymous': 728, 'wasm memory/huge region': 216, 'JIT code': 102}
+    214 of 516 rw-p 
+    75 of 140 rw-p [heap]
+    64 of 64 rw-p 
+    61 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    34 of 47 rw-p 
+    30 of 36 rw-p 
+    17 of 63 rw-p 
+    16 of 16 rw-p 
+    15 of 31 rw-p 
+    13 of 14 rw-p 
+    12 of 12 rwxp 
+== 5-forced-gc private MB 1069 {'files': 17, 'heap': 75, 'other anonymous': 658, 'wasm memory/huge region': 216, 'JIT code': 102}
+    214 of 516 rw-p 
+    75 of 140 rw-p [heap]
+    61 of 79 r-xp /home/runner/.cache/ms-playwright/webkit-2104/minibrowser-wp
+    50 of 130 r-xp /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+    34 of 47 rw-p 
+    33 of 39 rw-p 
+    17 of 63 rw-p 
+    16 of 16 rw-p 
+    15 of 16 rw-p 
+    15 of 31 rw-p 
+    13 of 13 rw-p 
+    11 of 11 rw-p 
+11:19:34.188 [memory] Lean: memory tidied 90 s after the start: no full collection seen after 4838 ms (6144 MB of empty buffers).
+11:20:15.373 [memory] added up 583 MB (highest 624 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB | game files 0.0 MB | other files 0.1 MB | Wine image 0.0 MB of 96 MB in memory (0 reads waited for, 0 ms, slowest 0 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time) | JIT code 35 MB in 429 groups (7000 blocks) | JIT cache code 36 MB (108 of 129 groups in use)
+11:19:34.599 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=119.4 on=0% draws/frame=420.0
+11:19:39.623 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=164.2 on=18% draws/frame=420.0
+11:19:44.645 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=158.9 on=18% draws/frame=420.0
+11:19:49.673 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=163.9 on=16% draws/frame=420.0
+11:19:54.695 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=162.7 on=2% draws/frame=420.0
+11:19:59.721 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=162.6 on=18% draws/frame=420.0
+11:20:04.742 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=158.5 on=18% draws/frame=420.0
+11:20:09.762 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=158.3 on=18% draws/frame=420.0
+11:20:14.786 [engine] [?25h[?25l[d3d8wrap] adaptive: fps=163.6 on=0% draws/frame=420.0
+11:20:10.241 [engine] [?25h[MIPS] count=130 raw=633 avg=634 min=592 max=667 warmAvg=613 warmSamples=111
