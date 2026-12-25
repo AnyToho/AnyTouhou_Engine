@@ -127,7 +127,7 @@ void start(void) {
       ps(" frame_ms_avg="); pf(workSum / frames, 2); ps(" frame_ms_max="); pf(workMax, 1); nl();
       frames = 0; workSum = 0; workMax = 0; lastT = w1;
     }
-    if (w1 - startT > 75000) break;
+    if (w1 - startT > 260000) break;
   }
   ps("[bench] d3d done, frames="); pu(total); nl();
   Sleep(2000);

@@ -17,10 +17,10 @@ jobs:
       max-parallel: 5
       matrix:
         include:
-          - {os: ubuntu-24.04, name: l-base, q: "?engine=jitLegacyNoTail&lazy=1", opts: "GCLOAD=1"}
-          - {os: ubuntu-24.04, name: l-lean, q: "?engine=jitLegacyNoTail&lazy=1&lean=1", opts: "GCLOAD=1"}
-          - {os: ubuntu-24.04, name: l-nocache, q: "?engine=jitLegacyNoTail&lazy=1&lean=1&jitcache=off", opts: "GCLOAD=1"}
-          - {os: ubuntu-24.04, name: l-omg0, q: "?engine=jitLegacyNoTail&lazy=1&lean=1", opts: "JSC_useOMGJIT=0"}
+          - {os: ubuntu-24.04, name: l-base, q: "?engine=jitLegacyNoTail&lazy=1", opts: "NUDGE=1"}
+          - {os: ubuntu-24.04, name: l-lean, q: "?engine=jitLegacyNoTail&lazy=1&lean=1", opts: "NUDGE=1"}
+          - {os: ubuntu-24.04, name: l-nocache, q: "?engine=jitLegacyNoTail&lazy=1&lean=1&jitcache=off", opts: "NUDGE=1"}
+          - {os: ubuntu-24.04, name: l-interp, q: "?engine=releaseLegacy&lazy=1&lean=1", opts: "NUDGE=1"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -38,7 +38,7 @@ jobs:
           for o in ${{ matrix.opts }}; do export "$o"; done
           if [ "${{ matrix.q }}" = micro ]; then python3 micro.py 2>&1 | tee out/${{ matrix.name }}.txt; exit 0; fi
           if [ "${{ matrix.q }}" = dump ]; then (JSC_dumpOptions=3 DEBUG=pw:browser timeout 60 python3 micro.py 2>&1 | grep -iE "wasm|webassembly|IPInt|LLInt|BBQ|OMG|jitMemory|gc" | sort -u | head -150) > out/${{ matrix.name }}.txt; exit 0; fi
-          python3 lab.py "${{ matrix.q }}" bench.zip benchs.exe out/${{ matrix.name }} 2>&1 | tee out/${{ matrix.name }}.txt || true
+          python3 lab.py "${{ matrix.q }}" bench.zip benchl.exe out/${{ matrix.name }} 2>&1 | tee out/${{ matrix.name }}.txt || true
       - if: always()
         run: |
           mkdir pub && cd pub && git init -q && git config user.name bot && git config user.email noreply@github.com
