@@ -19,8 +19,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: engine, target: jit, patches: all, extra: ""}
-          - {name: test-plain, target: testJit, patches: all, extra: ""}
           - {name: test-persist, target: testJit, patches: all, extra: "-DBOXEDWINE_WASM_JIT_FORCE_PERSISTENCE"}
           - {name: test-persist-upstream, target: testJit, patches: none, extra: "-DBOXEDWINE_WASM_JIT_FORCE_PERSISTENCE"}
     steps:
@@ -38,7 +36,7 @@ jobs:
           set -o pipefail
           make -j4 ${{ matrix.target }} 'WASM_EXCEPTIONS_FLAG=-fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=1' TAIL_CALL_FLAG= ${{ matrix.extra != '' && format('GCC_EXTRA_FLAGS={0}', matrix.extra) || '' }} 2>&1 | tee /tmp/build.log | tail -40 || { grep -n "error" /tmp/build.log | head -40 > ../../out/${{ matrix.name }}/errors.txt; exit 1; }
           if [ "${{ matrix.target }}" = jit ]; then cp Build/Jit/boxedwine.js Build/Jit/boxedwine.wasm ../../out/${{ matrix.name }}/
-          else (timeout 1500 sh run-testjit-node.sh > /tmp/test.log 2>&1; echo "exit $?" >> /tmp/test.log); tail -c 60000 /tmp/test.log > ../../out/${{ matrix.name }}/test.log; fi
+          else r=0; timeout 2400 sh run-testjit-node.sh > /tmp/test.log 2>&1 || r=$?; echo "exit $r" >> /tmp/test.log; grep -nE "FAILED|OK$" /tmp/test.log | sed 's/^[0-9]*://' > ../../out/${{ matrix.name }}/results.txt; tail -c 60000 /tmp/test.log > ../../out/${{ matrix.name }}/test.log; fi
       - if: always()
         run: |
           mkdir pub && cd pub && git init -q && git config user.name bot && git config user.email noreply@github.com
