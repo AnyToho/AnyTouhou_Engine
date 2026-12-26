@@ -1,0 +1,16 @@
+11:28:05.140 [engine] [?25h[?25l[xb]51 intbr=2.24 call=38.18 icall=40.01 frame=43.04
+11:28:05.891 [engine] [?25h[?25l[xb]52 ftol=41.75 sincos=29.16 imm64=2.95
+11:28:06.892 [engine] [?25h[?25l[xb]60 addstore=2.92 cmpbr=32.45 cmpbr2=20.80 memmov=2.32
+11:28:07.893 [engine] [?25h[?25l[xb]61 intbr=2.25 call=40.58 icall=38.13 frame=49.02
+11:28:08.644 [engine] [?25h[?25l[xb]62 ftol=41.75 sincos=29.08 imm64=2.92
+11:28:09.646 [engine] [?25h[?25l[xb]70 addstore=3.00 cmpbr=32.57 cmpbr2=20.71 memmov=2.31
+11:28:10.650 [engine] [?25h[?25l[xb]71 intbr=2.52 call=39.91 icall=39.91 frame=45.19
+11:28:11.402 [engine] [?25h[?25l[xb]72 ftol=42.81 sincos=29.40 imm64=2.93
+11:28:12.404 [engine] [?25h[?25l[xb]80 addstore=2.92 cmpbr=32.45 cmpbr2=20.88 memmov=2.32
+11:28:13.126 [engine] [?25h[MIPS] count=30 raw=697 avg=645 min=215 max=937 warmAvg=644 warmSamples=11
+11:28:13.405 [engine] [?25l[xb]81 intbr=2.24 call=40.48 icall=40.69 frame=48.56
+11:28:14.159 [engine] [?25h[?25l[xb]82 ftol=41.83 sincos=29.19 imm64=2.95
+11:28:23.145 [engine] [?25h[MIPS] count=40 raw=0 avg=394 min=0 max=937 warmAvg=395 warmSamples=21
+11:28:33.165 [engine] [MIPS] count=50 raw=35 avg=83 min=0 max=457 warmAvg=282 warmSamples=31
+11:28:43.181 [engine] [MIPS] count=60 raw=23 avg=43 min=23 max=65 warmAvg=224 warmSamples=41
+11:28:53.205 [engine] [MIPS] count=70 raw=66 avg=46 min=14 max=124 warmAvg=190 warmSamples=51
