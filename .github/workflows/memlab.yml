@@ -17,10 +17,11 @@ jobs:
       max-parallel: 20
       matrix:
         include:
-          - {os: ubuntu-24.04, name: g-lean-a, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: g-lean-b, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: g-lean-c, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: g-lean-d, mode: lab, q: "?lazy=1&lean=1&engine=jitLegacyNoTail"}
+          - {os: ubuntu-24.04, name: spd-xb2, mode: spd, exe: xb2, pat: 'xb', q: "?engine=jitLegacyNoTail&watch=off"}
+          - {os: ubuntu-24.04, name: spd-fpres, mode: spd, exe: fpres, pat: 'bench. t=', q: "?engine=jitLegacyNoTail&watch=off"}
+          - {os: ubuntu-24.04, name: spd-gA, mode: spd, exe: gA, pat: 'bench. t=', q: "?engine=jitLegacyNoTail&watch=off"}
+          - {os: ubuntu-24.04, name: spd-gB, mode: spd, exe: gB, pat: 'bench. t=', q: "?engine=jitLegacyNoTail&watch=off"}
+          - {os: ubuntu-24.04, name: spd-gC, mode: spd, exe: gC, pat: 'bench. t=', q: "?engine=jitLegacyNoTail&watch=off"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -37,6 +38,7 @@ jobs:
           mkdir -p out
           (cd site && python3 ../serve.py >/dev/null 2>&1 &) ; sleep 2
           for o in ${{ matrix.opts }}; do export "$o"; done
+          if [ "${{ matrix.mode }}" = spd ]; then nproc; grep -m1 'model name' /proc/cpuinfo; python3 spd.py "${{ matrix.q }}" spd/${{ matrix.exe }}.zip ${{ matrix.exe }}.exe 75 '${{ matrix.pat }}' 2>&1 | tee out/${{ matrix.name }}.txt; exit 0; fi
           if [ "${{ matrix.mode }}" = stress ]; then python3 stress.py "${{ matrix.q }}" bench.zip benchl.exe 2>&1 | grep -v "^    [0-9]" | tee out/${{ matrix.name }}.txt; exit 0; fi
           if [ "${{ matrix.q }}" = micro ]; then python3 micro.py 2>&1 | tee out/${{ matrix.name }}.txt; exit 0; fi
           if [ "${{ matrix.q }}" = dump ]; then (JSC_dumpOptions=3 DEBUG=pw:browser timeout 60 python3 micro.py 2>&1 | grep -iE "wasm|webassembly|IPInt|LLInt|BBQ|OMG|jitMemory|gc" | sort -u | head -150) > out/${{ matrix.name }}.txt; exit 0; fi
