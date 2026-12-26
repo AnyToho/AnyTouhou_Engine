@@ -1,0 +1,16 @@
+11:27:47.053 [engine] [?25h[MIPS] count=10 raw=88 avg=101 min=1 max=694 warmAvg=101 warmSamples=0
+11:27:47.836 [engine] [?25l[xb]b call=1272.3 branch16=104.7 dcall16=793.3
+11:27:49.439 [engine] [?25h[?25l[xb]a mat=90.3 sprite=101.4 bullet=4140.8 int=654.5
+11:27:50.646 [engine] [?25h[?25l[xb]b call=1214.3 branch16=102.9 dcall16=775.5
+11:27:52.258 [engine] [?25h[?25l[xb]a mat=90.2 sprite=102.2 bullet=3968.3 int=660.1
+11:27:53.470 [engine] [?25h[?25l[xb]b call=1213.6 branch16=103.7 dcall16=770.1
+11:27:55.076 [engine] [?25h[?25l[xb]a mat=89.7 sprite=102.6 bullet=3984.1 int=658.1
+11:27:56.278 [engine] [?25h[?25l[xb]b call=1228.5 branch16=103.6 dcall16=771.6
+11:27:57.115 [engine] [?25h[MIPS] count=20 raw=200 avg=429 min=1 max=1901 warmAvg=200 warmSamples=1
+11:27:57.880 [engine] [?25l[xb]a mat=90.0 sprite=101.0 bullet=4008.0 int=657.5
+11:27:59.082 [engine] [?25h[?25l[xb]b call=1217.3 branch16=102.7 dcall16=770.1
+11:28:07.140 [engine] [?25h[MIPS] count=30 raw=42 avg=518 min=42 max=1901 warmAvg=273 warmSamples=11
+11:28:17.158 [engine] [MIPS] count=40 raw=122 avg=175 min=20 max=1856 warmAvg=176 warmSamples=21
+11:28:27.174 [engine] [MIPS] count=50 raw=32 avg=68 min=20 max=127 warmAvg=141 warmSamples=31
+11:28:37.197 [engine] [MIPS] count=60 raw=122 avg=64 min=21 max=124 warmAvg=121 warmSamples=41
+11:28:47.216 [engine] [MIPS] count=70 raw=66 avg=62 min=16 max=124 warmAvg=110 warmSamples=51
