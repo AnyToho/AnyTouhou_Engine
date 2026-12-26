@@ -17,11 +17,18 @@ jobs:
       max-parallel: 20
       matrix:
         include:
-          - {os: ubuntu-24.04, name: spd-sn, mode: spd, exe: sn, pat: 'xb', opts: "", q: "?engine=jitLegacyNoTail&watch=off"}
-          - {os: ubuntu-24.04, name: spd-nfpres, mode: spd, exe: fpres, pat: 'bench. t=', opts: "HOOKJS=nogl.js", q: "?engine=jitLegacyNoTail&watch=off"}
-          - {os: ubuntu-24.04, name: spd-ngA, mode: spd, exe: gA, pat: 'bench. t=', opts: "HOOKJS=nogl.js", q: "?engine=jitLegacyNoTail&watch=off"}
-          - {os: ubuntu-24.04, name: spd-ngB, mode: spd, exe: gB, pat: 'bench. t=', opts: "HOOKJS=nogl.js", q: "?engine=jitLegacyNoTail&watch=off"}
-          - {os: ubuntu-24.04, name: spd-ngC, mode: spd, exe: gC, pat: 'bench. t=', opts: "HOOKJS=nogl.js", q: "?engine=jitLegacyNoTail&watch=off"}
+          - {os: ubuntu-24.04, name: spd-Osn1, mode: spd, exe: sn, pat: 'xb', opts: "", q: "?engine=jitLegacyNoTail&watch=off&tidy=0"}
+          - {os: ubuntu-24.04, name: spd-Oxb21, mode: spd, exe: xb2, pat: 'xb', opts: "", q: "?engine=jitLegacyNoTail&watch=off&tidy=0"}
+          - {os: ubuntu-24.04, name: spd-OgC1, mode: spd, exe: gC, pat: 'bench. t=', opts: "HOOKJS=nogl.js", q: "?engine=jitLegacyNoTail&watch=off&tidy=0"}
+          - {os: ubuntu-24.04, name: spd-Lsn1, mode: spd, exe: sn, pat: 'xb', opts: "", q: "?engine=jitLegacyNoTail&watch=off&tidy=0&lean=1"}
+          - {os: ubuntu-24.04, name: spd-Lxb21, mode: spd, exe: xb2, pat: 'xb', opts: "", q: "?engine=jitLegacyNoTail&watch=off&tidy=0&lean=1"}
+          - {os: ubuntu-24.04, name: spd-LgC1, mode: spd, exe: gC, pat: 'bench. t=', opts: "HOOKJS=nogl.js", q: "?engine=jitLegacyNoTail&watch=off&tidy=0&lean=1"}
+          - {os: ubuntu-24.04, name: spd-Osn2, mode: spd, exe: sn, pat: 'xb', opts: "", q: "?engine=jitLegacyNoTail&watch=off&tidy=0"}
+          - {os: ubuntu-24.04, name: spd-Oxb22, mode: spd, exe: xb2, pat: 'xb', opts: "", q: "?engine=jitLegacyNoTail&watch=off&tidy=0"}
+          - {os: ubuntu-24.04, name: spd-OgC2, mode: spd, exe: gC, pat: 'bench. t=', opts: "HOOKJS=nogl.js", q: "?engine=jitLegacyNoTail&watch=off&tidy=0"}
+          - {os: ubuntu-24.04, name: spd-Lsn2, mode: spd, exe: sn, pat: 'xb', opts: "", q: "?engine=jitLegacyNoTail&watch=off&tidy=0&lean=1"}
+          - {os: ubuntu-24.04, name: spd-Lxb22, mode: spd, exe: xb2, pat: 'xb', opts: "", q: "?engine=jitLegacyNoTail&watch=off&tidy=0&lean=1"}
+          - {os: ubuntu-24.04, name: spd-LgC2, mode: spd, exe: gC, pat: 'bench. t=', opts: "HOOKJS=nogl.js", q: "?engine=jitLegacyNoTail&watch=off&tidy=0&lean=1"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
