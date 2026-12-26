@@ -1,0 +1,16 @@
+11:28:31.869 [engine] [?25h[MIPS] count=50 raw=687 avg=678 min=532 max=753 warmAvg=676 warmSamples=31
+11:28:32.615 [engine] [?25l[bench] t=38s fps=182.8 frame_ms_avg=4.90 frame_ms_max=7.0
+11:28:34.617 [engine] [?25h[?25l[bench] t=40s fps=183.8 frame_ms_avg=4.88 frame_ms_max=8.0
+11:28:36.620 [engine] [?25h[?25l[bench] t=42s fps=176.4 frame_ms_avg=4.93 frame_ms_max=9.0
+11:28:38.623 [engine] [?25h[?25l[bench] t=44s fps=180.5 frame_ms_avg=4.94 frame_ms_max=8.0
+11:28:40.626 [engine] [?25h[?25l[bench] t=46s fps=175.7 frame_ms_avg=5.04 frame_ms_max=8.0
+11:28:41.926 [engine] [?25h[MIPS] count=60 raw=680 avg=699 min=603 max=771 warmAvg=682 warmSamples=41
+11:28:42.630 [engine] [?25l[bench] t=48s fps=181.6 frame_ms_avg=4.89 frame_ms_max=7.0
+11:28:44.631 [engine] [?25h[?25l[bench] t=50s fps=186.4 frame_ms_avg=4.76 frame_ms_max=9.0
+11:28:46.635 [engine] [?25h[?25l[bench] t=52s fps=182.1 frame_ms_avg=4.85 frame_ms_max=7.0
+11:28:48.635 [engine] [?25h[?25l[bench] t=54s fps=181.5 frame_ms_avg=4.94 frame_ms_max=8.0
+11:28:50.638 [engine] [?25h[?25l[bench] t=56s fps=174.3 frame_ms_avg=5.01 frame_ms_max=7.0
+11:28:51.963 [engine] [?25h[MIPS] count=70 raw=739 avg=706 min=666 max=771 warmAvg=688 warmSamples=51
+11:28:52.639 [engine] [?25l[bench] t=58s fps=176.8 frame_ms_avg=5.03 frame_ms_max=8.0
+11:28:54.644 [engine] [?25h[?25l[bench] t=60s fps=180.0 frame_ms_avg=4.97 frame_ms_max=7.0
+11:28:56.651 [engine] [?25h[?25l[bench] t=62s fps=173.4 frame_ms_avg=5.01 frame_ms_max=8.0
