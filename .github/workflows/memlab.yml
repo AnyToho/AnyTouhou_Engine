@@ -17,9 +17,10 @@ jobs:
       max-parallel: 20
       matrix:
         include:
-          - {os: ubuntu-24.04, name: h-lean-a, mode: lab, q: "?lean=1&lazy=1"}
-          - {os: ubuntu-24.04, name: h-lean-b, mode: lab, q: "?lean=1&lazy=1"}
-          - {os: ubuntu-24.04, name: h-plain, mode: lab, q: "?lazy=1"}
+          - {os: ubuntu-24.04, name: h-ipad-a, mode: lab, q: "?lean=1&lazy=1&engine=jitLegacyNoTail"}
+          - {os: ubuntu-24.04, name: h-ipad-b, mode: lab, q: "?lean=1&lazy=1&engine=jitLegacyNoTail"}
+          - {os: ubuntu-24.04, name: h-new-a, mode: lab, q: "?lean=1&lazy=1"}
+          - {os: ubuntu-24.04, name: h-new-b, mode: lab, q: "?lean=1&lazy=1"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
