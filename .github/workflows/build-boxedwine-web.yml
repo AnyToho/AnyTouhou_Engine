@@ -1,0 +1,98 @@
+name: Build Boxedwine web engine (26R2)
+
+# Put this file in any repo at .github/workflows/build-boxedwine-web.yml
+# Then: Actions tab -> "Build Boxedwine web engine (26R2)" -> Run workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch, tag or commit to build (blank = master)"
+        required: false
+        default: ""
+      emsdk:
+        description: "Emscripten version (Boxedwine's own CI uses 5.0.7)"
+        required: false
+        default: "5.0.7"
+      legacy_eh:
+        description: "Use the older WebAssembly exception format (runs on Safari 15.2-18.3). Output artifacts get a -legacyeh suffix."
+        required: false
+        default: "false"
+      make_args:
+        description: "Extra make arguments, e.g. TAIL_CALL_FLAG= to build without WebAssembly tail calls"
+        required: false
+        default: ""
+      suffix:
+        description: "Extra text added to the artifact name, e.g. -notail"
+        required: false
+        default: ""
+      targets:
+        description: 'JSON list of targets to build'
+        required: false
+        default: '["multiThreadedJit","jit","multiThreaded","release"]'
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        # multiThreadedJit = fastest, the one we want for Touhou on the S25 FE
+        # jit              = single-threaded JIT (no SharedArrayBuffer needed)
+        # multiThreaded    = threaded interpreter (no JIT)
+        # release          = single-threaded interpreter, slowest, most compatible
+        target: ${{ fromJSON(inputs.targets || '["multiThreadedJit","jit","multiThreaded","release"]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Builds the public upstream source, so this repo can be empty.
+          repository: danoon2/Boxedwine
+          ref: ${{ inputs.ref }}
+          fetch-depth: 1
+
+      - name: Record commit
+        run: |
+          echo "commit=$(git rev-parse HEAD)" | tee -a "$GITHUB_ENV"
+          git log -1 --format='%H %ad %s' --date=short
+
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: ${{ inputs.emsdk || '5.0.7' }}
+          actions-cache-folder: emsdk-cache-${{ inputs.emsdk || '5.0.7' }}
+
+      - name: Emscripten version
+        run: emcc --version | head -1
+
+      - name: Build ${{ matrix.target }}
+        working-directory: project/emscripten
+        env:
+          # fixed epoch keeps builds reproducible (the exe embeds __DATE__)
+          SOURCE_DATE_EPOCH: "1768319767"
+        run: |
+          if [ "${{ inputs.legacy_eh }}" = "true" ]; then
+            make ${{ matrix.target }} 'WASM_EXCEPTIONS_FLAG=-fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=1' ${{ inputs.make_args }}
+          else
+            make ${{ matrix.target }} ${{ inputs.make_args }}
+          fi
+
+      - name: Show output
+        working-directory: project/emscripten
+        run: |
+          find Build -maxdepth 2 -type f \( -name 'boxedwine*' -o -name '*.css' -o -name 'fsfs.js' \) -printf '%p  %s bytes\n' | sort
+
+      - name: Pack
+        run: |
+          mkdir -p dist
+          dir=$(ls -d project/emscripten/Build/* | head -1)
+          echo "build dir: $dir"
+          cp -r "$dir"/. "dist/${{ matrix.target }}"
+          echo "${{ env.commit }}" > "dist/${{ matrix.target }}/BUILD_COMMIT.txt"
+          emcc --version | head -1 > "dist/${{ matrix.target }}/EMSCRIPTEN.txt"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: boxedwine-26r2-${{ matrix.target }}${{ inputs.legacy_eh == 'true' && '-legacyeh' || '' }}${{ inputs.suffix }}
+          path: dist/${{ matrix.target }}
+          if-no-files-found: error
+          compression-level: 9
