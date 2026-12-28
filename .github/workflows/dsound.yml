@@ -37,7 +37,7 @@ jobs:
           make -j4 dlls/dsound/dsound.dll.so > /tmp/make.log 2>&1 || { grep -n "rror\|No rule" /tmp/make.log | head; tail -20 /tmp/make.log; exit 1; }
           cp dlls/dsound/dsound.dll.so ../out/dsound-base.dll.so
           git apply --whitespace=nowarn ../anytouhou/patches-wine/0001-dsound-silence-and-native-mixing.patch
-          make -j4 dlls/dsound/dsound.dll.so 2>&1 | tee /tmp/make2.log | grep -i "warn\|error" || true
+          touch dlls/dsound/Makefile.in; make Makefile > /tmp/mm.log 2>&1 || tools/makedep; rm -f dlls/dsound/mixer.o; make -j4 dlls/dsound/dsound.dll.so 2>&1 | tee /tmp/make2.log | grep -i "warn\|error" || true
           cp dlls/dsound/dsound.dll.so ../out/dsound.dll.so; cd ../out; readelf -lW dsound-base.dll.so dsound.dll.so > layout.txt; nm -D dsound.dll.so >> layout.txt; sha256sum *.so; ls -l
       - name: Compare with the file in the Wine image the site uses
         run: |
@@ -45,7 +45,7 @@ jobs:
           (unzip -l /tmp/base.zip | grep -i "dsound\|wineoss\|gm.dls\|\.sf2\|midi\|webgl"; mkdir /tmp/i; unzip -q -o -j /tmp/base.zip 'opt/wine/lib/wine/i386-unix/dsound.dll.so' -d /tmp/i; ls -l /tmp/i; strings -n 6 /tmp/i/dsound.dll.so | sort > /tmp/a1; strings -n 6 out/dsound-base.dll.so | sort > /tmp/a2; diff /tmp/a1 /tmp/a2 | grep -E "dsound|/|[A-Za-z]{6}" | head -30; cmp -l /tmp/i/dsound.dll.so out/dsound-base.dll.so | wc -l; for s in .text .rodata .data; do for f in /tmp/i/dsound.dll.so out/dsound-base.dll.so; do objcopy -O binary -j $s $f /tmp/sec; sha256sum /tmp/sec; done; done; for f in /tmp/i/*; do file $f; readelf -lW $f; readelf -p .comment $f; done) > out/image.txt 2>&1 || true
       - if: always()
         run: |
-          cp /tmp/make.log /tmp/conf.log out/ 2>/dev/null || true
+          cp /tmp/make2.log /tmp/mm.log /tmp/make.log /tmp/conf.log out/ 2>/dev/null || true
           mkdir pub && cd pub && git init -q && git config user.name bot && git config user.email noreply@github.com
           cp -R ../out/. . ; date > stamp.txt; git checkout -q -b snd-out-dsound; git add -A; git commit -qm "dsound ${{ github.sha }}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" snd-out-dsound
