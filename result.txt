@@ -1,0 +1,26 @@
+all-dll1                           speed   10762 (8432-11242, 9) rate 11025 rec 45.4s | L 8000 3000 1890 1984 SNR 90.9 dB worst 0.5 | R 8000 3000 1061 5000 SNR 89.2 dB worst 0.8 of 45.3s OUTPUT STOOD STILL
+all-dll2                           speed   10656 (8125-11270, 9) rate 11025 rec 45.4s | L 8000 3000 1890 1984 SNR 91.1 dB worst 0.5 | R 8000 3000 1061 5000 SNR 89.7 dB worst 0.7 of 45.3s OUTPUT STOOD STILL
+all-dll3                           speed   11077 (8514-11459, 9) rate 11025 rec 45.3s | L 8000 3000 1890 1984 SNR 91.1 dB worst 0.5 | R 8000 3000 1061 5000 SNR 89.7 dB worst 0.7 of 45.2s OUTPUT STOOD STILL
+all-new111                         speed   11728 (9451-12099, 9) rate 11025 rec 45.5s | L 8000 3000 1890 1984 SNR 90.8 dB worst 0.6 | R 8000 3000 1061 5000 SNR 88.9 dB worst 0.7 of 45.3s OUTPUT STOOD STILL
+all-new112                         speed   11651 (9376-11997, 9) rate 11025 rec 45.5s | L 8000 3000 1890 1984 SNR 90.7 dB worst 0.6 | R 8000 3000 1061 5000 SNR 89.1 dB worst 0.7 of 45.3s OUTPUT STOOD STILL
+all-new113                         speed   11920 (9571-12349, 9) rate 11025 rec 45.4s | L 8000 3000 1890 1984 SNR 90.4 dB worst 0.6 | R 8000 3000 1061 5000 SNR 89.1 dB worst 0.7 of 45.2s OUTPUT STOOD STILL
+all-new221                         speed   11696 (9597-11946, 9) rate 22050 rec 45.5s | L 8000 3000 1890 1984 SNR 87.2 dB worst 0.9 | R 8000 3000 1061 5000 SNR 86.1 dB worst 0.9 of 45.2s OUTPUT STOOD STILL
+all-new222                         speed   12106 (9708-12317, 9) rate 22050 rec 45.5s | L 8000 3000 1890 1984 SNR 87.2 dB worst 0.9 | R 8000 3000 1061 5000 SNR 86.1 dB worst 0.9 of 45.2s OUTPUT STOOD STILL
+all-new223                         speed   11840 (9750-12197, 9) rate 22050 rec 45.5s | L 8000 3000 1890 1984 SNR 87.2 dB worst 0.9 | R 8000 3000 1061 5000 SNR 86.1 dB worst 0.9 of 45.2s OUTPUT STOOD STILL
+all-new441                         speed   11843 (9510-12032, 9) rate 44100 rec 45.4s | L 8000 3000 1890 1984 SNR 85.4 dB worst 1.0 | R 8000 3000 1061 5000 SNR 84.8 dB worst 1.2 of 45.2s OUTPUT STOOD STILL
+all-new442                         speed   12045 (9858-12346, 9) rate 44100 rec 45.4s | L 8000 3000 1890 1984 SNR 85.7 dB worst 0.9 | R 8000 3000 1061 5000 SNR 84.8 dB worst 1.2 of 45.2s OUTPUT STOOD STILL
+all-new443                         speed   11857 (9568-12164, 9) rate 44100 rec 45.4s | L 8000 3000 1890 1984 SNR 85.4 dB worst 1.0 | R 8000 3000 1061 5000 SNR 84.7 dB worst 1.2 of 45.2s OUTPUT STOOD STILL
+all-old1                           speed   10029 (7199-10392, 9) rate 11025 rec 45.3s | L 8000 3000 1890 1984 SNR 90.5 dB worst 0.6 | R 8000 3000 1061 5000 SNR 89.1 dB worst 0.8 of 45.3s OUTPUT STOOD STILL
+all-old2                           speed   10627 (8022-10922, 9) rate 11025 rec 45.4s | L 8000 3000 1890 1984 SNR 90.8 dB worst 0.5 | R 8000 3000 1061 5000 SNR 89.3 dB worst 0.7 of 45.3s OUTPUT STOOD STILL
+all-old3                           speed   10726 (7814-11124, 9) rate 11025 rec 45.4s | L 8000 3000 1890 1984 SNR 90.0 dB worst 0.6 | R 8000 3000 1061 5000 SNR 89.1 dB worst 0.7 of 45.3s OUTPUT STOOD STILL
+mus-new441                         speed   11862 (9914-12182, 9) rate 44100 rec 45.4s | L 8000 SNR 86.1 dB worst 0.5 | R 8000 SNR 86.7 dB worst 0.5 of 45.2s OUTPUT STOOD STILL
+mus-old1                           speed   12237 (9552-12602, 9) rate 11025 rec 45.3s | L 8000 SNR 92.3 dB worst 0.4 | R 8000 SNR 95.8 dB worst 0.2 of 45.2s OUTPUT STOOD STILL
+none-midi1                         NO RESULT rate 0 rec 0.0s OUTPUT STOOD STILL
+none-new441                        speed   12010 (9619-12134, 9) rate 44100 rec 45.3s peak 0.0 of 45.1s OUTPUT STOOD STILL
+none-new442                        speed   12070 (9795-12301, 9) rate 44100 rec 45.3s peak 0.0 of 45.1s OUTPUT STOOD STILL
+none-new443                        speed   12016 (9640-12278, 9) rate 44100 rec 45.3s peak 0.0 of 45.1s OUTPUT STOOD STILL
+none-old1                          speed   13024 (10422-13277, 9) rate 11025 rec 45.2s peak 0.0 of 45.1s OUTPUT STOOD STILL
+none-old2                          speed   12945 (10573-13267, 9) rate 11025 rec 45.2s peak 0.0 of 45.1s OUTPUT STOOD STILL
+none-old3                          speed   12836 (10134-13261, 9) rate 11025 rec 45.2s peak 0.0 of 45.0s OUTPUT STOOD STILL
+zero-new441                        speed   12349 (9709-12650, 9) rate 44100 rec 45.4s peak 0.0 of 45.1s OUTPUT STOOD STILL
+zero-old1                          speed   11994 (9488-12274, 9) rate 11025 rec 45.3s peak 0.0 of 45.1s OUTPUT STOOD STILL
