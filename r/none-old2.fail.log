@@ -1,0 +1,447 @@
+14:15:00.575 [env] Build 20261228i (Boxedwine 26R2, Wine 11 image)
+14:15:00.575 [env] Browser: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36
+14:15:00.575 [env] Device: memory class normal, deviceMemory 8 GB, pointer fine (mouse), fullscreen yes, wake lock yes, cache files for engine jitLegacyNoTailLean
+14:15:00.575 [env] URLhttp://localhost:8766/?engine=jitLegacyNoTail&lean=1; screen 900x700 @1x; touch points 0
+14:15:00.575 [env] crossOriginIsolated=true; SharedArrayBuffer=true; service worker active=false; cores=4
+14:15:00.576 [stall] Stall watch is on: when the page stands still for 250 ms or more there is a [stall] line, when the game shows no new picture for 250 ms or more a [freeze] line, each with the likely cause.
+14:15:00.579 [memory] Memory report: most browsers (Safari and Firefox for sure) cannot tell a page its total memory, so these numbers are added up from what is measurable. The real total is higher (browser overhead and the machine code made from the JIT are not counted). Example: on an iPad (A12, Safari 18.2) the tab used 1.65 GB while this report said 697 MB, so count on roughly 2-2.5x the added-up number. JIT code here is WebAssembly; the browser keeps it and makes machine code from it.
+14:15:00.580 [memory] added up 0.0 MB (highest 0.0 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 0.0 MB | JS heap 9.5 MB (Chrome; includes the files above)
+14:15:00.581 [page] pageshow
+14:15:00.582 [resource] script http://localhost:8766/coi-serviceworker.js (5 ms, 5489 bytes transferred)
+14:15:00.582 [resource] link http://localhost:8766/styles.css?v=20261216c (5 ms, 10007 bytes transferred)
+14:15:00.582 [resource] script http://localhost:8766/anytouhou-perfprobe.js?v=2 (4 ms, 24443 bytes transferred)
+14:15:00.582 [resource] script http://localhost:8766/fsfs.js?v=20261209x (16 ms, 30040 bytes transferred)
+14:15:00.582 [resource] script http://localhost:8766/boxedwine-shell.js?v=20261209x (19 ms, 162299 bytes transferred)
+14:15:00.582 [resource] script http://localhost:8766/archive.js?v=20261210d (16 ms, 23846 bytes transferred)
+14:15:00.582 [resource] script http://localhost:8766/thcrap-bake.js?v=20261228c (19 ms, 42389 bytes transferred)
+14:15:00.582 [resource] script http://localhost:8766/thcrap-repos.js?v=20261211c (21 ms, 7218 bytes transferred)
+14:15:00.582 [resource] script http://localhost:8766/games.js?v=20261216c (21 ms, 6209 bytes transferred)
+14:15:00.582 [resource] script http://localhost:8766/storage.js?v=20261209x (23 ms, 9620 bytes transferred)
+14:15:00.582 [resource] script http://localhost:8766/installer.js?v=20261227b (25 ms, 40488 bytes transferred)
+14:15:00.582 [resource] script http://localhost:8766/app.js?v=20261228i (25 ms, 209848 bytes transferred)
+14:15:00.582 [resource] css http://localhost:8766/bg.jpg?v=2 (8 ms, 511025 bytes transferred)
+14:15:00.585 [env] Storage used 0 of about 92936513126 bytes
+14:15:00.599 [storage] Saved game: none
+14:15:00.651 [memory] Lean: memory tidied at page start (the page before this one): full collection done after 73 ms (2 rounds, longest pause 6 ms).
+14:15:00.653 [storage] IndexedDB danmaku-dock-cache: readonly request
+14:15:00.653 [storage] IndexedDB danmaku-dock-cache: readonly complete
+14:15:00.653 [base-image] Downloading from Hugging Face…
+14:15:00.654 [network] GET base.zip
+14:15:00.660 [network] GET base.zip → HTTP 200, length 100895349
+14:15:00.699 [base-image] Downloading 10.4 of 100.9 MB
+14:15:00.740 [base-image] Downloading 21.0 of 100.9 MB
+14:15:00.767 [base-image] Downloading 30.3 of 100.9 MB
+14:15:00.790 [base-image] Downloading 40.4 of 100.9 MB
+14:15:00.817 [base-image] Downloading 52.4 of 100.9 MB
+14:15:00.827 [base-image] Downloading 60.8 of 100.9 MB
+14:15:00.836 [base-image] Downloading 71.3 of 100.9 MB
+14:15:00.848 [base-image] Downloading 81.8 of 100.9 MB
+14:15:00.863 [base-image] Downloading 92.3 of 100.9 MB
+14:15:00.928 [base-image] Saving to this browser…
+14:15:00.929 [resource] fetch http://localhost:8766/base.zip (219 ms, 100895649 bytes transferred)
+14:15:00.929 [storage] IndexedDB danmaku-dock-cache: readwrite request
+14:15:01.054 [stall] no frame drawn for 286 ms; 50 ms timer was up to 75 ms late; the page's timers kept running, so only drawing/compositing was held up; site jobs in that time: none over 15 ms
+14:15:01.195 [storage] IndexedDB danmaku-dock-cache: readwrite complete
+14:15:01.195 [base-image] Downloaded and cached (100.9 MB).
+14:15:04.619 [ui] change #zip = snd.zip (14627 bytes)
+14:15:04.619 [files] Selected snd.zip (0.0 MB)
+14:15:06.154 [input] pointerdown mouse #1 on #launch at 107,587
+14:15:06.154 [input] pointerup mouse #1 on #launch at 107,587
+14:15:06.154 [ui] click #launch Launch
+14:15:06.156 [status] Installing snd.zip…
+14:15:06.162 [install] 5 files, 31744 bytes when unpacked; unmarked filenames read as ascii
+14:15:06.163 [install] No known game was recognised. It will be installed as a general Windows program.
+14:15:06.163 [install] Browser storage estimate: 92835602704 bytes free; this install needs about 31744.
+14:15:06.163 [install] Persistent storage not granted.
+14:15:06.164 [install] Extracting files 1/5: sndall.exe (packed 3331, method 8, 7168 bytes)
+14:15:06.168 [install] Extracting files 2/5: sndmus.exe (packed 3129, method 8, 6656 bytes)
+14:15:06.170 [install] Extracting files 3/5: sndnone.exe (packed 2593, method 8, 6144 bytes)
+14:15:06.172 [install] Extracting files 4/5: sndzero.exe (packed 3122, method 8, 6656 bytes)
+14:15:06.178 [install] Extracting files 5/5: sndmidi.exe (packed 1684, method 8, 5120 bytes)
+14:15:06.180 [install] Verifying the stored copy 5/5: sndmidi.exe (5120 bytes)
+14:15:06.180 [install] Verifying the stored copy 1/5: sndall.exe (7168 bytes)
+14:15:06.180 [install] Verifying the stored copy 2/5: sndmus.exe (6656 bytes)
+14:15:06.180 [install] Verifying the stored copy 3/5: sndnone.exe (6144 bytes)
+14:15:06.181 [install] Verifying the stored copy 4/5: sndzero.exe (6656 bytes)
+14:15:06.181 [install] Verifying the stored copy 5/5: sndmidi.exe (5120 bytes)
+14:15:06.183 [storage] IndexedDB danmaku-dock-cache: readwrite request
+14:15:06.184 [storage] IndexedDB danmaku-dock-cache: readwrite complete
+14:15:06.184 [status] Installed and verified. Reloading to free memory…
+14:15:06.190 [page] pagehide
+──────── page loaded again ────────
+14:15:06.203 [env] Build 20261228i (Boxedwine 26R2, Wine 11 image)
+14:15:06.203 [env] Browser: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36
+14:15:06.203 [env] Device: memory class normal, deviceMemory 8 GB, pointer fine (mouse), fullscreen yes, wake lock yes, cache files for engine jitLegacyNoTailLean
+14:15:06.203 [env] URLhttp://localhost:8766/?engine=jitLegacyNoTail&lean=1; screen 900x700 @1x; touch points 0
+14:15:06.203 [env] crossOriginIsolated=true; SharedArrayBuffer=true; service worker active=false; cores=4
+14:15:06.203 [stall] Stall watch is on: when the page stands still for 250 ms or more there is a [stall] line, when the game shows no new picture for 250 ms or more a [freeze] line, each with the likely cause.
+14:15:06.203 [status] Installed and verified snd.zip. Tap Launch to play.
+14:15:06.204 [memory] Memory report: most browsers (Safari and Firefox for sure) cannot tell a page its total memory, so these numbers are added up from what is measurable. The real total is higher (browser overhead and the machine code made from the JIT are not counted). Example: on an iPad (A12, Safari 18.2) the tab used 1.65 GB while this report said 697 MB, so count on roughly 2-2.5x the added-up number. JIT code here is WebAssembly; the browser keeps it and makes machine code from it.
+14:15:06.204 [memory] added up 0.0 MB (highest 0.0 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 0.0 MB | JS heap 9.5 MB (Chrome; includes the files above)
+14:15:06.208 [page] pageshow
+14:15:06.212 [resource] script http://localhost:8766/coi-serviceworker.js (0 ms, 0 bytes transferred)
+14:15:06.212 [resource] link http://localhost:8766/styles.css?v=20261216c (0 ms, 0 bytes transferred)
+14:15:06.212 [resource] script http://localhost:8766/anytouhou-perfprobe.js?v=2 (0 ms, 0 bytes transferred)
+14:15:06.212 [resource] script http://localhost:8766/fsfs.js?v=20261209x (0 ms, 0 bytes transferred)
+14:15:06.212 [resource] script http://localhost:8766/boxedwine-shell.js?v=20261209x (0 ms, 0 bytes transferred)
+14:15:06.212 [resource] script http://localhost:8766/archive.js?v=20261210d (0 ms, 0 bytes transferred)
+14:15:06.212 [resource] script http://localhost:8766/thcrap-bake.js?v=20261228c (0 ms, 0 bytes transferred)
+14:15:06.212 [resource] script http://localhost:8766/thcrap-repos.js?v=20261211c (0 ms, 0 bytes transferred)
+14:15:06.212 [resource] script http://localhost:8766/games.js?v=20261216c (0 ms, 0 bytes transferred)
+14:15:06.212 [resource] script http://localhost:8766/storage.js?v=20261209x (0 ms, 0 bytes transferred)
+14:15:06.212 [resource] script http://localhost:8766/installer.js?v=20261227b (0 ms, 0 bytes transferred)
+14:15:06.212 [resource] script http://localhost:8766/app.js?v=20261228i (0 ms, 0 bytes transferred)
+14:15:06.212 [env] Storage used 100951822 of about 92936513126 bytes
+14:15:06.218 [resource] css http://localhost:8766/bg.jpg?v=2 (0 ms, 0 bytes transferred)
+14:15:06.221 [storage] Storage: database "anytouhou-fulllog" v1: chunks=4
+14:15:06.222 [storage] Storage: database "anytouhou-jit-recording" v1: blocks=0, meta=0
+14:15:06.223 [storage] Saved game: snd.zip
+14:15:06.224 [storage] Storage: database "anytouhou-library" v1: changes=0, chunks=5, installs=1, meta=1
+14:15:06.224 [storage] Storage: database "danmaku-dock-cache" v1: files=1
+14:15:06.283 [memory] Lean: memory tidied at page start (the page before this one): full collection done after 79 ms (2 rounds, longest pause 5 ms).
+14:15:06.284 [storage] IndexedDB danmaku-dock-cache: readonly request
+14:15:06.350 [storage] IndexedDB danmaku-dock-cache: readonly complete
+14:15:06.474 [storage] IndexedDB danmaku-dock-cache: readwrite request
+14:15:06.719 [storage] IndexedDB danmaku-dock-cache: readwrite complete
+14:15:06.719 [storage] IndexedDB danmaku-dock-cache: readonly request
+14:15:06.719 [storage] IndexedDB danmaku-dock-cache: readonly complete
+14:15:06.719 [memory] Lean: the Wine image is now kept as a file in browser storage.
+14:15:06.720 [base-image] Loaded from cache (100.9 MB, read when needed).
+14:15:16.203 [input] pointerdown mouse #1 on #launch at 107,549
+14:15:16.203 [input] pointerup mouse #1 on #launch at 107,549
+14:15:16.204 [ui] click #launch Launch
+14:15:16.205 [memory] added up 0.0 MB (highest 0.0 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 0.0 MB | JS heap 9.5 MB (Chrome; includes the files above) | stored on disk 96 MB
+14:15:16.206 [status] Checking Boxedwine files…
+14:15:16.207 [network] HEAD boxedwine-jit-legacy-notail-lean.js?v=20261228i
+14:15:16.209 [network] HEAD boxedwine-jit-legacy-notail-lean.js?v=20261228i → HTTP 200, length 326919
+14:15:16.209 [network] HEAD boxedwine-jit-legacy-notail-lean.wasm?v=20261228i
+14:15:16.211 [resource] fetch http://localhost:8766/boxedwine-jit-legacy-notail-lean.js?v=20261228i (2 ms, 300 bytes transferred)
+14:15:16.212 [network] HEAD boxedwine-jit-legacy-notail-lean.wasm?v=20261228i → HTTP 200, length 4333155
+14:15:16.212 [network] HEAD reg-sound.zip
+14:15:16.212 [resource] fetch http://localhost:8766/boxedwine-jit-legacy-notail-lean.wasm?v=20261228i (2 ms, 300 bytes transferred)
+14:15:16.214 [network] HEAD reg-sound.zip → HTTP 200, length 5507
+14:15:16.214 [network] HEAD d3d8wrap-radapt0.zip
+14:15:16.215 [resource] fetch http://localhost:8766/reg-sound.zip (2 ms, 300 bytes transferred)
+14:15:16.215 [network] HEAD d3d8wrap-radapt0.zip → HTTP 200, length 113136
+14:15:16.215 [status] Waiting for the base Wine image…
+14:15:16.215 [network] HEAD http://localhost:8766/wasm-jit-grouped-jitLegacyNoTailLean.zip
+14:15:16.217 [network] HEAD http://localhost:8766/wasm-jit-grouped-jitLegacyNoTailLean.zip → HTTP 200, length 4776776
+14:15:16.217 [jit] JIT cache: blocks translated during play are not kept in memory or written to browser storage (?jitkeep=1 keeps them)
+14:15:16.217 [jit] JIT cache: wasm-jit-grouped-jitLegacyNoTailLean.zip (4.6 MB, merged modules) is loaded by the engine itself; ?jitcache=flat uses the one-block-per-module cache instead
+14:15:16.217 [resource] fetch http://localhost:8766/d3d8wrap-radapt0.zip (1 ms, 300 bytes transferred)
+14:15:16.217 [resource] fetch http://localhost:8766/wasm-jit-grouped-jitLegacyNoTailLean.zip (1 ms, 300 bytes transferred)
+14:15:16.218 [jit] Wine registry: nothing saved yet, Wine starts from reg-sound.zip (near-empty registry + sound device class)
+14:15:16.218 [env] Engine build: jitLegacyNoTailLean (new exception format not supported, older format supported); shell parameters: auto=false&resolution=640x480&sound=true&overlay=d3d8wrap-radapt0.zip;reg-sound.zip
+14:15:16.218 [status] Loading Boxedwine…
+14:15:16.232 [resource] script http://localhost:8766/boxedwine-jit-legacy-notail-lean.js?v=20261228i (7 ms, 327219 bytes transferred)
+14:15:16.235 [engine-status] Preparing... (0/1)
+14:15:16.235 [network] GET boxedwine-jit-legacy-notail-lean.wasm?v=20261228i
+14:15:16.242 [app] Engine output hooks are still in place after loading the engine.
+14:15:16.246 [network] GET boxedwine-jit-legacy-notail-lean.wasm?v=20261228i → HTTP 200, length 4333155
+14:15:16.292 [console.log] running initial setup
+14:15:16.293 [console.log] setting root fs storage mode to: INDEXED_DB
+14:15:16.293 [console.log] setting auto run to: false
+14:15:16.293 [console.log] setting load Desktop to: false
+14:15:16.293 [console.log] setting root zip file to: boxedwine.zip
+14:15:16.293 [console.log] setting overlay zip file(s) to: d3d8wrap-radapt0.zip,reg-sound.zip
+14:15:16.293 [console.log] not setting app zip file
+14:15:16.293 [console.log] not setting cdrom ISO file
+14:15:16.293 [console.log] not setting program to execute
+14:15:16.295 [console.log] setting sound to: true
+14:15:16.295 [console.log] setting audioFreq to: 11025
+14:15:16.295 [console.log] setting BPP to: 32
+14:15:16.296 [console.log] setting skipFrameFPS to: 0
+14:15:16.296 [console.log] setting Resolution to: 640x480
+14:15:16.296 [console.log] networking disabled
+14:15:16.296 [engine-status] Preparing... (0/1)
+14:15:16.297 [engine-status] Preparing... (0/2)
+14:15:16.297 [console.log] Use Storage mode: INDEXED_DB
+14:15:16.297 [console.log] Use Root FS storage mode: INDEXED_DB
+14:15:16.299 [resource] fetch http://localhost:8766/boxedwine-jit-legacy-notail-lean.wasm?v=20261228i (23 ms, 4333455 bytes transferred)
+14:15:16.308 [network] GET d3d8wrap-radapt0.zip
+14:15:16.309 [network] GET wasm-jit-grouped-jitLegacyNoTailLean.zip (this engine's own JIT cache)
+14:15:16.311 [network] GET d3d8wrap-radapt0.zip → HTTP 200, length 113136
+14:15:16.312 [network] GET wasm-jit-grouped-jitLegacyNoTailLean.zip → HTTP 200, length 4776776
+14:15:16.314 [console.log] File created://d3d8wrap-radapt0.zip
+14:15:16.314 [network] GET reg-sound.zip
+14:15:16.314 [resource] fetch http://localhost:8766/d3d8wrap-radapt0.zip (3 ms, 113436 bytes transferred)
+14:15:16.316 [network] GET reg-sound.zip → HTTP 200, length 5507
+14:15:16.317 [console.log] File created://reg-sound.zip
+14:15:16.318 [console.log] File created://boxedwine.zip
+14:15:16.318 [resource] fetch http://localhost:8766/reg-sound.zip (2 ms, 5807 bytes transferred)
+14:15:16.350 [resource] fetch http://localhost:8766/wasm-jit-grouped-jitLegacyNoTailLean.zip (17 ms, 4777076 bytes transferred)
+14:15:16.499 [console.log] [WASM JIT] imported 0 blocks from grouped server cache groups=108 groupModules=0 precompiled=0 profileSplits=0 resolvedEdges=17353 intraGroupEdges=12804 relocGroups=108 functionImports=1404000->8100
+14:15:16.499 [console.log] [WASM JIT] persistence mode on (replay)
+14:15:16.616 [memory] Lean: memory tidied after loading the engine: full collection done after 71 ms (2 rounds, longest pause 6 ms).
+14:15:16.742 [memory] Lean: 385 pieces of the Wine image loaded in advance (96 MB of 96 MB).
+14:15:16.742 [status] Loading the game into the emulator…
+14:15:16.742 [memory] Device memory class: normal (browser says 8 GB)
+14:15:16.742 [memory] Lazy files are on: big game files stay in browser storage and are read when the game asks for them.
+14:15:16.743 [network] GET thcrap/repos/thpatch/lang_en/patch.js?v=20261228i
+14:15:16.747 [network] GET thcrap/repos/thpatch/lang_en/patch.js?v=20261228i → HTTP 200, length 298
+14:15:16.748 [network] GET thcrap/repos/nmlgc/base_tsa/patch.js?v=20261228i
+14:15:16.748 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/patch.js?v=20261228i (4 ms, 598 bytes transferred)
+14:15:16.751 [network] GET thcrap/repos/nmlgc/base_tsa/patch.js?v=20261228i → HTTP 200, length 419
+14:15:16.751 [network] GET thcrap/repos/nmlgc/base_tasofro/patch.js?v=20261228i
+14:15:16.751 [resource] fetch http://localhost:8766/thcrap/repos/nmlgc/base_tsa/patch.js?v=20261228i (2 ms, 719 bytes transferred)
+14:15:16.753 [network] GET thcrap/repos/nmlgc/base_tasofro/patch.js?v=20261228i → HTTP 200, length 298
+14:15:16.753 [network] GET thcrap/repos/nmlgc/script_latin/patch.js?v=20261228i
+14:15:16.753 [resource] fetch http://localhost:8766/thcrap/repos/nmlgc/base_tasofro/patch.js?v=20261228i (2 ms, 598 bytes transferred)
+14:15:16.754 [network] GET thcrap/repos/nmlgc/script_latin/patch.js?v=20261228i → HTTP 200, length 275
+14:15:16.755 [network] GET thcrap/repos/nmlgc/western_name_order/patch.js?v=20261228i
+14:15:16.755 [resource] fetch http://localhost:8766/thcrap/repos/nmlgc/script_latin/patch.js?v=20261228i (1 ms, 575 bytes transferred)
+14:15:16.756 [network] GET thcrap/repos/nmlgc/western_name_order/patch.js?v=20261228i → HTTP 200, length 176
+14:15:16.756 [network] GET thcrap/repos/nmlgc/base_tsa/files.js?v=20261228i
+14:15:16.756 [resource] fetch http://localhost:8766/thcrap/repos/nmlgc/western_name_order/patch.js?v=20261228i (1 ms, 476 bytes transferred)
+14:15:16.757 [network] GET thcrap/repos/nmlgc/base_tsa/files.js?v=20261228i → HTTP 200, length 2611
+14:15:16.758 [network] GET thcrap/repos/nmlgc/base_tasofro/files.js?v=20261228i
+14:15:16.758 [resource] fetch http://localhost:8766/thcrap/repos/nmlgc/base_tsa/files.js?v=20261228i (1 ms, 2911 bytes transferred)
+14:15:16.759 [network] GET thcrap/repos/nmlgc/base_tasofro/files.js?v=20261228i → HTTP 200, length 710
+14:15:16.759 [network] GET thcrap/repos/nmlgc/script_latin/files.js?v=20261228i
+14:15:16.759 [resource] fetch http://localhost:8766/thcrap/repos/nmlgc/base_tasofro/files.js?v=20261228i (1 ms, 1010 bytes transferred)
+14:15:16.760 [network] GET thcrap/repos/nmlgc/script_latin/files.js?v=20261228i → HTTP 200, length 1223
+14:15:16.760 [network] GET thcrap/repos/nmlgc/western_name_order/files.js?v=20261228i
+14:15:16.761 [resource] fetch http://localhost:8766/thcrap/repos/nmlgc/script_latin/files.js?v=20261228i (1 ms, 1523 bytes transferred)
+14:15:16.761 [network] GET thcrap/repos/nmlgc/western_name_order/files.js?v=20261228i → HTTP 200, length 28
+14:15:16.762 [network] GET thcrap/repos/thpatch/lang_en/files.js?v=20261228i
+14:15:16.762 [resource] fetch http://localhost:8766/thcrap/repos/nmlgc/western_name_order/files.js?v=20261228i (1 ms, 328 bytes transferred)
+14:15:16.763 [network] GET thcrap/repos/thpatch/lang_en/files.js?v=20261228i → HTTP 200, length 1854
+14:15:16.763 [network] GET thcrap/repos/nmlgc/base_tsa/th06/front.anm?v=20261228i
+14:15:16.763 [network] GET thcrap/repos/nmlgc/base_tsa/th06/music01.anm?v=20261228i
+14:15:16.764 [network] GET thcrap/repos/nmlgc/base_tsa/th06/music02.anm?v=20261228i
+14:15:16.764 [network] GET thcrap/repos/nmlgc/base_tsa/th06/replay00.anm?v=20261228i
+14:15:16.764 [network] GET thcrap/repos/nmlgc/base_tsa/th06/result01.anm?v=20261228i
+14:15:16.764 [network] GET thcrap/repos/nmlgc/base_tsa/th06/text.anm?v=20261228i
+14:15:16.764 [network] GET thcrap/repos/nmlgc/base_tsa/th06/title01.anm?v=20261228i
+14:15:16.764 [network] GET thcrap/repos/nmlgc/base_tsa/th06/title01s.anm?v=20261228i
+14:15:16.764 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/files.js?v=20261228i (1 ms, 2154 bytes transferred)
+14:15:16.766 [network] GET thcrap/repos/nmlgc/base_tsa/th06/music01.anm?v=20261228i → HTTP 404, length 335
+14:15:16.766 [network] GET thcrap/repos/nmlgc/base_tsa/th06/title04.anm?v=20261228i
+14:15:16.766 [network] GET thcrap/repos/nmlgc/base_tsa/th06/result01.anm?v=20261228i → HTTP 404, length 335
+14:15:16.766 [network] GET thcrap/repos/nmlgc/base_tsa/th06/title04s.anm?v=20261228i
+14:15:16.767 [network] GET thcrap/repos/nmlgc/base_tsa/th06/replay00.anm?v=20261228i → HTTP 404, length 335
+14:15:16.767 [network] GET thcrap/repos/thpatch/lang_en/th06/ascii.png?v=20261228i
+14:15:16.768 [network] GET thcrap/repos/nmlgc/base_tsa/th06/front.anm?v=20261228i → HTTP 404, length 335
+14:15:16.768 [network] GET thcrap/repos/thpatch/lang_en/th06/end00.end.jdiff?v=20261228i
+14:15:16.768 [network] GET thcrap/repos/nmlgc/base_tsa/th06/music02.anm?v=20261228i → HTTP 404, length 335
+14:15:16.768 [network] GET thcrap/repos/thpatch/lang_en/th06/end00b.end.jdiff?v=20261228i
+14:15:16.769 [network] GET thcrap/repos/nmlgc/base_tsa/th06/text.anm?v=20261228i → HTTP 404, length 335
+14:15:16.769 [network] GET thcrap/repos/thpatch/lang_en/th06/end01.end.jdiff?v=20261228i
+14:15:16.771 [network] GET thcrap/repos/nmlgc/base_tsa/th06/title04s.anm?v=20261228i → HTTP 404, length 335
+14:15:16.771 [network] GET thcrap/repos/thpatch/lang_en/th06/end10.end.jdiff?v=20261228i
+14:15:16.772 [network] GET thcrap/repos/nmlgc/base_tsa/th06/title04.anm?v=20261228i → HTTP 404, length 335
+14:15:16.772 [network] GET thcrap/repos/thpatch/lang_en/th06/end10b.end.jdiff?v=20261228i
+14:15:16.772 [network] GET thcrap/repos/nmlgc/base_tsa/th06/title01s.anm?v=20261228i → HTTP 404, length 335
+14:15:16.772 [network] GET thcrap/repos/thpatch/lang_en/th06/end11.end.jdiff?v=20261228i
+14:15:16.772 [network] GET thcrap/repos/thpatch/lang_en/th06/ascii.png?v=20261228i → HTTP 404, length 335
+14:15:16.772 [network] GET thcrap/repos/thpatch/lang_en/th06/front.png?v=20261228i
+14:15:16.773 [network] GET thcrap/repos/nmlgc/base_tsa/th06/title01.anm?v=20261228i → HTTP 404, length 335
+14:15:16.773 [network] GET thcrap/repos/thpatch/lang_en/th06/msg1.dat.jdiff?v=20261228i
+14:15:16.773 [network] GET thcrap/repos/thpatch/lang_en/th06/end00.end.jdiff?v=20261228i → HTTP 200, length 3015
+14:15:16.774 [network] GET thcrap/repos/thpatch/lang_en/th06/msg2.dat.jdiff?v=20261228i
+14:15:16.775 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/end00.end.jdiff?v=20261228i (6 ms, 3315 bytes transferred)
+14:15:16.775 [network] GET thcrap/repos/thpatch/lang_en/th06/end00b.end.jdiff?v=20261228i → HTTP 200, length 774
+14:15:16.776 [network] GET thcrap/repos/thpatch/lang_en/th06/end10b.end.jdiff?v=20261228i → HTTP 200, length 771
+14:15:16.776 [network] GET thcrap/repos/thpatch/lang_en/th06/msg3.dat.jdiff?v=20261228i
+14:15:16.776 [network] GET thcrap/repos/thpatch/lang_en/th06/end01.end.jdiff?v=20261228i → HTTP 200, length 2955
+14:15:16.776 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/end00b.end.jdiff?v=20261228i (7 ms, 1074 bytes transferred)
+14:15:16.777 [network] GET thcrap/repos/thpatch/lang_en/th06/end11.end.jdiff?v=20261228i → HTTP 200, length 3731
+14:15:16.777 [network] GET thcrap/repos/thpatch/lang_en/th06/front.png?v=20261228i → HTTP 404, length 335
+14:15:16.777 [network] GET thcrap/repos/thpatch/lang_en/th06/msg4.dat.jdiff?v=20261228i
+14:15:16.777 [network] GET thcrap/repos/thpatch/lang_en/th06/end10.end.jdiff?v=20261228i → HTTP 200, length 3592
+14:15:16.777 [network] GET thcrap/repos/thpatch/lang_en/th06/msg5.dat.jdiff?v=20261228i
+14:15:16.778 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/end01.end.jdiff?v=20261228i (7 ms, 3255 bytes transferred)
+14:15:16.778 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/end10b.end.jdiff?v=20261228i (4 ms, 1071 bytes transferred)
+14:15:16.778 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/end11.end.jdiff?v=20261228i (5 ms, 4031 bytes transferred)
+14:15:16.778 [network] GET thcrap/repos/thpatch/lang_en/th06/msg6.dat.jdiff?v=20261228i
+14:15:16.778 [network] GET thcrap/repos/thpatch/lang_en/th06/msg7.dat.jdiff?v=20261228i
+14:15:16.779 [network] GET thcrap/repos/thpatch/lang_en/th06/msg1.dat.jdiff?v=20261228i → HTTP 200, length 4461
+14:15:16.779 [network] GET thcrap/repos/thpatch/lang_en/th06/music00.png?v=20261228i
+14:15:16.779 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/end10.end.jdiff?v=20261228i (6 ms, 3892 bytes transferred)
+14:15:16.779 [network] GET thcrap/repos/thpatch/lang_en/th06/msg2.dat.jdiff?v=20261228i → HTTP 200, length 3420
+14:15:16.780 [network] GET thcrap/repos/thpatch/lang_en/th06/replay00.png?v=20261228i
+14:15:16.780 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/msg1.dat.jdiff?v=20261228i (6 ms, 4761 bytes transferred)
+14:15:16.780 [network] GET thcrap/repos/thpatch/lang_en/th06/msg3.dat.jdiff?v=20261228i → HTTP 200, length 4919
+14:15:16.780 [network] GET thcrap/repos/thpatch/lang_en/th06/msg4.dat.jdiff?v=20261228i → HTTP 200, length 5348
+14:15:16.781 [network] GET thcrap/repos/thpatch/lang_en/th06/result00.png?v=20261228i
+14:15:16.781 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/msg2.dat.jdiff?v=20261228i (6 ms, 3720 bytes transferred)
+14:15:16.782 [network] GET thcrap/repos/thpatch/lang_en/th06/result02.png?v=20261228i
+14:15:16.782 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/msg3.dat.jdiff?v=20261228i (5 ms, 5219 bytes transferred)
+14:15:16.782 [network] GET thcrap/repos/thpatch/lang_en/th06/result03.png?v=20261228i
+14:15:16.782 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/msg4.dat.jdiff?v=20261228i (5 ms, 5648 bytes transferred)
+14:15:16.782 [network] GET thcrap/repos/thpatch/lang_en/th06/msg5.dat.jdiff?v=20261228i → HTTP 200, length 8070
+14:15:16.784 [network] GET thcrap/repos/thpatch/lang_en/th06/msg6.dat.jdiff?v=20261228i → HTTP 200, length 8028
+14:15:16.784 [network] GET thcrap/repos/thpatch/lang_en/th06/replay00.png?v=20261228i → HTTP 404, length 335
+14:15:16.784 [network] GET thcrap/repos/thpatch/lang_en/th06/select01.png?v=20261228i
+14:15:16.784 [network] GET thcrap/repos/thpatch/lang_en/th06/select02.png?v=20261228i
+14:15:16.785 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/msg5.dat.jdiff?v=20261228i (6 ms, 8370 bytes transferred)
+14:15:16.785 [network] GET thcrap/repos/thpatch/lang_en/th06/music00.png?v=20261228i → HTTP 404, length 335
+14:15:16.785 [network] GET thcrap/repos/thpatch/lang_en/th06/select03.png?v=20261228i
+14:15:16.785 [network] GET thcrap/repos/thpatch/lang_en/th06/result00.png?v=20261228i → HTTP 404, length 335
+14:15:16.785 [network] GET thcrap/repos/thpatch/lang_en/th06/select04.png?v=20261228i
+14:15:16.786 [network] GET thcrap/repos/thpatch/lang_en/th06/msg7.dat.jdiff?v=20261228i → HTTP 200, length 15472
+14:15:16.786 [network] GET thcrap/repos/thpatch/lang_en/th06/select05.png?v=20261228i
+14:15:16.787 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/msg6.dat.jdiff?v=20261228i (8 ms, 8328 bytes transferred)
+14:15:16.787 [network] GET thcrap/repos/thpatch/lang_en/th06/slpl00b.png?v=20261228i
+14:15:16.787 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/msg7.dat.jdiff?v=20261228i (8 ms, 15772 bytes transferred)
+14:15:16.787 [network] GET thcrap/repos/thpatch/lang_en/th06/result02.png?v=20261228i → HTTP 404, length 335
+14:15:16.787 [network] GET thcrap/repos/thpatch/lang_en/th06/slpl01b.png?v=20261228i
+14:15:16.789 [network] GET thcrap/repos/thpatch/lang_en/th06/select01.png?v=20261228i → HTTP 404, length 335
+14:15:16.789 [network] GET thcrap/repos/thpatch/lang_en/th06/staff01.png?v=20261228i
+14:15:16.790 [network] GET thcrap/repos/thpatch/lang_en/th06/result03.png?v=20261228i → HTTP 404, length 335
+14:15:16.790 [network] GET thcrap/repos/thpatch/lang_en/th06/staff02.png?v=20261228i
+14:15:16.790 [network] GET thcrap/repos/thpatch/lang_en/th06/select02.png?v=20261228i → HTTP 404, length 335
+14:15:16.790 [network] GET thcrap/repos/thpatch/lang_en/th06/staff03.png?v=20261228i
+14:15:16.791 [network] GET thcrap/repos/thpatch/lang_en/th06/select03.png?v=20261228i → HTTP 404, length 335
+14:15:16.791 [network] GET thcrap/repos/thpatch/lang_en/th06/th06logo.jpg?v=20261228i
+14:15:16.792 [network] GET thcrap/repos/thpatch/lang_en/th06/select04.png?v=20261228i → HTTP 404, length 335
+14:15:16.792 [network] GET thcrap/repos/thpatch/lang_en/th06/ti_bgm.png?v=20261228i
+14:15:16.793 [network] GET thcrap/repos/thpatch/lang_en/th06/select05.png?v=20261228i → HTTP 404, length 335
+14:15:16.793 [network] GET thcrap/repos/thpatch/lang_en/th06/ti_bossname.png?v=20261228i
+14:15:16.793 [network] GET thcrap/repos/thpatch/lang_en/th06/slpl00b.png?v=20261228i → HTTP 404, length 335
+14:15:16.793 [network] GET thcrap/repos/thpatch/lang_en/th06/ti_bosstitle.png?v=20261228i
+14:15:16.795 [network] GET thcrap/repos/thpatch/lang_en/th06/slpl01b.png?v=20261228i → HTTP 404, length 335
+14:15:16.795 [network] GET thcrap/repos/thpatch/lang_en/th06/ti_sttitle.png?v=20261228i
+14:15:16.797 [network] GET thcrap/repos/thpatch/lang_en/th06/staff02.png?v=20261228i → HTTP 404, length 335
+14:15:16.797 [network] GET thcrap/repos/thpatch/lang_en/th06/title02.png?v=20261228i
+14:15:16.798 [network] GET thcrap/repos/thpatch/lang_en/th06/staff01.png?v=20261228i → HTTP 404, length 335
+14:15:16.798 [network] GET thcrap/repos/thpatch/lang_en/th06/title03.png?v=20261228i
+14:15:16.798 [network] GET thcrap/repos/thpatch/lang_en/th06/staff03.png?v=20261228i → HTTP 404, length 335
+14:15:16.798 [network] GET thcrap/repos/thpatch/lang_en/th06/title04.png?v=20261228i
+14:15:16.800 [network] GET thcrap/repos/thpatch/lang_en/th06/th06logo.jpg?v=20261228i → HTTP 404, length 335
+14:15:16.800 [network] GET thcrap/repos/thpatch/lang_en/th06/title04s.png?v=20261228i
+14:15:16.801 [network] GET thcrap/repos/thpatch/lang_en/th06/ti_bgm.png?v=20261228i → HTTP 404, length 335
+14:15:16.801 [network] GET thcrap/repos/thpatch/lang_en/th06/ti_bossname.png?v=20261228i → HTTP 404, length 335
+14:15:16.801 [network] GET thcrap/repos/thpatch/lang_en/th06/ti_bosstitle.png?v=20261228i → HTTP 404, length 335
+14:15:16.801 [network] GET thcrap/repos/thpatch/lang_en/th06/ti_sttitle.png?v=20261228i → HTTP 404, length 335
+14:15:16.801 [network] GET thcrap/repos/thpatch/lang_en/th06/title03.png?v=20261228i → HTTP 404, length 335
+14:15:16.801 [network] GET thcrap/repos/thpatch/lang_en/th06/title02.png?v=20261228i → HTTP 404, length 335
+14:15:16.801 [network] GET thcrap/repos/thpatch/lang_en/th06/title04.png?v=20261228i → HTTP 404, length 335
+14:15:16.803 [network] GET thcrap/repos/thpatch/lang_en/th06/title04s.png?v=20261228i → HTTP 404, length 335
+14:15:16.803 [english] thcrap patch stack for th06: nmlgc/base_tsa > nmlgc/base_tasofro > nmlgc/script_latin > nmlgc/western_name_order > thpatch/lang_en; 13 text files and 0 picture files found (61 ms).
+14:15:16.803 [english] Listed in files.js but missing or broken on the site: ascii.png, front.anm, front.png, music00.png, music01.anm, music02.anm, replay00.anm, replay00.png, result00.png, result01.anm, result02.png, result03.png, select01.png, select02.png, select03.png, select04.png, select05.png, slpl00b.png, slpl01b.png, staff01.png, staff02.png, staff03.png, text.anm, th06logo.jpg, ti_bgm.png, ti_bossname.png, ti_bosstitle.png, ti_sttitle.png, title01.anm, title01s.anm, title02.png, title03.png, title04.anm, title04.png, title04s.anm, title04s.png.
+14:15:16.803 [english] Script data not applied yet (needs thcrap's in-game hooks): musiccmt.js, spells.js, stages.js, stringlocs.v1.02h.js.
+14:15:16.806 [install] Loading the game into the emulator 1/5: sndall.exe (7168 bytes)
+14:15:16.807 [install] Loading the game into the emulator 2/5: sndmus.exe (6656 bytes)
+14:15:16.807 [install] Loading the game into the emulator 3/5: sndnone.exe (6144 bytes)
+14:15:16.808 [install] Loading the game into the emulator 4/5: sndzero.exe (6656 bytes)
+14:15:16.808 [install] Loading the game into the emulator 5/5: sndmidi.exe (5120 bytes)
+14:15:16.809 [english] English patch: 0 of 13 text files patched in 0 of 0 archive(s). Not found in the game files: end00.end, end00b.end, end10b.end, end01.end, end11.end, end10.end, msg1.dat, msg2.dat, msg3.dat, msg4.dat, msg5.dat, msg6.dat, msg7.dat.
+14:15:16.809 [install] Game loaded and checked in the emulator drive ({"reading":0,"loading":5} ms).
+14:15:16.809 [files] Programs found: /game/sndall.exe, /game/sndmus.exe, /game/sndnone.exe, /game/sndzero.exe, /game/sndmidi.exe
+14:15:16.809 [status] Pick the game program from the list, then press Run.
+14:15:16.820 [resource] fetch http://localhost:8766/thcrap/repos/nmlgc/base_tsa/th06/front.anm?v=20261228i (6 ms, 635 bytes transferred)
+14:15:16.820 [resource] fetch http://localhost:8766/thcrap/repos/nmlgc/base_tsa/th06/music01.anm?v=20261228i (2 ms, 635 bytes transferred)
+14:15:16.820 [resource] fetch http://localhost:8766/thcrap/repos/nmlgc/base_tsa/th06/music02.anm?v=20261228i (6 ms, 635 bytes transferred)
+14:15:16.820 [resource] fetch http://localhost:8766/thcrap/repos/nmlgc/base_tsa/th06/replay00.anm?v=20261228i (5 ms, 635 bytes transferred)
+14:15:16.820 [resource] fetch http://localhost:8766/thcrap/repos/nmlgc/base_tsa/th06/result01.anm?v=20261228i (4 ms, 635 bytes transferred)
+14:15:16.820 [resource] fetch http://localhost:8766/thcrap/repos/nmlgc/base_tsa/th06/text.anm?v=20261228i (6 ms, 635 bytes transferred)
+14:15:16.825 [resource] fetch http://localhost:8766/thcrap/repos/nmlgc/base_tsa/th06/title01.anm?v=20261228i (9 ms, 635 bytes transferred)
+14:15:16.825 [resource] fetch http://localhost:8766/thcrap/repos/nmlgc/base_tsa/th06/title01s.anm?v=20261228i (9 ms, 635 bytes transferred)
+14:15:16.825 [resource] fetch http://localhost:8766/thcrap/repos/nmlgc/base_tsa/th06/title04.anm?v=20261228i (6 ms, 635 bytes transferred)
+14:15:16.825 [resource] fetch http://localhost:8766/thcrap/repos/nmlgc/base_tsa/th06/title04s.anm?v=20261228i (5 ms, 635 bytes transferred)
+14:15:16.825 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/ascii.png?v=20261228i (6 ms, 635 bytes transferred)
+14:15:16.830 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/front.png?v=20261228i (4 ms, 635 bytes transferred)
+14:15:16.835 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/music00.png?v=20261228i (7 ms, 635 bytes transferred)
+14:15:16.835 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/replay00.png?v=20261228i (6 ms, 635 bytes transferred)
+14:15:16.840 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/result00.png?v=20261228i (4 ms, 635 bytes transferred)
+14:15:16.840 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/result02.png?v=20261228i (6 ms, 635 bytes transferred)
+14:15:16.840 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/select01.png?v=20261228i (5 ms, 635 bytes transferred)
+14:15:16.845 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/result03.png?v=20261228i (8 ms, 635 bytes transferred)
+14:15:16.845 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/select02.png?v=20261228i (6 ms, 635 bytes transferred)
+14:15:16.845 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/select03.png?v=20261228i (6 ms, 635 bytes transferred)
+14:15:16.845 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/select04.png?v=20261228i (7 ms, 635 bytes transferred)
+14:15:16.845 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/select05.png?v=20261228i (7 ms, 635 bytes transferred)
+14:15:16.845 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/slpl00b.png?v=20261228i (7 ms, 635 bytes transferred)
+14:15:16.850 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/slpl01b.png?v=20261228i (9 ms, 635 bytes transferred)
+14:15:16.850 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/staff01.png?v=20261228i (8 ms, 635 bytes transferred)
+14:15:16.850 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/staff02.png?v=20261228i (7 ms, 635 bytes transferred)
+14:15:16.850 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/staff03.png?v=20261228i (6 ms, 635 bytes transferred)
+14:15:16.855 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/th06logo.jpg?v=20261228i (6 ms, 635 bytes transferred)
+14:15:16.855 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/ti_bgm.png?v=20261228i (6 ms, 635 bytes transferred)
+14:15:16.855 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/ti_bossname.png?v=20261228i (7 ms, 635 bytes transferred)
+14:15:16.855 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/ti_bosstitle.png?v=20261228i (6 ms, 635 bytes transferred)
+14:15:16.855 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/ti_sttitle.png?v=20261228i (6 ms, 635 bytes transferred)
+14:15:16.855 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/title02.png?v=20261228i (4 ms, 635 bytes transferred)
+14:15:16.855 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/title03.png?v=20261228i (3 ms, 635 bytes transferred)
+14:15:16.856 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/title04.png?v=20261228i (4 ms, 635 bytes transferred)
+14:15:16.856 [resource] fetch http://localhost:8766/thcrap/repos/thpatch/lang_en/th06/title04s.png?v=20261228i (2 ms, 635 bytes transferred)
+14:15:18.380 [ui] change #exe = /game/sndnone.exe
+14:15:18.419 [input] pointerdown mouse #1 on #run-exe at 840,560
+14:15:18.419 [input] pointerup mouse #1 on #run-exe at 840,560
+14:15:18.419 [ui] click #run-exe Run
+14:15:18.420 [app] Running /game/sndnone.exe; resolution 640x480, sound true, Japanese locale true
+14:15:18.420 [ui] click #openModalExeClick 
+14:15:18.421 [console.log] Emulator params:-root,/root-w11,-zip,d3d8wrap-radapt0.zip,-zip,reg-sound.zip,-zip,boxedwine.zip,-mount_drive,/d_drive-game,d,-resolution,640x480,-disableHideCursor,-env,LC_ALL=ja_JP.UTF-8,-w,/home/username/.wine/dosdevices/d:/game,/bin/wine,sndnone.exe
+14:15:18.421 [engine-status] Running...
+14:15:18.422 [status] Started.
+14:15:18.426 [engine] Starting ...
+14:15:18.427 [engine] Command line arguments: "./boxedwine" "-root" "/root-w11" "-zip" "d3d8wrap-radapt0.zip" "-zip" "reg-sound.zip" "-zip" "boxedwine.zip" "-mount_drive" "/d_drive-game" "d" "-resolution" "640x480" "-disableHideCursor" "-env" "LC_ALL=ja_JP.UTF-8" "-w" "/home/username/.wine/dosdevices/d:/game" "/bin/wine" "sndnone.exe"
+14:15:18.430 [engine] BoxedWine build timestamp: Jan 13 2026 15:56:07
+14:15:18.430 [engine] Using root directory: /root-w11
+14:15:18.463 [engine] Using zip file system: d3d8wrap-radapt0.zip
+14:15:18.463 [engine] Using zip file system: reg-sound.zip
+14:15:18.464 [engine] Using zip file system: boxedwine.zip
+14:15:18.465 [engine] Resolution set to: 640x480
+14:15:18.466 [engine] Loaded d3d8wrap-radapt0.zip in 1 ms
+14:15:18.467 [engine] Loaded reg-sound.zip in 0 ms
+14:15:18.516 [engine] Loaded boxedwine.zip in 49 ms
+14:15:18.522 [engine] Launching "/bin/wine" "sndnone.exe" 
+14:15:18.560 [engine] [WASM JIT] first JIT block executed, tableIdx: 13598
+14:15:19.242 [memory] added up 110 MB (highest 110 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB, about 0.5 MB of it used | game files 0.0 MB | other files 0.1 MB | Wine image 96 MB of 96 MB in memory, 0.0 MB of it kept for later (0 reads waited for, 0 ms, slowest 0 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time) | JIT cache code 13 MB (50 of 108 groups in use) | JS heap 9.5 MB (Chrome; includes the files above) | stored on disk 96 MB
+14:15:19.841 [console.log] [WASM JIT cache] hits=922 misses=78 eipMisses=66 hashMisses=12 stale=0 cachedInstalls=922 freshCompiled=0 saved=78 tableLen=14510 eipMissSamples=1046dd5a,1046dc8a,1046dc96,1046dcd4,1046dcdc,10541948,10541955,10541962,10541986,10541994,10541b86,10541ba8 hashMissSamples=1043ee9c:4c059783!=6734f08e,1043eeb2:7fbf130d!=014033e8,1043eebd:81619207!=2193728c,1043eec5:ef2533c6!=691c59a7,1042b94f:da9d1de9!=5513d685,1042b98a:b7230d5e!=cfef9986,1043ecd6:85b19bb5!=9d91d6e4,1043fe5e:c360413c!=b0d21dc3,1043eee4:bec17e12!=33b7cb99,1043eef5:735450d2!=44b4b0ec,1043ef2c:d284bd4f!=4938f758,1043edc0:b9b5ea2f!=00c5e8dd
+14:15:19.841 [console.log] [WASM JIT merged profile] lookups=1000 groupAvailable=922 groupHits=922 flatHits=0 installedReuse=0 relocCopies=814 groupInstantiates=72 groupInstanceReuse=850 groupInstallAttempts=922 groupInstallSuccess=922 groupInstallFail=0 manifestGroups=108 manifestEntries=18720 directSites=0 candidateEdges=12804 guarded=0 yieldAware=0
+14:15:21.166 [console.log] [WASM JIT cache] hits=1918 misses=82 eipMisses=70 hashMisses=12 stale=0 cachedInstalls=1918 freshCompiled=0 saved=82 tableLen=15496 eipMissSamples=1046dd5a,1046dc8a,1046dc96,1046dcd4,1046dcdc,10541948,10541955,10541962,10541986,10541994,10541b86,10541ba8 hashMissSamples=1043ee9c:4c059783!=6734f08e,1043eeb2:7fbf130d!=014033e8,1043eebd:81619207!=2193728c,1043eec5:ef2533c6!=691c59a7,1042b94f:da9d1de9!=5513d685,1042b98a:b7230d5e!=cfef9986,1043ecd6:85b19bb5!=9d91d6e4,1043fe5e:c360413c!=b0d21dc3,1043eee4:bec17e12!=33b7cb99,1043eef5:735450d2!=44b4b0ec,1043ef2c:d284bd4f!=4938f758,1043edc0:b9b5ea2f!=00c5e8dd
+14:15:21.166 [console.log] [WASM JIT merged profile] lookups=2000 groupAvailable=1918 groupHits=1918 flatHits=0 installedReuse=0 relocCopies=1691 groupInstantiates=79 groupInstanceReuse=1839 groupInstallAttempts=1918 groupInstallSuccess=1918 groupInstallFail=0 manifestGroups=108 manifestEntries=18720 directSites=0 candidateEdges=12804 guarded=0 yieldAware=0
+14:15:21.238 [jit] new code in the last 5 s: 82 blocks were not in the cache and had to be translated live (up to 78 within one second); 2173 came from the cache
+14:15:21.583 [console.log] [WASM JIT cache] hits=2492 misses=508 eipMisses=491 hashMisses=17 stale=0 cachedInstalls=2492 freshCompiled=0 saved=508 tableLen=16479 eipMissSamples=1046dd5a,1046dc8a,1046dc96,1046dcd4,1046dcdc,10541948,10541955,10541962,10541986,10541994,10541b86,10541ba8 hashMissSamples=1043ee9c:4c059783!=6734f08e,1043eeb2:7fbf130d!=014033e8,1043eebd:81619207!=2193728c,1043eec5:ef2533c6!=691c59a7,1042b94f:da9d1de9!=5513d685,1042b98a:b7230d5e!=cfef9986,1043ecd6:85b19bb5!=9d91d6e4,1043fe5e:c360413c!=b0d21dc3,1043eee4:bec17e12!=33b7cb99,1043eef5:735450d2!=44b4b0ec,1043ef2c:d284bd4f!=4938f758,1043edc0:b9b5ea2f!=00c5e8dd
+14:15:21.583 [console.log] [WASM JIT merged profile] lookups=3000 groupAvailable=2492 groupHits=2492 flatHits=0 installedReuse=0 relocCopies=2209 groupInstantiates=79 groupInstanceReuse=2413 groupInstallAttempts=2492 groupInstallSuccess=2492 groupInstallFail=0 manifestGroups=108 manifestEntries=18720 directSites=0 candidateEdges=12804 guarded=0 yieldAware=0
+14:15:22.575 [console.log] [WASM JIT cache] hits=3365 misses=635 eipMisses=618 hashMisses=17 stale=0 cachedInstalls=3365 freshCompiled=0 saved=635 tableLen=17214 eipMissSamples=1046dd5a,1046dc8a,1046dc96,1046dcd4,1046dcdc,10541948,10541955,10541962,10541986,10541994,10541b86,10541ba8 hashMissSamples=1043ee9c:4c059783!=6734f08e,1043eeb2:7fbf130d!=014033e8,1043eebd:81619207!=2193728c,1043eec5:ef2533c6!=691c59a7,1042b94f:da9d1de9!=5513d685,1042b98a:b7230d5e!=cfef9986,1043ecd6:85b19bb5!=9d91d6e4,1043fe5e:c360413c!=b0d21dc3,1043eee4:bec17e12!=33b7cb99,1043eef5:735450d2!=44b4b0ec,1043ef2c:d284bd4f!=4938f758,1043edc0:b9b5ea2f!=00c5e8dd
+14:15:22.575 [console.log] [WASM JIT merged profile] lookups=4000 groupAvailable=3365 groupHits=3365 flatHits=0 installedReuse=0 relocCopies=2983 groupInstantiates=81 groupInstanceReuse=3284 groupInstallAttempts=3365 groupInstallSuccess=3365 groupInstallFail=0 manifestGroups=108 manifestEntries=18720 directSites=0 candidateEdges=12804 guarded=0 yieldAware=0
+14:15:23.171 [console.log] [WASM JIT batching] compiledBlocks=1000 browserModules=102 functionsPerGroup=9.1 mapped=1000 anonymous=0 rawBytes=4511278 mergedBytes=3142111 flushes[count=0 bytes=0 urgent=102 processCap=0] groups[live=56 created=102 released=46] cancelled=35 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+14:15:23.214 [console.log] [WASM JIT cache] hits=3910 misses=1090 eipMisses=1071 hashMisses=19 stale=0 cachedInstalls=3910 freshCompiled=0 saved=1089 tableLen=17214 eipMissSamples=1046dd5a,1046dc8a,1046dc96,1046dcd4,1046dcdc,10541948,10541955,10541962,10541986,10541994,10541b86,10541ba8 hashMissSamples=1043ee9c:4c059783!=6734f08e,1043eeb2:7fbf130d!=014033e8,1043eebd:81619207!=2193728c,1043eec5:ef2533c6!=691c59a7,1042b94f:da9d1de9!=5513d685,1042b98a:b7230d5e!=cfef9986,1043ecd6:85b19bb5!=9d91d6e4,1043fe5e:c360413c!=b0d21dc3,1043eee4:bec17e12!=33b7cb99,1043eef5:735450d2!=44b4b0ec,1043ef2c:d284bd4f!=4938f758,1043edc0:b9b5ea2f!=00c5e8dd
+14:15:23.214 [console.log] [WASM JIT merged profile] lookups=5000 groupAvailable=3910 groupHits=3910 flatHits=0 installedReuse=0 relocCopies=3471 groupInstantiates=81 groupInstanceReuse=3829 groupInstallAttempts=3910 groupInstallSuccess=3910 groupInstallFail=0 manifestGroups=108 manifestEntries=18720 directSites=0 candidateEdges=12804 guarded=0 yieldAware=0
+14:15:23.513 [console.log] [WASM JIT batching] compiledBlocks=2000 browserModules=160 functionsPerGroup=11.8 mapped=2000 anonymous=0 rawBytes=7792746 mergedBytes=5193911 flushes[count=2 bytes=0 urgent=158 processCap=0] groups[live=114 created=160 released=46] cancelled=35 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+14:15:23.519 [console.log] [WASM JIT cache] hits=3989 misses=2011 eipMisses=1990 hashMisses=21 stale=0 cachedInstalls=3989 freshCompiled=0 saved=2011 tableLen=17214 eipMissSamples=1046dd5a,1046dc8a,1046dc96,1046dcd4,1046dcdc,10541948,10541955,10541962,10541986,10541994,10541b86,10541ba8 hashMissSamples=1043ee9c:4c059783!=6734f08e,1043eeb2:7fbf130d!=014033e8,1043eebd:81619207!=2193728c,1043eec5:ef2533c6!=691c59a7,1042b94f:da9d1de9!=5513d685,1042b98a:b7230d5e!=cfef9986,1043ecd6:85b19bb5!=9d91d6e4,1043fe5e:c360413c!=b0d21dc3,1043eee4:bec17e12!=33b7cb99,1043eef5:735450d2!=44b4b0ec,1043ef2c:d284bd4f!=4938f758,1043edc0:b9b5ea2f!=00c5e8dd
+14:15:23.519 [console.log] [WASM JIT merged profile] lookups=6000 groupAvailable=3989 groupHits=3989 flatHits=0 installedReuse=0 relocCopies=3545 groupInstantiates=82 groupInstanceReuse=3907 groupInstallAttempts=3989 groupInstallSuccess=3989 groupInstallFail=0 manifestGroups=108 manifestEntries=18720 directSites=0 candidateEdges=12804 guarded=0 yieldAware=0
+14:15:24.231 [console.log] [WASM JIT cache] hits=4239 misses=2761 eipMisses=2738 hashMisses=23 stale=0 cachedInstalls=4239 freshCompiled=0 saved=2760 tableLen=17980 eipMissSamples=1046dd5a,1046dc8a,1046dc96,1046dcd4,1046dcdc,10541948,10541955,10541962,10541986,10541994,10541b86,10541ba8 hashMissSamples=1043ee9c:4c059783!=6734f08e,1043eeb2:7fbf130d!=014033e8,1043eebd:81619207!=2193728c,1043eec5:ef2533c6!=691c59a7,1042b94f:da9d1de9!=5513d685,1042b98a:b7230d5e!=cfef9986,1043ecd6:85b19bb5!=9d91d6e4,1043fe5e:c360413c!=b0d21dc3,1043eee4:bec17e12!=33b7cb99,1043eef5:735450d2!=44b4b0ec,1043ef2c:d284bd4f!=4938f758,1043edc0:b9b5ea2f!=00c5e8dd
+14:15:24.231 [console.log] [WASM JIT merged profile] lookups=7000 groupAvailable=4239 groupHits=4239 flatHits=0 installedReuse=0 relocCopies=3761 groupInstantiates=83 groupInstanceReuse=4156 groupInstallAttempts=4239 groupInstallSuccess=4239 groupInstallFail=0 manifestGroups=108 manifestEntries=18720 directSites=0 candidateEdges=12804 guarded=0 yieldAware=0
+14:15:24.800 [console.log] [WASM JIT cache] hits=5030 misses=2970 eipMisses=2944 hashMisses=26 stale=0 cachedInstalls=5030 freshCompiled=0 saved=2970 tableLen=19003 eipMissSamples=1046dd5a,1046dc8a,1046dc96,1046dcd4,1046dcdc,10541948,10541955,10541962,10541986,10541994,10541b86,10541ba8 hashMissSamples=1043ee9c:4c059783!=6734f08e,1043eeb2:7fbf130d!=014033e8,1043eebd:81619207!=2193728c,1043eec5:ef2533c6!=691c59a7,1042b94f:da9d1de9!=5513d685,1042b98a:b7230d5e!=cfef9986,1043ecd6:85b19bb5!=9d91d6e4,1043fe5e:c360413c!=b0d21dc3,1043eee4:bec17e12!=33b7cb99,1043eef5:735450d2!=44b4b0ec,1043ef2c:d284bd4f!=4938f758,1043edc0:b9b5ea2f!=00c5e8dd
+14:15:24.800 [console.log] [WASM JIT merged profile] lookups=8000 groupAvailable=5030 groupHits=5030 flatHits=0 installedReuse=0 relocCopies=4465 groupInstantiates=83 groupInstanceReuse=4947 groupInstallAttempts=5030 groupInstallSuccess=5030 groupInstallFail=0 manifestGroups=108 manifestEntries=18720 directSites=0 candidateEdges=12804 guarded=0 yieldAware=0
+14:15:25.262 [engine] Showing Window
+14:15:25.277 [app] Sound switched on for the game (try 1)
+14:15:25.387 [engine] 004c:err:vulkan:vulkan_init_once Wine was built without Vulkan support.
+14:15:25.399 [console.log] [WASM JIT cache] hits=6030 misses=2970 eipMisses=2944 hashMisses=26 stale=0 cachedInstalls=6030 freshCompiled=0 saved=2970 tableLen=20003 eipMissSamples=1046dd5a,1046dc8a,1046dc96,1046dcd4,1046dcdc,10541948,10541955,10541962,10541986,10541994,10541b86,10541ba8 hashMissSamples=1043ee9c:4c059783!=6734f08e,1043eeb2:7fbf130d!=014033e8,1043eebd:81619207!=2193728c,1043eec5:ef2533c6!=691c59a7,1042b94f:da9d1de9!=5513d685,1042b98a:b7230d5e!=cfef9986,1043ecd6:85b19bb5!=9d91d6e4,1043fe5e:c360413c!=b0d21dc3,1043eee4:bec17e12!=33b7cb99,1043eef5:735450d2!=44b4b0ec,1043ef2c:d284bd4f!=4938f758,1043edc0:b9b5ea2f!=00c5e8dd
+14:15:25.399 [console.log] [WASM JIT merged profile] lookups=9000 groupAvailable=6030 groupHits=6030 flatHits=0 installedReuse=0 relocCopies=5370 groupInstantiates=89 groupInstanceReuse=5941 groupInstallAttempts=6030 groupInstallSuccess=6030 groupInstallFail=0 manifestGroups=108 manifestEntries=18720 directSites=0 candidateEdges=12804 guarded=0 yieldAware=0
+14:15:25.695 [engine] WASM JIT simd enabled
+14:15:26.222 [jit] new code in the last 5 s: 2891 blocks were not in the cache and had to be translated live (up to 1723 within one second); 4955 came from the cache
+14:15:26.330 [console.log] [WASM JIT cache] hits=7027 misses=2973 eipMisses=2947 hashMisses=26 stale=0 cachedInstalls=7027 freshCompiled=0 saved=2973 tableLen=21001 eipMissSamples=1046dd5a,1046dc8a,1046dc96,1046dcd4,1046dcdc,10541948,10541955,10541962,10541986,10541994,10541b86,10541ba8 hashMissSamples=1043ee9c:4c059783!=6734f08e,1043eeb2:7fbf130d!=014033e8,1043eebd:81619207!=2193728c,1043eec5:ef2533c6!=691c59a7,1042b94f:da9d1de9!=5513d685,1042b98a:b7230d5e!=cfef9986,1043ecd6:85b19bb5!=9d91d6e4,1043fe5e:c360413c!=b0d21dc3,1043eee4:bec17e12!=33b7cb99,1043eef5:735450d2!=44b4b0ec,1043ef2c:d284bd4f!=4938f758,1043edc0:b9b5ea2f!=00c5e8dd
+14:15:26.330 [console.log] [WASM JIT merged profile] lookups=10000 groupAvailable=7027 groupHits=7027 flatHits=0 installedReuse=0 relocCopies=6273 groupInstantiates=89 groupInstanceReuse=6938 groupInstallAttempts=7027 groupInstallSuccess=7027 groupInstallFail=0 manifestGroups=108 manifestEntries=18720 directSites=0 candidateEdges=12804 guarded=0 yieldAware=0
+14:15:26.626 [engine] 004c:err:ole:StdMarshalImpl_MarshalInterface Failed to create ifstub, hr 0x80004002
+14:15:26.626 [engine] 004c:err:ole:CoMarshalInterface Failed to marshal the interface {6d5140c1-7436-11ce-8034-00aa006009fa}, hr 0x80004002
+14:15:26.626 [engine] 004c:err:ole:apartment_get_local_server_stream Failed: 0x80004002
+14:15:26.703 [console.log] [WASM JIT batching] compiledBlocks=3000 browserModules=246 functionsPerGroup=11.5 mapped=3000 anonymous=0 rawBytes=11723034 mergedBytes=7654208 flushes[count=2 bytes=0 urgent=244 processCap=0] groups[live=200 created=246 released=46] cancelled=35 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+14:15:27.051 [console.log] [WASM JIT cache] hits=7362 misses=3638 eipMisses=3612 hashMisses=26 stale=0 cachedInstalls=7362 freshCompiled=0 saved=3637 tableLen=21999 eipMissSamples=1046dd5a,1046dc8a,1046dc96,1046dcd4,1046dcdc,10541948,10541955,10541962,10541986,10541994,10541b86,10541ba8 hashMissSamples=1043ee9c:4c059783!=6734f08e,1043eeb2:7fbf130d!=014033e8,1043eebd:81619207!=2193728c,1043eec5:ef2533c6!=691c59a7,1042b94f:da9d1de9!=5513d685,1042b98a:b7230d5e!=cfef9986,1043ecd6:85b19bb5!=9d91d6e4,1043fe5e:c360413c!=b0d21dc3,1043eee4:bec17e12!=33b7cb99,1043eef5:735450d2!=44b4b0ec,1043ef2c:d284bd4f!=4938f758,1043edc0:b9b5ea2f!=00c5e8dd
+14:15:27.051 [console.log] [WASM JIT merged profile] lookups=11000 groupAvailable=7362 groupHits=7362 flatHits=0 installedReuse=0 relocCopies=6564 groupInstantiates=89 groupInstanceReuse=7273 groupInstallAttempts=7362 groupInstallSuccess=7362 groupInstallFail=0 manifestGroups=108 manifestEntries=18720 directSites=0 candidateEdges=12804 guarded=0 yieldAware=0
+14:15:27.325 [engine] [?25l[bench] SetFormat hr=0
+14:15:27.357 [engine] [?25hopenAudio: freq=11025(got 11025) format=8120(got 8120) channels=2(got 2)
+14:15:27.357 [engine] Audio output: AudioWorklet (fixed 30 ms queue target)
+14:15:27.682 [console.log] [WASM JIT batching] compiledBlocks=4000 browserModules=320 functionsPerGroup=12.0 mapped=3997 anonymous=3 rawBytes=17239949 mergedBytes=11842521 flushes[count=3 bytes=2 urgent=312 processCap=0] groups[live=271 created=317 released=46] cancelled=35 failed=0 tiny[deferred=0 promoted=0] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+14:15:28.480 [engine] [MIPS] count=10 raw=3908 avg=457 min=23 max=3908 warmAvg=457 warmSamples=0
+14:15:29.149 [memory] added up 244 MB (highest 244 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB, about 111 MB of it used | game files 0.0 MB | other files 0.1 MB | Wine image 96 MB of 96 MB in memory, 0.0 MB of it kept for later (0 reads waited for, 0 ms, slowest 0 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time) | JIT code 11 MB in 271 groups (4000 blocks) | JIT cache code 25 MB (89 of 108 groups in use) | JS heap 9.5 MB (Chrome; includes the files above) | stored on disk 96 MB
+14:15:31.218 [jit] new code in the last 5 s: 1268 blocks were not in the cache and had to be translated live (up to 1034 within one second); 1321 came from the cache
+14:15:32.326 [console.log] [WASM JIT cache] hits=7758 misses=4242 eipMisses=4211 hashMisses=31 stale=0 cachedInstalls=7758 freshCompiled=7 saved=4241 tableLen=23011 eipMissSamples=1046dd5a,1046dc8a,1046dc96,1046dcd4,1046dcdc,10541948,10541955,10541962,10541986,10541994,10541b86,10541ba8 hashMissSamples=1043ee9c:4c059783!=6734f08e,1043eeb2:7fbf130d!=014033e8,1043eebd:81619207!=2193728c,1043eec5:ef2533c6!=691c59a7,1042b94f:da9d1de9!=5513d685,1042b98a:b7230d5e!=cfef9986,1043ecd6:85b19bb5!=9d91d6e4,1043fe5e:c360413c!=b0d21dc3,1043eee4:bec17e12!=33b7cb99,1043eef5:735450d2!=44b4b0ec,1043ef2c:d284bd4f!=4938f758,1043edc0:b9b5ea2f!=00c5e8dd
+14:15:32.326 [console.log] [WASM JIT merged profile] lookups=12000 groupAvailable=7758 groupHits=7758 flatHits=0 installedReuse=0 relocCopies=6915 groupInstantiates=89 groupInstanceReuse=7669 groupInstallAttempts=7758 groupInstallSuccess=7758 groupInstallFail=0 manifestGroups=108 manifestEntries=18720 directSites=0 candidateEdges=12804 guarded=0 yieldAware=0
+14:15:32.327 [engine] [?25l[bench] units per second=15782.4
+14:15:36.218 [jit] new code in the last 5 s: 8 blocks were not in the cache and had to be translated live (up to 8 within one second); 1 came from the cache
+14:15:37.331 [engine] [?25h[?25l[bench] units per second=16940.8
+14:15:38.539 [engine] [?25h[MIPS] count=20 raw=4080 avg=2269 min=23 max=4170 warmAvg=4080 warmSamples=1
+14:15:39.298 [memory] added up 196 MB (highest 244 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB, about 112 MB of it used | game files 0.0 MB | other files 0.1 MB | Wine image 47 MB of 96 MB in memory, 0.0 MB of it kept for later (0 reads waited for, 0 ms, slowest 0 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time) | JIT code 11 MB in 271 groups (4000 blocks) | JIT cache code 25 MB (89 of 108 groups in use) | JS heap 9.5 MB (Chrome; includes the files above) | stored on disk 96 MB
+14:15:42.335 [engine] [?25l[bench] units per second=17164.8
+14:15:46.231 [jit] new code in the last 5 s: 19 blocks were not in the cache and had to be translated live (up to 15 within one second); 2 came from the cache
+14:15:47.337 [engine] [?25h[?25l[bench] units per second=17184.0
+14:15:48.598 [engine] [?25h[MIPS] count=30 raw=4103 avg=4098 min=3897 max=4170 warmAvg=4112 warmSamples=11
+14:15:49.306 [memory] added up 149 MB (highest 244 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB, about 112 MB of it used | game files 0.0 MB | other files 0.1 MB | Wine image 0.5 MB of 96 MB in memory, 0.5 MB of it kept for later (2 reads waited for, 9 ms, slowest 6 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time) | JIT code 11 MB in 271 groups (4000 blocks) | JIT cache code 25 MB (89 of 108 groups in use) | JS heap 9.5 MB (Chrome; includes the files above) | stored on disk 96 MB
+14:15:51.219 [jit] new code in the last 5 s: 2 blocks were not in the cache and had to be translated live (up to 2 within one second); 130 came from the cache
+14:15:52.339 [engine] [?25l[bench] units per second=16819.2
+14:15:56.215 [jit] new code in the last 5 s: 13 blocks were not in the cache and had to be translated live (up to 13 within one second); 10 came from the cache

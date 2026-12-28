@@ -1,0 +1,105 @@
+[0s] page
+[4s] base ready
+[18s] running
+MIDI messages [50, True]
+[86s] done
+[0s] page
+[4s] base ready
+[18s] running
+[87s] done
+[0s] page
+[4s] base ready
+[18s] running
+[89s] done
+[0s] page
+[4s] base ready
+[18s] running
+[87s] done
+[0s] page
+[4s] base ready
+[18s] running
+[87s] done
+[0s] page
+[4s] base ready
+[18s] running
+[87s] done
+[0s] page
+[4s] base ready
+[18s] running
+[87s] done
+[0s] page
+[4s] base ready
+[18s] running
+[89s] done
+[0s] page
+[4s] base ready
+[18s] running
+[87s] done
+[0s] page
+[4s] base ready
+[18s] running
+[89s] done
+[0s] page
+[4s] base ready
+[18s] running
+[87s] done
+[0s] page
+[4s] base ready
+[18s] running
+[87s] done
+[0s] page
+[4s] base ready
+[18s] running
+[87s] done
+[0s] page
+[4s] base ready
+[18s] running
+[87s] done
+[0s] page
+[4s] base ready
+[18s] running
+[89s] done
+[0s] page
+[4s] base ready
+[18s] running
+[87s] done
+[0s] page
+[4s] base ready
+[18s] running
+[89s] done
+[0s] page
+[4s] base ready
+[18s] running
+[87s] done
+[0s] page
+[4s] base ready
+[18s] running
+[87s] done
+[0s] page
+[4s] base ready
+[18s] running
+[87s] done
+[0s] page
+[4s] base ready
+[18s] running
+[87s] done
+[0s] page
+[4s] base ready
+[18s] running
+[89s] done
+[0s] page
+[4s] base ready
+[18s] running
+[87s] done
+[0s] page
+[4s] base ready
+[18s] running
+[89s] done
+[0s] page
+[4s] base ready
+[18s] running
+[87s] done
+[0s] page
+[4s] base ready
+[18s] running
+[89s] done

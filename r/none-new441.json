@@ -1,0 +1,1 @@
+{"rate": 44100, "channels": 2, "lost": 0, "snap": {"backend": "audio-worklet", "failed": false, "state": "running", "sampleRate": 44100, "baseLatencyMs": 10, "outputLatencyMs": 40, "devices": []}}
