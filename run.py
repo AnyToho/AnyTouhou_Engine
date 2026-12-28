@@ -12,7 +12,7 @@ async def guarded():
     try: await asyncio.wait_for(main(), SECS + 170)
     except Exception as e:
         print('FAILED', type(e).__name__, str(e)[:300], flush=True)
-        try: open(OUT + '.fail.log', 'w').write(await asyncio.wait_for(PG.evaluate("document.getElementById('log-view').value + '\\n' + document.body.innerText.slice(0, 1500)"), 10))
+        try: open(OUT + '.end.log', 'w').write(await asyncio.wait_for(PG.evaluate("document.getElementById('log-view').value + '\\n' + document.body.innerText.slice(0, 1500)"), 10))
         except Exception as x: print('no log', x)
 async def main():
     import time; T0=time.time()
@@ -32,6 +32,8 @@ async def main():
         say('running'); await pg.select_option('#exe', '/game/' + EXE); await pg.click('#run-exe')
         for i in range(SECS):
             await pg.wait_for_timeout(1000)
+            if i % 2 == 0 and i < 40:
+                open(OUT + '.fail.log', 'w').write(await pg.evaluate("document.getElementById('log-view').value")) if await pg.evaluate("(document.querySelectorAll('details').forEach(d=>{if(d.querySelector('#log-view'))d.open=true}),1)") else 0
             if i == 25:
                 try: await pg.mouse.click(450, 350)
                 except Exception: pass
