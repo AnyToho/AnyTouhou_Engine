@@ -4,7 +4,7 @@ permissions: {contents: write}
 jobs:
   lab:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     strategy: {fail-fast: false, matrix: {browser: [chromium, webkit]}}
     steps:
       - uses: actions/checkout@v4
@@ -16,5 +16,10 @@ jobs:
           (cd site && python3 -m http.server 8767 >/dev/null 2>&1 &); sleep 2
           mkdir pub now; for f in msg1.dat msg2.dat msg3.dat msg4.dat msg5.dat msg6.dat msg7.dat end00.end end00b.end end01.end end10.end end10b.end end11.end; do curl -sSf -o now/$f.jdiff "https://srv.thpatch.net/lang_en/th06/$f.jdiff?crc32=$RANDOM"; done; node text.js > pub/text.txt 2>&1 || true
           timeout 400 python3 live.py ${{ matrix.browser }} > pub/result.txt 2>&1 || true
+          curl -sSL --retry 3 -o site/base.zip https://huggingface.co/datasets/AnyToho/boxedwine-base/resolve/main/TinyCore15Wine11.0-web-ja.zip
+          perl -pi -e "s#ROOT_ZIP_URL = .https[^;]*;#ROOT_ZIP_URL = 'base.zip';#" site/app.js; (cd site && python3 ../serve.py >/dev/null 2>&1 &); sleep 2
+          SECS=20 timeout 420 python3 run.py ${{ matrix.browser }} '?sound=new&patch=stream' sndnone.exe pub/full > pub/full.txt 2>&1 || true
+          SECS=12 timeout 420 python3 run.py ${{ matrix.browser }} '?lean=1' sndnone.exe pub/plain > pub/plain.txt 2>&1 || true
+          rm -f pub/*.f32
           cd pub; git init -q; git config user.name bot; git config user.email noreply@github.com; git checkout -q -b "patchlab-out-${{ matrix.browser }}"; git add -A; git commit -qm "${{ github.sha }}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "patchlab-out-${{ matrix.browser }}"
