@@ -2,7 +2,7 @@ Subject: dsound: skip silent sounds and let AnyTouhou's engine mix. Base: Wine 1
 License: LGPL-2.1-or-later, like Wine. Changes copyright (c) 2026 ToFo (GitHub: AnyToho), 2026-12-28.
 
 diff --git a/dlls/dsound/mixer.c b/dlls/dsound/mixer.c
-index 20dd0d3..2f07079 100644
+index 20dd0d3..9ba4d75 100644
 --- a/dlls/dsound/mixer.c
 +++ b/dlls/dsound/mixer.c
 @@ -514,6 +514,38 @@ static void resample(DWORD freq_adjust_num, DWORD freq_adjust_den, DWORD freq_ac
@@ -99,7 +99,7 @@ index 20dd0d3..2f07079 100644
  
      ipos = dsb->sec_mixpos + adv * dsb->pwfx->nBlockAlign;
      if (ipos >= dsb->buflen) {
-@@ -641,6 +692,189 @@ static void cp_fields(IDirectSoundBufferImpl *dsb, UINT count, DWORD *freqAccNum
+@@ -641,6 +692,188 @@ static void cp_fields(IDirectSoundBufferImpl *dsb, UINT count, DWORD *freqAccNum
      }
  }
  
@@ -194,16 +194,15 @@ index 20dd0d3..2f07079 100644
 +    return state == 1;
 +}
 +
-+static SMALL_CODE DWORD engine_call(DWORD function, const void *a, void *d, DWORD c)
-+{
-+    DWORD ret = (DWORD)a;
-+    __asm__ __volatile__( "pushl %1\n\tint $0x99\n\tleal 4(%%esp),%%esp"
-+                          : "+a" (ret) : "r" (function), "d" (d), "c" (c) : "memory", "cc" );
-+    return ret;
-+}
++/* A call to the engine: the number of the function follows the instruction. */
++#define engine_call(function, a, d, c) ({ \
++    DWORD ret_ = (DWORD)(a); \
++    __asm__ __volatile__( "int $0x99\n\t.long %c1" \
++                          : "+a" (ret_) : "i" (function), "d" (d), "c" (c) : "memory", "cc" ); \
++    ret_; })
 +#else
 +static BOOL engine_can_mix(void) { return FALSE; }
-+static DWORD engine_call(DWORD function, const void *a, void *d, DWORD c) { return 0; }
++#define engine_call(function, a, d, c) 0
 +#endif
 +
 +/* Returns the volumes DSOUND_MixerVol() uses, or FALSE if it would leave the samples alone. */
@@ -289,7 +288,7 @@ index 20dd0d3..2f07079 100644
  /**
   * Calculate the distance between two buffer offsets, taking wraparound
   * into account.
-@@ -751,14 +985,16 @@ static DWORD DSOUND_MixInBuffer(IDirectSoundBufferImpl *dsb, float *mix_buffer,
+@@ -751,14 +984,16 @@ static DWORD DSOUND_MixInBuffer(IDirectSoundBufferImpl *dsb, float *mix_buffer,
  
  	/* Resample buffer to temporary buffer specifically allocated for this purpose, if needed */
  	oldpos = dsb->sec_mixpos;
@@ -312,7 +311,7 @@ index 20dd0d3..2f07079 100644
  	}
  
  	/* check for notification positions */
-@@ -951,7 +1187,9 @@ static void DSOUND_PerformMix(DirectSoundDevice *device)
+@@ -951,7 +1186,9 @@ static void DSOUND_PerformMix(DirectSoundDevice *device)
  			/* do the mixing */
  			DSOUND_MixToPrimary(device, (float*)device->buffer, frames, &all_stopped);
  
