@@ -2,7 +2,7 @@ diff --git a/include/anytouhoutrack.h b/include/anytouhoutrack.h
 new file mode 100644
 --- /dev/null
 +++ b/include/anytouhoutrack.h
-@@ -0,0 +1,137 @@
+@@ -0,0 +1,139 @@
 +/*
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + * Copyright (c) 2026 ToFo (GitHub: AnyToho)
@@ -72,7 +72,9 @@ new file mode 100644
 +    U32 lastBlock;
 +    U16* ring;
 +    AtSlot* slots;
-+    U32* counts;
++    U32* counts;        // runs in this picture
++    U32* touched;       // the pieces that ran in this picture
++    U32 touchedCount;
 +    double last;
 +    double frameStart;
 +    double* acc;
@@ -106,7 +108,7 @@ new file mode 100644
 +static inline void atCount(U32 zone, U32 n = 1) { if (at.level == 2) at.cnt[zone] += n; }
 +
 +static inline void atRecordBlock(U32 block) {
-+    at.counts[block]++;
++    if (!at.counts[block]++) at.touched[at.touchedCount++] = block;
 +    U16* ring = at.ring;
 +    if (block >= 0xE000) ring[at.ringPos++ & AT_RING_MASK] = (U16)(0xE000 | (block >> 16));
 +    ring[at.ringPos++ & AT_RING_MASK] = (U16)block;
@@ -447,7 +449,7 @@ diff --git a/source/util/anytouhoutrack.cpp b/source/util/anytouhoutrack.cpp
 new file mode 100644
 --- /dev/null
 +++ b/source/util/anytouhoutrack.cpp
-@@ -0,0 +1,482 @@
+@@ -0,0 +1,509 @@
 +/*
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + * Copyright (c) 2026 ToFo (GitHub: AnyToho)
@@ -477,10 +479,10 @@ new file mode 100644
 +struct Module { std::string name; std::string path; U32 size; std::vector<std::pair<U32, std::string>> symbols; };
 +struct Instance { void* memory; U32 pid; U32 base; U32 end; U32 module; };
 +struct Capture { U32 frame; U32 reason; U32 words; U32 lost; double ms; U16* data; };
-+enum : U32 { CAPTURE_REGULAR = 1, CAPTURE_SLOW = 2, CAPTURE_FREEZE = 3 };
++enum : U32 { CAPTURE_REGULAR = 1, CAPTURE_SLOW = 2, CAPTURE_FREEZE = 3, CAPTURE_NEWCODE = 4 };
 +
 +static std::vector<Block> blocks;
-+static std::vector<U32> counts, frameSeen, secondSeen, sampleN;
++static std::vector<U32> counts, touched, totals, secondSeen, sampleN;
 +static std::vector<double> sampleT;
 +static std::vector<Module> modules;
 +static std::vector<Instance> instances;
@@ -494,7 +496,8 @@ new file mode 100644
 +static std::string names;
 +
 +static U8* out; static size_t outSize, outUsed; static bool outFull;
-+static double startTime, dueAt, nextRegular, nextSecond, costSwitch, costSwitchJs, costBlock, costClock, sampleStartAcc;
++static double startTime, dueAt, nextRegular, nextSecond, costSwitch, costSwitchJs, costBlock, costClock, sampleStartAcc, emptyMs, gapMs;
++static U32 emptyN, gapN, gapZone; static bool gapNext;
 +static U32 frames, sampleEvery, rngState = 0x9E3779B9, frameRing, nextJs, readsBefore, blocksBefore, frameFromJs;
 +static U32 regularEvery = 10000;
 +
@@ -533,10 +536,21 @@ new file mode 100644
 +    at.cur = previous < 4 ? at.outside : previous;
 +    note(at.last);
 +}
++// A sample is four readings: start, start again (nothing in between, so this shows what a timing adds by itself), end of
++// the piece, and the moment the next piece is about to start (the way from one piece to the next).
 +void atSampleStart(U32 block) {
 +    at.sampleLeft = sampleEvery / 2 + random32() % sampleEvery;
 +    settle(costSwitch);
 +    note(at.last);
++    if (gapNext) {
++        gapNext = false;
++        if (gapZone == at.cur) { gapMs += atAcc[at.cur] - sampleStartAcc; gapN++; }
++        return;
++    }
++    sampleStartAcc = atAcc[at.cur];
++    settle(costSwitch);
++    note(at.last);
++    emptyMs += atAcc[at.cur] - sampleStartAcc; emptyN++;
 +    sampleStartAcc = atAcc[at.cur];
 +    at.sampleBlock = block + 1;
 +}
@@ -549,6 +563,7 @@ new file mode 100644
 +    sampleT[block] += atAcc[at.cur] - sampleStartAcc;
 +    sampleN[block]++;
 +    atCnt[AT_C_SAMPLES]++;
++    sampleStartAcc = atAcc[at.cur]; gapZone = at.cur; gapNext = true; at.sampleLeft = 1;
 +}
 +void atForgetSlot(U32 tableIndex) { if (tableIndex < at.slotCount) at.slots[tableIndex].eip = 0; }
 +
@@ -559,7 +574,7 @@ new file mode 100644
 +    U32 zone = AT_THREAD + std::min<U32>(63, (U32)threadZones.size());
 +    threadZones[thread->id] = zone;
 +    threadNames[zone] += (threadNames[zone].empty() ? "" : " + ") + std::string("thread ") + std::to_string(thread->id) +
-+        " of process " + std::to_string(thread->process->id) + " " + thread->process->name.c_str();
++        " of process " + std::to_string(thread->process->id);
 +    return zone;
 +}
 +
@@ -671,7 +686,7 @@ new file mode 100644
 +    U32 block;
 +    if (found != blockByAddress.end()) {
 +        block = found->second;
-+        if (!interpreted) blocks[block].interpreted = 0;
++        if (!interpreted) { blocks[block].interpreted = 0; if (op->blockOpCount) blocks[block].ops = op->blockOpCount; }
 +    } else {
 +        AtZone zone(AT_TRACKER);
 +        block = (U32)blocks.size();
@@ -681,7 +696,8 @@ new file mode 100644
 +        U32 instance = findInstance(thread, eip);
 +        U32 ops = op->blockOpCount, n = 0;
 +        bool call = false;
-+        for (DecodedOp* o = op; o && n < (ops ? ops : 1); o = o->next, n++) call = o->isCall();
++        for (DecodedOp* o = op; o && n < (ops ? ops : 512); o = o->next, n++) call = o->isCall();
++        ops = n;
 +        // Where does a function start? At a published name, or where a call went to, or after padding.
 +        bool start = blocks.size() && blocks[at.lastBlock].call && blocks[at.lastBlock].pid == thread->process->id;
 +        const Instance& in = instances[instance];
@@ -703,8 +719,8 @@ new file mode 100644
 +            group = std::prev(next)->second;
 +        } else group = newGroup(key, block);
 +        blocks.push_back({eip, (U32)thread->process->id, instance, group, (U16)std::min<U32>(ops, 65535), (U8)call, (U8)interpreted});
-+        counts.push_back(0); frameSeen.push_back(0); secondSeen.push_back(0); sampleN.push_back(0); sampleT.push_back(0);
-+        at.counts = counts.data();
++        counts.push_back(0); touched.push_back(0); totals.push_back(0); secondSeen.push_back(0); sampleN.push_back(0); sampleT.push_back(0);
++        at.counts = counts.data(); at.touched = touched.data();
 +    }
 +    if (!interpreted) {
 +        if (tableIndex >= at.slotCount) {
@@ -731,9 +747,9 @@ new file mode 100644
 +    put(2); put((U64)((t - startTime) * 1000));
 +    U32 before = 0;
 +    for (U32 i = 0; i < blocks.size(); i++) {
-+        U32 n = counts[i] - secondSeen[i];
++        U32 n = totals[i] - secondSeen[i];
 +        if (!n) continue;
-+        secondSeen[i] = counts[i];
++        secondSeen[i] = totals[i];
 +        put(i + 1 - before); put(n); before = i + 1;
 +    }
 +    put(0);
@@ -752,10 +768,10 @@ new file mode 100644
 +    }
 +    captures.push_back({frames, reason, words, lost, ms, data});
 +}
-+static void considerCapture(double ms, double t) {
++static void considerCapture(double ms, double t, bool newCode) {
 +    U32 words = at.ringPos - frameRing;
-+    if (t >= nextRegular) { nextRegular = t + regularEvery; takeCapture(words, ms, CAPTURE_REGULAR); return; }
-+    U32 reason = ms >= 250 ? CAPTURE_FREEZE : CAPTURE_SLOW, limit = ms >= 250 ? 8 : 20, n = 0, least = 0;
++    if (ms < 250 && t >= nextRegular) { nextRegular = t + regularEvery; takeCapture(words, ms, CAPTURE_REGULAR); return; }
++    U32 reason = ms >= 250 ? CAPTURE_FREEZE : newCode ? CAPTURE_NEWCODE : CAPTURE_SLOW, limit = reason == CAPTURE_SLOW ? 20 : 8, n = 0, least = 0;
 +    double leastMs = 1e30;
 +    for (U32 i = 0; i < captures.size(); i++) if (captures[i].reason == reason) {
 +        n++;
@@ -768,6 +784,15 @@ new file mode 100644
 +    }
 +    takeCapture(words, ms, reason);
 +}
++static U32 collect() { // moves this picture's runs into the totals of the pieces and functions
++    U32 ran = 0;
++    for (U32 k = 0; k < at.touchedCount; k++) {
++        U32 i = touched[k], d = counts[i];
++        counts[i] = 0; totals[i] += d; groupSum[blocks[i].group] += d; ran += d;
++    }
++    at.touchedCount = 0;
++    return ran;
++}
 +void atFrameEnd() {
 +    if (!at.level) return;
 +    if (at.level == 1) { // only the length: one reading per picture
@@ -779,12 +804,8 @@ new file mode 100644
 +    U32 previous = atSwitch(AT_TRACKER);
 +    atCnt[AT_TRACKER]++;
 +    double t = at.last, ms = t - at.frameStart;
-+    U32 ran = 0;
-+    U32 n = (U32)blocks.size();
-+    for (U32 i = 0; i < n; i++) {
-+        U32 d = counts[i] - frameSeen[i];
-+        if (d) { frameSeen[i] = counts[i]; groupSum[blocks[i].group] += d; ran += d; }
-+    }
++    bool newCode = atCnt[AT_TRANSLATE] > 5;
++    U32 ran = collect();
 +    // The counting of blocks happens inside the threads' zones: move its measured cost to the tracker.
 +    double blockCost = ran * costBlock, threads = 0;
 +    for (U32 z = AT_THREAD; z < AT_THREAD + 64; z++) threads += std::max(0.0, atAcc[z]);
@@ -808,7 +829,7 @@ new file mode 100644
 +        for (U32 g = 0; g < groupSum.size(); g++) if (groupSum[g]) { put(g + 1 - before); put(groupSum[g]); before = g + 1; groupSum[g] = 0; }
 +        put(0);
 +    }
-+    considerCapture(ms, t);
++    considerCapture(ms, t, newCode);
 +    if (t >= nextSecond) { writeSecond(t); nextSecond = t + 1000; }
 +    frames++;
 +    at.frameStart = t; frameRing = at.ringPos;
@@ -844,14 +865,15 @@ new file mode 100644
 +    for (int i = 0; i < 20000; i++) { AtZone z(AT_SCHEDULER); }
 +    costSwitch = (clockNow() - a) / 40000;
 +    slots.assign(65536, AtSlot{0x1000, nullptr, 0}); at.slots = slots.data(); at.slotCount = 65536;
-+    std::vector<U32> fake(4096); at.counts = fake.data();
++    std::vector<U32> fake(4096), fakeTouched(4096); at.counts = fake.data(); at.touched = fakeTouched.data(); at.touchedCount = 0;
 +    for (U32 i = 0; i < 65536; i++) slots[i].block = i & 4095;
 +    at.sampleLeft = 0x7FFFFFFF;
 +    a = clockNow();
 +    for (U32 i = 0; i < 2000000; i++) { atBlock(nullptr, nullptr, (i * 37) & 4095, 0x1000, nullptr); atBlockDone(); }
 +    costBlock = (clockNow() - a) / 2000000;
 +    slots.assign(65536, AtSlot{0, nullptr, 0}); at.slots = slots.data();
-+    counts.reserve(65536); at.counts = counts.data();
++    counts.reserve(65536); touched.reserve(65536); at.counts = counts.data(); at.touched = touched.data(); at.touchedCount = 0;
++    gapNext = false;
 +    clearNumbers();
 +    at.level = level; at.cur = at.outside = AT_OUT_START; at.lastBlock = 0;
 +    at.sampleLeft = sampleEvery; at.sampleBlock = 0; at.ringPos = frameRing = 0;
@@ -883,12 +905,19 @@ new file mode 100644
 +    memcpy(out + outUsed, text, n); outUsed += n;
 +}
 +EMSCRIPTEN_KEEPALIVE int at_stop() {
-+    if (at.level == 2) { settle(costSwitch); writeSecond(at.last); }
++    if (at.level == 2) { settle(costSwitch); collect(); writeSecond(at.last); }
 +    at.level = 0;
 +    char line[400];
 +    auto add = [&](const char* text) { names += text; names += '\n'; };
 +    snprintf(line, sizeof(line), "I frames %u bytes %u of %u full %d blocks %u groups %u lengthMs %.1f heapMb %u", frames, (U32)outUsed, (U32)outSize, outFull, (U32)blocks.size(), (U32)groupStart.size(), clockNow() - startTime, (U32)(emscripten_get_heap_size() >> 20)); add(line);
-+    snprintf(line, sizeof(line), "C clock %.7f switch %.7f block %.8f js %.7f every %u", costClock, costSwitch, costBlock, costSwitchJs, sampleEvery); add(line);
++    snprintf(line, sizeof(line), "C clock %.7f switch %.7f block %.8f js %.7f every %u emptyN %u emptyMs %.4f gapN %u gapMs %.4f", costClock, costSwitch, costBlock, costSwitchJs, sampleEvery, emptyN, emptyMs, gapN, gapMs); add(line);
++    // Wine starts every program as "wine" and only then loads it: name a process by the programs loaded in it.
++    for (auto& i : instances) {
++        const std::string& n = modules[i.module].name;
++        size_t dot = n.find(".exe");
++        if (dot != std::string::npos && dot) { std::string& p = processNames[i.pid]; if (p.find(n.substr(0, dot + 4)) == std::string::npos) p = (p == "wine" ? "" : p + " ") + n.substr(0, dot + 4); }
++    }
++    for (auto& p : processNames) if (p.second.size() > 100) p.second.resize(100);
 +    for (auto& p : processNames) { snprintf(line, sizeof(line), "P %u %s", p.first, p.second.c_str()); add(line); }
 +    for (auto& t : threadNames) { names += "Z " + std::to_string(t.first) + " " + t.second + "\n"; }
 +    for (U32 i = 0; i < atGlCount(); i++) if (const char* n = atGlName(i)) { snprintf(line, sizeof(line), "Z %u %s", AT_GL + i, n); add(line); }
@@ -900,7 +929,7 @@ new file mode 100644
 +    for (U32 g : groupStart) { snprintf(line, sizeof(line), "G %u", g); add(line); }
 +    for (U32 i = 0; i < blocks.size(); i++) {
 +        const Block& b = blocks[i];
-+        snprintf(line, sizeof(line), "B %x %u %u %u %u %u %u %.4f", b.address - instances[b.instance].base, b.instance, b.group, b.ops, b.interpreted, counts[i], sampleN[i], sampleT[i]);
++        snprintf(line, sizeof(line), "B %x %u %u %u %u %u %u %.4f", b.address - instances[b.instance].base, b.instance, b.group, b.ops, b.interpreted, totals[i], sampleN[i], sampleT[i]);
 +        add(line);
 +    }
 +    return (int)frames;
