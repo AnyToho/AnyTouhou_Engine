@@ -211,7 +211,7 @@ diff --git a/source/util/anytouhoutrack.cpp b/source/util/anytouhoutrack.cpp
      U32 previous = at.cur;
      settle(costSwitch);
      at.cur = zone;
-@@ -385,6 +388,7 @@
+@@ -386,6 +389,7 @@
      }
      U32 previous = atSwitch(AT_TRACKER);
      atCnt[AT_TRACKER]++;
