@@ -17,10 +17,9 @@ jobs:
       max-parallel: 20
       matrix:
         include:
-          - {os: ubuntu-24.04, name: h-ipad-a, mode: lab, q: "?lean=1&lazy=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: h-ipad-b, mode: lab, q: "?lean=1&lazy=1&engine=jitLegacyNoTail"}
-          - {os: ubuntu-24.04, name: h-new-a, mode: lab, q: "?lean=1&lazy=1"}
-          - {os: ubuntu-24.04, name: h-new-b, mode: lab, q: "?lean=1&lazy=1"}
+          - {os: ubuntu-24.04, name: t-full, mode: trk, q: "?track=1", exe: heavy30}
+          - {os: ubuntu-24.04, name: t-plant, mode: trk, q: "?track=1&tracktest=1", exe: heavy30}
+          - {os: ubuntu-24.04, name: t-times, mode: trk, q: "?track=times", exe: heavy30}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -37,6 +36,7 @@ jobs:
           mkdir -p out
           (cd site && python3 ../serve.py >/dev/null 2>&1 &) ; sleep 2
           for o in ${{ matrix.opts }}; do export "$o"; done
+          if [ "${{ matrix.mode }}" = trk ]; then python3 trk.py "${{ matrix.q }}" spd/${{ matrix.exe }}.zip benchs.exe 90 out/${{ matrix.name }} 2>&1 | tee out/${{ matrix.name }}.txt; exit 0; fi
           if [ "${{ matrix.mode }}" = chain ]; then python3 chain.py 2>&1 | tee out/${{ matrix.name }}.txt; exit 0; fi
           if [ "${{ matrix.mode }}" = spd ]; then nproc; grep -m1 'model name' /proc/cpuinfo; python3 spd.py "${{ matrix.q }}" spd/${{ matrix.exe }}.zip ${{ matrix.exe }}.exe 75 '${{ matrix.pat }}' 2>&1 | tee out/${{ matrix.name }}.txt; exit 0; fi
           if [ "${{ matrix.mode }}" = stress ]; then python3 stress.py "${{ matrix.q }}" bench.zip benchl.exe 2>&1 | grep -v "^    [0-9]" | tee out/${{ matrix.name }}.txt; exit 0; fi
