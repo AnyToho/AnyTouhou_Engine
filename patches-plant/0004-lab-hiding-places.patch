@@ -203,7 +203,7 @@ diff --git a/source/util/anytouhoutrack.cpp b/source/util/anytouhoutrack.cpp
  #include <algorithm>
  #include <map>
  #include <string>
-@@ -73,6 +75,7 @@
+@@ -74,6 +76,7 @@
      atCnt[AT_C_READS]++;
  }
  U32 atSwitch(U32 zone) {
@@ -211,14 +211,14 @@ diff --git a/source/util/anytouhoutrack.cpp b/source/util/anytouhoutrack.cpp
      U32 previous = at.cur;
      settle(costSwitch);
      at.cur = zone;
-@@ -363,6 +366,7 @@
+@@ -385,6 +388,7 @@
      }
      U32 previous = atSwitch(AT_TRACKER);
      atCnt[AT_TRACKER]++;
 +    ATP(22);
      double t = at.last, ms = t - at.frameStart;
      bool newCode = atCnt[AT_TRANSLATE] > 5;
-     U32 ran = collect();
+     if (frames % 16 == 8) probe();
 diff --git a/source/x11/x11common.cpp b/source/x11/x11common.cpp
 --- a/source/x11/x11common.cpp
 +++ b/source/x11/x11common.cpp
