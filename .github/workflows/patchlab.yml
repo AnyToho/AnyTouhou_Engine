@@ -14,6 +14,7 @@ jobs:
           cp -R overlay/. site/; python3 -m pip install --break-system-packages playwright==1.49.1 2>&1 | tail -1
           python3 -m playwright install --with-deps ${{ matrix.browser }} 2>&1 | tail -2
           (cd site && python3 -m http.server 8767 >/dev/null 2>&1 &); sleep 2
-          mkdir pub; timeout 400 python3 live.py ${{ matrix.browser }} > pub/result.txt 2>&1 || true
+          mkdir pub now; for f in msg1.dat msg2.dat msg3.dat msg4.dat msg5.dat msg6.dat msg7.dat end00.end end00b.end end01.end end10.end end10b.end end11.end; do curl -sSf -o now/$f.jdiff "https://srv.thpatch.net/lang_en/th06/$f.jdiff?crc32=$RANDOM"; done; node text.js > pub/text.txt 2>&1 || true
+          timeout 400 python3 live.py ${{ matrix.browser }} > pub/result.txt 2>&1 || true
           cd pub; git init -q; git config user.name bot; git config user.email noreply@github.com; git checkout -q -b "patchlab-out-${{ matrix.browser }}"; git add -A; git commit -qm "${{ github.sha }}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "patchlab-out-${{ matrix.browser }}"

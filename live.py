@@ -27,7 +27,7 @@ JS = r'''async (withOld) => {
   for (const n of names) {
     let data;
     if (/\.png$/.test(n)) { let p; try { p = B.decodePng(f.images[n]); } catch (e) { sizes[n] = 'NOT READABLE ' + e.message; continue; }
-      sizes[n] = p.width + 'x' + p.height; data = B.encodeRgbPng(p.width, p.height, new Uint8Array(p.width * p.height * 4));
+      sizes[n] = p.width + 'x' + p.height; data = B.encodeRgbPng(new Uint8Array(p.width * p.height * 4), p.width, p.height, false);
       entries.push({ name: n.replace('.png', '_a.png'), data }); }
     else { sizes[n] = f.images[n].length + ' bytes'; data = new Uint8Array(64); }
     entries.push({ name: n, data });
