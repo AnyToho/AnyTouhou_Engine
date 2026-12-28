@@ -1,0 +1,43 @@
+before reload: Save tracker file (0.2 MB)
+after reload: Save tracker file (0.2 MB, Dec 28, 2026, 9:18 AM)
+file saved
+09:18:01.191 [resource] script http://localhost:8766/storage.js?v=20261209x (6 ms, 300 bytes transferred)
+09:18:01.191 [resource] script http://localhost:8766/installer.js?v=20261227b (6 ms, 300 bytes transferred)
+09:18:01.191 [resource] script http://localhost:8766/app.js?v=20261228f (6 ms, 300 bytes transferred)
+09:18:01.191 [resource] script http://localhost:8766/fsfs.js?v=20261209x (0 ms, 0 bytes transferred)
+09:18:01.191 [resource] script http://localhost:8766/boxedwine-shell.js?v=20261209x (0 ms, 0 bytes transferred)
+09:18:01.191 [resource] script http://localhost:8766/archive.js?v=20261210d (0 ms, 0 bytes transferred)
+09:18:01.191 [resource] script http://localhost:8766/thcrap-bake.js?v=20261228c (0 ms, 0 bytes transferred)
+09:18:01.191 [resource] script http://localhost:8766/thcrap-repos.js?v=20261211c (0 ms, 0 bytes transferred)
+09:18:01.191 [resource] script http://localhost:8766/games.js?v=20261216c (0 ms, 0 bytes transferred)
+09:18:01.191 [resource] script http://localhost:8766/storage.js?v=20261209x (0 ms, 0 bytes transferred)
+09:18:01.191 [resource] script http://localhost:8766/installer.js?v=20261227b (0 ms, 0 bytes transferred)
+09:18:01.191 [resource] script http://localhost:8766/app.js?v=20261228f (0 ms, 0 bytes transferred)
+09:18:01.191 [env] Build 20261228f (Boxedwine 26R2, Wine 11 image)
+09:18:01.191 [env] Browser: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15
+09:18:01.191 [env] Device: memory class normal, deviceMemory not given, pointer fine (mouse), fullscreen yes, wake lock yes, cache files for engine jitLegacyNoTailLean
+09:18:01.191 [env] URLhttp://localhost:8766/?track=times; screen 900x700 @1x; touch points 0
+09:18:01.191 [env] crossOriginIsolated=true; SharedArrayBuffer=true; service worker active=false; cores=4
+09:18:01.191 [stall] Stall watch is on: when the page stands still for 250 ms or more there is a [stall] line, when the game shows no new picture for 250 ms or more a [freeze] line, each with the likely cause.
+09:18:01.192 [memory] Memory report: most browsers (Safari and Firefox for sure) cannot tell a page its total memory, so these numbers are added up from what is measurable. The real total is higher (browser overhead and the machine code made from the JIT are not counted). Example: on an iPad (A12, Safari 18.2) the tab used 1.65 GB while this report said 697 MB, so count on roughly 2-2.5x the added-up number. JIT code here is WebAssembly; the browser keeps it and makes machine code from it.
+09:18:01.192 [memory] added up 0.0 MB (highest 0.0 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 0.0 MB
+09:18:01.201 [page] pageshow
+09:18:01.202 [resource] script http://localhost:8766/anytouhou-tracker.js?v=20261228f (3 ms, 300 bytes transferred)
+09:18:01.202 [resource] css http://localhost:8766/bg.jpg?v=2 (2 ms, 511025 bytes transferred)
+09:18:01.204 [storage] Storage: database "danmaku-dock-cache" v1: files=1
+09:18:01.218 [storage] Storage: database "/root-w11" v21: FILE_DATA=31
+09:18:01.224 [storage] Storage: database "anytouhou-jit-recording" v1: blocks=0, meta=0
+09:18:01.251 [storage] Saved game: heavy30.zip
+09:18:01.290 [storage] Storage: database "anytouhou-fulllog" v1: chunks=76
+09:18:01.295 [storage] Storage: database "boxedwine-wasm-jit" v1: blocks=0
+09:18:01.296 [storage] Storage: database "anytouhou-tracker" v1: files=1
+09:18:01.297 [storage] Storage: database "anytouhou-library" v1: changes=0, chunks=1, installs=1, meta=1
+09:18:01.774 [memory] Lean: memory tidied at page start (the page before this one): full collection done after 582 ms (18 rounds, longest pause 0 ms).
+09:18:01.775 [storage] IndexedDB danmaku-dock-cache: readonly request
+09:18:01.776 [storage] IndexedDB danmaku-dock-cache: readonly complete
+09:18:01.783 [base-image] Loaded from cache (100.9 MB, read when needed).
+09:18:07.205 [input] pointerdown mouse #1 on #track-save at 264,562
+09:18:07.205 [input] pointerup mouse #1 on #track-save at 264,562
+09:18:07.205 [ui] click #track-save Save tracker file (0.2 MB, Dec 28, 2026,
+09:18:07.206 [ui] click a 
+09:18:07.206 [status] Your browser should now ask where to save anytouhou-tracker-2026-12-28-09-18.zip. If nothing appears, press the button again. The file stays on this device until the next tracker run.
