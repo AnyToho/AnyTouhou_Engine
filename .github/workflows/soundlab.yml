@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (c) 2026 ToFo (GitHub: AnyToho)
+# Runs our own sound test programs on the site (test files in overlay/ on top) and measures cost and quality of the sound.
+name: soundlab
+concurrency: {group: soundlab, cancel-in-progress: true}
+on:
+  push:
+    branches: [soundlab]
+permissions:
+  contents: write
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: chrome, browser: chromium, old: "?engine=jitLegacyNoTail&lean=1", new: "?engine=jitLegacyNoTail&sound=new", dll: "?engine=jitLegacyNoTail&sound=dll"}
+          - {name: webkit, browser: webkit, old: "?lean=1", new: "?sound=new", dll: "?sound=dll"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {repository: AnyToho/AnyTouhou, path: site}
+      - run: |
+          curl -sSL --retry 3 -o site/base.zip https://huggingface.co/datasets/AnyToho/boxedwine-base/resolve/main/TinyCore15Wine11.0-web-ja.zip
+          cp -R overlay/. site/; perl -pi -e "s#ROOT_ZIP_URL = .https[^;]*;#ROOT_ZIP_URL = 'base.zip';#" site/app.js
+          python3 -m pip install --break-system-packages playwright==1.49.1 numpy 2>&1 | tail -1
+          python3 -m playwright install --with-deps ${{ matrix.browser }} 2>&1 | tail -2
+      - run: |
+          mkdir -p out/r; (cd site && python3 ../serve.py >/dev/null 2>&1 &) ; sleep 2; nproc; grep -m1 'model name' /proc/cpuinfo | tee out/cpu.txt
+          one() { timeout 420 python3 run.py ${{ matrix.browser }} "$1" "$2" "out/r/$3" 2>&1 | tee -a out/run.txt; }
+          for r in 1 2 3; do
+            one "${{ matrix.old }}" sndnone.exe none-old$r; one "${{ matrix.new }}" sndnone.exe none-new$r
+            one "${{ matrix.old }}" sndall.exe all-old$r; one "${{ matrix.dll }}" sndall.exe all-dll$r; one "${{ matrix.new }}&audioFreq=11025" sndall.exe all-new11$r; one "${{ matrix.new }}" sndall.exe all-new44$r
+            [ $r = 1 ] && for x in zero mus; do one "${{ matrix.old }}" snd$x.exe $x-old$r; one "${{ matrix.dll }}" snd$x.exe $x-dll$r; one "${{ matrix.new }}" snd$x.exe $x-new44$r; done
+          done; python3 look.py out/r | tee out/result.txt
+      - if: always()
+        run: |
+          rm -f out/r/*[23].f32; mkdir pub && cd pub && git init -q && git config user.name bot && git config user.email noreply@github.com
+          cp -R ../out/. . ; git checkout -q -b "soundlab-out-${{ matrix.name }}"; git add -A; git commit -qm "soundlab ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "soundlab-out-${{ matrix.name }}"
