@@ -1,0 +1,846 @@
+bison -o tools/widl/parser.tab.$$.c --defines=tools/widl/parser.tab.h tools/widl/parser.y && rm -f tools/widl/parser.tab.$$.c
+gcc -m32 -c -o tools/widl/client.o tools/widl/client.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/widl/expr.o tools/widl/expr.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/widl/hash.o tools/widl/hash.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/widl/header.o tools/widl/header.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/widl/metadata.o tools/widl/metadata.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ \
+  -DWINE_UNIX_LIB -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/widl/proxy.o tools/widl/proxy.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+tools/widl/metadata.c: In function ‘resolution_scope’:
+tools/widl/metadata.c:1224:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1224 | }
+      | ^
+tools/widl/metadata.c: In function ‘typedef_or_ref’:
+tools/widl/metadata.c:1202:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1202 | }
+      | ^
+tools/widl/metadata.c: In function ‘memberref_parent’:
+tools/widl/metadata.c:1248:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1248 | }
+      | ^
+tools/widl/metadata.c: In function ‘has_constant’:
+tools/widl/metadata.c:1235:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1235 | }
+      | ^
+tools/widl/metadata.c: In function ‘has_customattribute’:
+tools/widl/metadata.c:1274:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1274 | }
+      | ^
+tools/widl/metadata.c: In function ‘customattribute_type’:
+tools/widl/metadata.c:1284:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1284 | }
+      | ^
+tools/widl/metadata.c: In function ‘has_semantics’:
+tools/widl/metadata.c:1294:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1294 | }
+      | ^
+tools/widl/metadata.c: In function ‘methoddef_or_ref’:
+tools/widl/metadata.c:1212:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1212 | }
+      | ^
+tools/widl/metadata.c: In function ‘resolution_scope_to_table’:
+tools/widl/metadata.c:533:1: warning: control reaches end of non-void function [-Wreturn-type]
+  533 | }
+      | ^
+tools/widl/metadata.c: In function ‘typedef_or_ref_to_table’:
+tools/widl/metadata.c:544:1: warning: control reaches end of non-void function [-Wreturn-type]
+  544 | }
+      | ^
+tools/widl/metadata.c: In function ‘memberref_parent_to_table’:
+tools/widl/metadata.c:567:1: warning: control reaches end of non-void function [-Wreturn-type]
+  567 | }
+      | ^
+tools/widl/metadata.c: In function ‘has_constant_to_table’:
+tools/widl/metadata.c:578:1: warning: control reaches end of non-void function [-Wreturn-type]
+  578 | }
+      | ^
+tools/widl/metadata.c: In function ‘has_customattribute_to_table’:
+tools/widl/metadata.c:604:1: warning: control reaches end of non-void function [-Wreturn-type]
+  604 | }
+      | ^
+tools/widl/metadata.c: In function ‘customattribute_type_to_table’:
+tools/widl/metadata.c:614:1: warning: control reaches end of non-void function [-Wreturn-type]
+  614 | }
+      | ^
+tools/widl/metadata.c: In function ‘has_semantics_to_table’:
+tools/widl/metadata.c:624:1: warning: control reaches end of non-void function [-Wreturn-type]
+  624 | }
+      | ^
+tools/widl/metadata.c: In function ‘methoddef_or_ref_to_table’:
+tools/widl/metadata.c:554:1: warning: control reaches end of non-void function [-Wreturn-type]
+  554 | }
+      | ^
+gcc -m32 -c -o tools/widl/register.o tools/widl/register.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ \
+  -DWINE_UNIX_LIB -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/widl/server.o tools/widl/server.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/widl/typegen.o tools/widl/typegen.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ \
+  -DWINE_UNIX_LIB -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/widl/typelib.o tools/widl/typelib.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ \
+  -DWINE_UNIX_LIB -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/widl/typetree.o tools/widl/typetree.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ \
+  -DWINE_UNIX_LIB -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/widl/utils.o tools/widl/utils.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+tools/widl/typetree.c: In function ‘type_get_record_specifier’:
+tools/widl/typetree.c:110:1: warning: control reaches end of non-void function [-Wreturn-type]
+  110 | }
+      | ^
+tools/widl/typetree.c: In function ‘type_get_name’:
+tools/widl/typetree.c:167:1: warning: control reaches end of non-void function [-Wreturn-type]
+  167 | }
+      | ^
+gcc -m32 -c -o tools/widl/widl.o tools/widl/widl.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ \
+  -DINCLUDEDIR="\"/opt/wine/include\"" -DBINDIR="\"/opt/wine/bin\"" -DLIBDIR="\"/opt/wine/lib\"" -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/widl/wpp.o tools/wrc/wpp.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+tools/widl/typetree.c:124:39: warning: ‘name’ may be used uninitialized [-Wmaybe-uninitialized]
+  124 |     if (type_is_alias( type )) return name;
+      |                                       ^~~~
+tools/widl/typetree.c:114:17: note: ‘name’ was declared here
+  114 |     const char *name;
+      |                 ^~~~
+gcc -m32 -c -o tools/widl/write_msft.o tools/widl/write_msft.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ \
+  -DWINE_UNIX_LIB -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/widl/write_sltg.o tools/widl/write_sltg.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ \
+  -DWINE_UNIX_LIB -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+flex -otools/widl/parser.yy.c tools/widl/parser.l
+bison -o tools/widl/parser.tab.c tools/widl/parser.y
+flex -otools/widl/ppl.yy.c tools/wrc/ppl.l
+bison -o tools/widl/ppy.tab.$$.c --defines=tools/widl/ppy.tab.h tools/wrc/ppy.y && rm -f tools/widl/ppy.tab.$$.c
+bison -o tools/widl/ppy.tab.c tools/wrc/ppy.y
+gcc -m32 -c -o tools/wrc/genres.o tools/wrc/genres.c -Itools/wrc -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB -Wall -pipe \
+  -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/wrc/newstruc.o tools/wrc/newstruc.c -Itools/wrc -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB -Wall -pipe \
+  -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/wrc/po.o tools/wrc/po.c -Itools/wrc -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB -Wall -pipe \
+  -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/wrc/utils.o tools/wrc/utils.c -Itools/wrc -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB -Wall -pipe \
+  -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/wrc/wpp.o tools/wrc/wpp.c -Itools/wrc -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB -Wall -pipe \
+  -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/wrc/wrc.o tools/wrc/wrc.c -Itools/wrc -Iinclude -D__WINESRC__ -DBINDIR="\"/opt/wine/bin\"" \
+  -DDATADIR="\"/opt/wine/share\"" -DINCLUDEDIR="\"/opt/wine/include\"" -DWINE_UNIX_LIB -Wall -pipe \
+  -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+flex -otools/wrc/parser.yy.c tools/wrc/parser.l
+bison -o tools/wrc/parser.tab.$$.c --defines=tools/wrc/parser.tab.h tools/wrc/parser.y && rm -f tools/wrc/parser.tab.$$.c
+bison -o tools/wrc/parser.tab.c tools/wrc/parser.y
+tools/wrc/parser.y: warning: 5 shift/reduce conflicts [-Wconflicts-sr]
+tools/wrc/parser.y: note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+tools/wrc/parser.y: warning: 5 shift/reduce conflicts [-Wconflicts-sr]
+tools/wrc/parser.y: note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+flex -otools/wrc/ppl.yy.c tools/wrc/ppl.l
+bison -o tools/wrc/ppy.tab.$$.c --defines=tools/wrc/ppy.tab.h tools/wrc/ppy.y && rm -f tools/wrc/ppy.tab.$$.c
+bison -o tools/wrc/ppy.tab.c tools/wrc/ppy.y
+gcc -m32 -c -o tools/winebuild/import.o tools/winebuild/import.c -Itools/winebuild -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/winebuild/main.o tools/winebuild/main.c -Itools/winebuild -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/winebuild/parser.o tools/winebuild/parser.c -Itools/winebuild -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/winebuild/relay.o tools/winebuild/relay.c -Itools/winebuild -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/winebuild/res16.o tools/winebuild/res16.c -Itools/winebuild -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/winebuild/res32.o tools/winebuild/res32.c -Itools/winebuild -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/winebuild/spec16.o tools/winebuild/spec16.c -Itools/winebuild -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/winebuild/spec32.o tools/winebuild/spec32.c -Itools/winebuild -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/winebuild/utils.o tools/winebuild/utils.c -Itools/winebuild -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/arm64ec.o dlls/winecrt0/arm64ec.c -Idlls/winecrt0 -Iinclude -Iinclude/msvcrt -D_MSVCR_VER=0 \
+  -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -fno-PIC -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/crt_dllmain.o dlls/winecrt0/crt_dllmain.c -Idlls/winecrt0 -Iinclude -Iinclude/msvcrt \
+  -D_MSVCR_VER=0 -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden \
+  -fno-stack-protector -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body \
+  -Wignored-qualifiers -Winit-self -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith \
+  -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits -Wunused-but-set-parameter -Wvla \
+  -Wwrite-strings -Wno-misleading-indentation -fno-PIC -fasynchronous-unwind-tables -D_WIN32 \
+  -fno-builtin -fshort-wchar -Wno-format -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/crt_fltused.o dlls/winecrt0/crt_fltused.c -Idlls/winecrt0 -Iinclude -Iinclude/msvcrt \
+  -D_MSVCR_VER=0 -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden \
+  -fno-stack-protector -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body \
+  -Wignored-qualifiers -Winit-self -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith \
+  -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits -Wunused-but-set-parameter -Wvla \
+  -Wwrite-strings -Wno-misleading-indentation -fno-PIC -fasynchronous-unwind-tables -D_WIN32 \
+  -fno-builtin -fshort-wchar -Wno-format -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/debug.o dlls/winecrt0/debug.c -Idlls/winecrt0 -Iinclude -Iinclude/msvcrt -D_MSVCR_VER=0 \
+  -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -fno-PIC -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/delay_load.o dlls/winecrt0/delay_load.c -Idlls/winecrt0 -Iinclude -Iinclude/msvcrt -D_MSVCR_VER=0 \
+  -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -fno-PIC -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/dll_main.o dlls/winecrt0/dll_main.c -Idlls/winecrt0 -Iinclude -Iinclude/msvcrt -D_MSVCR_VER=0 \
+  -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -fno-PIC -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/exception.o dlls/winecrt0/exception.c -Idlls/winecrt0 -Iinclude -Iinclude/msvcrt -D_MSVCR_VER=0 \
+  -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -fno-PIC -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/exe16_entry.o dlls/winecrt0/exe16_entry.c -Idlls/winecrt0 -Iinclude -Iinclude/msvcrt \
+  -D_MSVCR_VER=0 -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden \
+  -fno-stack-protector -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body \
+  -Wignored-qualifiers -Winit-self -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith \
+  -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits -Wunused-but-set-parameter -Wvla \
+  -Wwrite-strings -Wno-misleading-indentation -fno-PIC -fasynchronous-unwind-tables -D_WIN32 \
+  -fno-builtin -fshort-wchar -Wno-format -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/setjmp.o dlls/winecrt0/setjmp.c -Idlls/winecrt0 -Iinclude -Iinclude/msvcrt -D_MSVCR_VER=0 \
+  -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -fno-PIC -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/stub.o dlls/winecrt0/stub.c -Idlls/winecrt0 -Iinclude -Iinclude/msvcrt -D_MSVCR_VER=0 \
+  -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -fno-PIC -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/unix_lib.o dlls/winecrt0/unix_lib.c -Idlls/winecrt0 -Iinclude -Iinclude/msvcrt -D_MSVCR_VER=0 \
+  -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -fno-PIC -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/dll_entry.o dlls/winecrt0/dll_entry.c -Idlls/winecrt0 -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -fPIC \
+  -fasynchronous-unwind-tables -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/dll_soinit.o dlls/winecrt0/dll_soinit.c -Idlls/winecrt0 -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -fPIC \
+  -fasynchronous-unwind-tables -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/exe_entry.o dlls/winecrt0/exe_entry.c -Idlls/winecrt0 -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -fPIC \
+  -fasynchronous-unwind-tables -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/exe_main.o dlls/winecrt0/exe_main.c -Idlls/winecrt0 -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -fPIC \
+  -fasynchronous-unwind-tables -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/exe_wentry.o dlls/winecrt0/exe_wentry.c -Idlls/winecrt0 -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -fPIC \
+  -fasynchronous-unwind-tables -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/exe_wmain.o dlls/winecrt0/exe_wmain.c -Idlls/winecrt0 -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -fPIC \
+  -fasynchronous-unwind-tables -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/ucrtbase/crt_gccmain.o dlls/msvcrt/crt_gccmain.c -Idlls/ucrtbase -Idlls/msvcrt -Iinclude -Iinclude/msvcrt \
+  -D_UCRT -D__WINESRC__ -D_CRTIMP= -Wall -pipe -fcf-protection=none -fvisibility=hidden \
+  -fno-stack-protector -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body \
+  -Wignored-qualifiers -Winit-self -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith \
+  -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits -Wunused-but-set-parameter -Wvla \
+  -Wwrite-strings -Wno-misleading-indentation -fno-PIC -fasynchronous-unwind-tables -D_WIN32 \
+  -fno-builtin -fshort-wchar -Wno-format -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/ucrtbase/crt_main.o dlls/msvcrt/crt_main.c -Idlls/ucrtbase -Idlls/msvcrt -Iinclude -Iinclude/msvcrt \
+  -D_UCRT -D__WINESRC__ -D_CRTIMP= -Wall -pipe -fcf-protection=none -fvisibility=hidden \
+  -fno-stack-protector -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body \
+  -Wignored-qualifiers -Winit-self -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith \
+  -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits -Wunused-but-set-parameter -Wvla \
+  -Wwrite-strings -Wno-misleading-indentation -fno-PIC -fasynchronous-unwind-tables -D_WIN32 \
+  -fno-builtin -fshort-wchar -Wno-format -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/ucrtbase/crt_winmain.o dlls/msvcrt/crt_winmain.c -Idlls/ucrtbase -Idlls/msvcrt -Iinclude -Iinclude/msvcrt \
+  -D_UCRT -D__WINESRC__ -D_CRTIMP= -Wall -pipe -fcf-protection=none -fvisibility=hidden \
+  -fno-stack-protector -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body \
+  -Wignored-qualifiers -Winit-self -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith \
+  -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits -Wunused-but-set-parameter -Wvla \
+  -Wwrite-strings -Wno-misleading-indentation -fno-PIC -fasynchronous-unwind-tables -D_WIN32 \
+  -fno-builtin -fshort-wchar -Wno-format -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/ucrtbase/crt_wmain.o dlls/msvcrt/crt_wmain.c -Idlls/ucrtbase -Idlls/msvcrt -Iinclude -Iinclude/msvcrt \
+  -D_UCRT -D__WINESRC__ -D_CRTIMP= -Wall -pipe -fcf-protection=none -fvisibility=hidden \
+  -fno-stack-protector -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body \
+  -Wignored-qualifiers -Winit-self -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith \
+  -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits -Wunused-but-set-parameter -Wvla \
+  -Wwrite-strings -Wno-misleading-indentation -fno-PIC -fasynchronous-unwind-tables -D_WIN32 \
+  -fno-builtin -fshort-wchar -Wno-format -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/ucrtbase/crt_wwinmain.o dlls/msvcrt/crt_wwinmain.c -Idlls/ucrtbase -Idlls/msvcrt -Iinclude -Iinclude/msvcrt \
+  -D_UCRT -D__WINESRC__ -D_CRTIMP= -Wall -pipe -fcf-protection=none -fvisibility=hidden \
+  -fno-stack-protector -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body \
+  -Wignored-qualifiers -Winit-self -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith \
+  -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits -Wunused-but-set-parameter -Wvla \
+  -Wwrite-strings -Wno-misleading-indentation -fno-PIC -fasynchronous-unwind-tables -D_WIN32 \
+  -fno-builtin -fshort-wchar -Wno-format -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/ucrtbase/mathf.o dlls/msvcrt/mathf.c -Idlls/ucrtbase -Idlls/msvcrt -Iinclude -Iinclude/msvcrt -D_UCRT \
+  -D__WINESRC__ -D_CRTIMP= -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -fno-PIC -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/ucrtbase/printf.o dlls/ucrtbase/printf.c -Idlls/ucrtbase -Idlls/msvcrt -Iinclude -Iinclude/msvcrt \
+  -D_UCRT -D__WINESRC__ -D_CRTIMP= -Wall -pipe -fcf-protection=none -fvisibility=hidden \
+  -fno-stack-protector -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body \
+  -Wignored-qualifiers -Winit-self -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith \
+  -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits -Wunused-but-set-parameter -Wvla \
+  -Wwrite-strings -Wno-misleading-indentation -fno-PIC -fasynchronous-unwind-tables -D_WIN32 \
+  -fno-builtin -fshort-wchar -Wno-format -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/ucrtbase/sincos.o dlls/msvcrt/sincos.c -Idlls/ucrtbase -Idlls/msvcrt -Iinclude -Iinclude/msvcrt \
+  -D_UCRT -D__WINESRC__ -D_CRTIMP= -Wall -pipe -fcf-protection=none -fvisibility=hidden \
+  -fno-stack-protector -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body \
+  -Wignored-qualifiers -Winit-self -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith \
+  -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits -Wunused-but-set-parameter -Wvla \
+  -Wwrite-strings -Wno-misleading-indentation -fno-PIC -fasynchronous-unwind-tables -D_WIN32 \
+  -fno-builtin -fshort-wchar -Wno-format -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/winegcc/winegcc.o tools/winegcc/winegcc.c -Itools/winegcc -Iinclude -D__WINESRC__ \
+  -DINCLUDEDIR="\"/opt/wine/include\"" -DBINDIR="\"/opt/wine/bin\"" -DLIBDIR="\"/opt/wine/lib\"" -DCC="\"gcc \
+  -m32\"" -DCPP="\"cpp\"" -DCXX="\"g++ -m32\"" -DLD="\"ld -m elf_i386\"" -DWINE_UNIX_LIB -Wall -pipe \
+  -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/widl/attribute.o tools/widl/attribute.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ \
+  -DWINE_UNIX_LIB -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/widl/parser.yy.o tools/widl/parser.yy.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ \
+  -DWINE_UNIX_LIB -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/widl/parser.tab.o tools/widl/parser.tab.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ \
+  -DWINE_UNIX_LIB -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/widl/ppl.yy.o tools/widl/ppl.yy.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/widl/ppy.tab.o tools/widl/ppy.tab.c -Itools/widl -Itools/wrc -Iinclude -D__WINESRC__ \
+  -DWINE_UNIX_LIB -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/wrc/parser.yy.o tools/wrc/parser.yy.c -Itools/wrc -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB -Wall \
+  -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/wrc/parser.tab.o tools/wrc/parser.tab.c -Itools/wrc -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB -Wall \
+  -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/wrc/ppl.yy.o tools/wrc/ppl.yy.c -Itools/wrc -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB -Wall -pipe \
+  -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o tools/wrc/ppy.tab.o tools/wrc/ppy.tab.c -Itools/wrc -Iinclude -D__WINESRC__ -DWINE_UNIX_LIB -Wall -pipe \
+  -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -o tools/winebuild/winebuild tools/winebuild/import.o tools/winebuild/main.o tools/winebuild/parser.o \
+  tools/winebuild/relay.o tools/winebuild/res16.o tools/winebuild/res32.o tools/winebuild/spec16.o \
+  tools/winebuild/spec32.o tools/winebuild/utils.o -s
+gcc -m32 -o tools/winegcc/winegcc tools/winegcc/winegcc.o -s
+gcc -m32 -o tools/widl/widl tools/widl/attribute.o tools/widl/client.o tools/widl/expr.o tools/widl/hash.o \
+  tools/widl/header.o tools/widl/metadata.o tools/widl/proxy.o tools/widl/register.o \
+  tools/widl/server.o tools/widl/typegen.o tools/widl/typelib.o tools/widl/typetree.o \
+  tools/widl/utils.o tools/widl/widl.o tools/widl/wpp.o tools/widl/write_msft.o \
+  tools/widl/write_sltg.o tools/widl/parser.yy.o tools/widl/parser.tab.o tools/widl/ppl.yy.o \
+  tools/widl/ppy.tab.o -s
+tools/winebuild/winebuild -w --implib -o dlls/winmm/libwinmm.a -m32 --export dlls/winmm/winmm.spec
+tools/winebuild/winebuild -w --implib -o dlls/ole32/libole32.a -m32 --export dlls/ole32/ole32.spec
+tools/winebuild/winebuild -w --implib -o dlls/advapi32/libadvapi32.a -m32 --export dlls/advapi32/advapi32.spec
+tools/winebuild/winebuild -w --implib -o dlls/user32/libuser32.a -m32 --export dlls/user32/user32.spec
+tools/widl/widl -o include/atliface.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/atliface.idl
+tools/winebuild/winebuild -w --implib -o dlls/ucrtbase/libucrtbase.a -m32 --export dlls/ucrtbase/ucrtbase.spec \
+  dlls/ucrtbase/crt_gccmain.o dlls/ucrtbase/crt_main.o dlls/ucrtbase/crt_winmain.o \
+  dlls/ucrtbase/crt_wmain.o dlls/ucrtbase/crt_wwinmain.o dlls/ucrtbase/mathf.o \
+  dlls/ucrtbase/printf.o dlls/ucrtbase/sincos.o
+tools/winebuild/winebuild -w --implib -o dlls/kernel32/libkernel32.a -m32 --export dlls/kernel32/kernel32.spec
+tools/winebuild/winebuild -w --implib -o dlls/ntdll/libntdll.a -m32 --export dlls/ntdll/ntdll.spec
+tools/widl/widl -o include/wtypes.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/wtypes.idl
+tools/widl/widl -o include/oaidl.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ include/oaidl.idl
+tools/widl/widl -o include/objidl.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/objidl.idl
+tools/widl/widl -o include/unknwn.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/unknwn.idl
+tools/widl/widl -o include/oleidl.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/oleidl.idl
+tools/widl/widl -o include/objidlbase.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/objidlbase.idl
+tools/widl/widl -o include/urlmon.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/urlmon.idl
+tools/widl/widl -o include/servprov.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/servprov.idl
+tools/widl/widl -o include/msxml.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ include/msxml.idl
+tools/widl/widl -o include/propidl.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/propidl.idl
+tools/widl/widl -o include/mmdeviceapi.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/mmdeviceapi.idl
+tools/widl/widl -o include/propsys.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/propsys.idl
+tools/widl/widl -o include/ocidl.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ include/ocidl.idl
+tools/widl/widl -o include/shtypes.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/shtypes.idl
+tools/widl/widl -o include/structuredquerycondition.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/structuredquerycondition.idl
+tools/widl/widl -o include/audioclient.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/audioclient.idl
+tools/widl/widl -o include/mediaobj.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/mediaobj.idl
+tools/widl/widl -o include/shobjidl.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/shobjidl.idl
+tools/widl/widl -o include/docobj.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/docobj.idl
+tools/widl/widl -o include/comcat.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/comcat.idl
+tools/widl/widl -o include/objectarray.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/objectarray.idl
+tools/widl/widl -o include/shobjidl_core.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/shobjidl_core.idl
+gcc -m32 -c -o dlls/dsound/duplex.o dlls/dsound/duplex.c -Idlls/dsound -Iinclude -Iinclude/msvcrt -D_UCRT -D__WINESRC__ \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -fno-PIC \
+  -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/dsound/mixer.o dlls/dsound/mixer.c -Idlls/dsound -Iinclude -Iinclude/msvcrt -D_UCRT -D__WINESRC__ \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -fno-PIC \
+  -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/dsound/primary.o dlls/dsound/primary.c -Idlls/dsound -Iinclude -Iinclude/msvcrt -D_UCRT -D__WINESRC__ \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -fno-PIC \
+  -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/dsound/propset.o dlls/dsound/propset.c -Idlls/dsound -Iinclude -Iinclude/msvcrt -D_UCRT -D__WINESRC__ \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -fno-PIC \
+  -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/dsound/sound3d.o dlls/dsound/sound3d.c -Idlls/dsound -Iinclude -Iinclude/msvcrt -D_UCRT -D__WINESRC__ \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -fno-PIC \
+  -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -o tools/wrc/wrc tools/wrc/genres.o tools/wrc/newstruc.o tools/wrc/po.o tools/wrc/utils.o \
+  tools/wrc/wpp.o tools/wrc/wrc.o tools/wrc/parser.yy.o tools/wrc/parser.tab.o tools/wrc/ppl.yy.o \
+  tools/wrc/ppy.tab.o -s
+tools/widl/widl -o dlls/dsound/dsound_classes_r.res -m32 --nostdinc -Ldlls/\* -Idlls/dsound -Iinclude -Iinclude/msvcrt -D_UCRT \
+  -D__WINESRC__ dlls/dsound/dsound_classes.idl
+tools/widl/widl -o include/dxgi1_6.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/dxgi1_6.idl
+tools/widl/widl -o include/dxgi1_5.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/dxgi1_5.idl
+tools/widl/widl -o include/dxgi1_4.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/dxgi1_4.idl
+tools/widl/widl -o include/dxgi1_3.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/dxgi1_3.idl
+tools/widl/widl -o include/dxgi1_2.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/dxgi1_2.idl
+tools/widl/widl -o include/dxgi.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ include/dxgi.idl
+tools/widl/widl -o include/dxgitype.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/dxgitype.idl
+tools/widl/widl -o include/dxgicommon.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/dxgicommon.idl
+tools/widl/widl -o include/dxgiformat.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/dxgiformat.idl
+tools/widl/widl -o include/d3d10_1.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/d3d10_1.idl
+tools/widl/widl -o include/d3d10.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ include/d3d10.idl
+tools/widl/widl -o include/d3dcommon.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/d3dcommon.idl
+tools/widl/widl -o include/d3d10sdklayers.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/d3d10sdklayers.idl
+tools/widl/widl -o include/d3d10shader.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/d3d10shader.idl
+tools/widl/widl -o include/d3d10effect.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/d3d10effect.idl
+tools/widl/widl -o include/d3d11_4.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/d3d11_4.idl
+tools/widl/widl -o include/d3d11_3.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/d3d11_3.idl
+tools/widl/widl -o include/d3d11_2.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/d3d11_2.idl
+tools/widl/widl -o include/d3d11_1.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/d3d11_1.idl
+tools/widl/widl -o include/d3d11.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ include/d3d11.idl
+tools/widl/widl -o include/d3d11sdklayers.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/d3d11sdklayers.idl
+tools/widl/widl -o include/d3d12.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ include/d3d12.idl
+tools/widl/widl -o include/d3d12sdklayers.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/d3d12sdklayers.idl
+gcc -m32 -c -o libs/dxguid/dx8guid.o libs/dxguid/dx8guid.c -Ilibs/dxguid -Iinclude -Iinclude/msvcrt -D_MSVCR_VER=0 \
+  -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -fno-PIC -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o libs/dxguid/dx9guid.o libs/dxguid/dx9guid.c -Ilibs/dxguid -Iinclude -Iinclude/msvcrt -D_MSVCR_VER=0 \
+  -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -fno-PIC -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+tools/widl/widl -o include/strmif.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/strmif.idl
+tools/widl/widl -o include/d2d1_3.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/d2d1_3.idl
+tools/widl/widl -o include/d2d1_2.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/d2d1_2.idl
+tools/widl/widl -o include/d2d1_1.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/d2d1_1.idl
+tools/widl/widl -o include/d2d1.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ include/d2d1.idl
+tools/widl/widl -o include/dcommon.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/dcommon.idl
+tools/widl/widl -o include/d2d1effects.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/d2d1effects.idl
+tools/widl/widl -o include/d2d1effects_1.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/d2d1effects_1.idl
+tools/widl/widl -o include/d2d1effects_2.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/d2d1effects_2.idl
+tools/widl/widl -o include/d2d1effectauthor.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/d2d1effectauthor.idl
+tools/widl/widl -o include/ctxtcall.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/ctxtcall.idl
+tools/widl/widl -o include/exdisp.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/exdisp.idl
+tools/widl/widl -o include/shdeprecated.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/shdeprecated.idl
+tools/widl/widl -o include/hlink.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ include/hlink.idl
+tools/widl/widl -o include/shldisp.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/shldisp.idl
+tools/widl/widl -o include/activaut.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/activaut.idl
+tools/widl/widl -o include/activdbg.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/activdbg.idl
+tools/widl/widl -o include/activscp.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/activscp.idl
+tools/widl/widl -o include/dispex.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/dispex.idl
+tools/widl/widl -o include/mlang.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ include/mlang.idl
+tools/widl/widl -o include/mshtml.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/mshtml.idl
+tools/widl/widl -o include/dimm.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ include/dimm.idl
+tools/widl/widl -o include/mshtmhst.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/mshtmhst.idl
+tools/widl/widl -o include/docobjectservice.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/docobjectservice.idl
+tools/widl/widl -o include/richole.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/richole.idl
+tools/widl/widl -o include/downloadmgr.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/downloadmgr.idl
+tools/widl/widl -o include/optary.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/optary.idl
+tools/widl/widl -o include/indexsrv.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/indexsrv.idl
+tools/widl/widl -o include/htiface.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/htiface.idl
+tools/widl/widl -o include/htiframe.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/htiframe.idl
+tools/widl/widl -o include/urlhist.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/urlhist.idl
+tools/widl/widl -o include/objsafe.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/objsafe.idl
+tools/widl/widl -o include/perhist.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/perhist.idl
+tools/widl/widl -o include/netcon.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/netcon.idl
+tools/widl/widl -o include/netfw.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ include/netfw.idl
+tools/widl/widl -o include/icftypes.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/icftypes.idl
+tools/widl/widl -o include/natupnp.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/natupnp.idl
+tools/widl/widl -o include/msctf.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ include/msctf.idl
+tools/widl/widl -o include/textstor.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/textstor.idl
+tools/widl/widl -o include/ctfutb.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/ctfutb.idl
+tools/widl/widl -o include/sensevts.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/sensevts.idl
+tools/widl/widl -o include/ocmm.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ include/ocmm.idl
+tools/widl/widl -o include/commoncontrols.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/commoncontrols.idl
+tools/widl/widl -o include/tlogstg.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/tlogstg.idl
+tools/widl/widl -o include/msdasc.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/msdasc.idl
+tools/widl/widl -o include/oledb.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ include/oledb.idl
+tools/widl/widl -o include/netcfgx.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/netcfgx.idl
+tools/widl/widl -o include/shimgdata.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/shimgdata.idl
+tools/widl/widl -o include/comsvcs.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/comsvcs.idl
+tools/widl/widl -o include/directmanipulation.h -m32 --nostdinc -Ldlls/\* -Iinclude -Iinclude -D__WINESRC__ \
+  include/directmanipulation.idl
+gcc -m32 -c -o dlls/winecrt0/dll_canunload.o dlls/winecrt0/dll_canunload.c -Idlls/winecrt0 -Iinclude -Iinclude/msvcrt \
+  -D_MSVCR_VER=0 -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden \
+  -fno-stack-protector -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body \
+  -Wignored-qualifiers -Winit-self -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith \
+  -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits -Wunused-but-set-parameter -Wvla \
+  -Wwrite-strings -Wno-misleading-indentation -fno-PIC -fasynchronous-unwind-tables -D_WIN32 \
+  -fno-builtin -fshort-wchar -Wno-format -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/dll_register.o dlls/winecrt0/dll_register.c -Idlls/winecrt0 -Iinclude -Iinclude/msvcrt \
+  -D_MSVCR_VER=0 -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden \
+  -fno-stack-protector -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body \
+  -Wignored-qualifiers -Winit-self -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith \
+  -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits -Wunused-but-set-parameter -Wvla \
+  -Wwrite-strings -Wno-misleading-indentation -fno-PIC -fasynchronous-unwind-tables -D_WIN32 \
+  -fno-builtin -fshort-wchar -Wno-format -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/dll_version.o dlls/winecrt0/dll_version.c -Idlls/winecrt0 -Iinclude -Iinclude/msvcrt \
+  -D_MSVCR_VER=0 -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden \
+  -fno-stack-protector -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body \
+  -Wignored-qualifiers -Winit-self -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith \
+  -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits -Wunused-but-set-parameter -Wvla \
+  -Wwrite-strings -Wno-misleading-indentation -fno-PIC -fasynchronous-unwind-tables -D_WIN32 \
+  -fno-builtin -fshort-wchar -Wno-format -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/winecrt0/register.o dlls/winecrt0/register.c -Idlls/winecrt0 -Iinclude -Iinclude/msvcrt -D_MSVCR_VER=0 \
+  -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -fno-PIC -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/dsound/buffer.o dlls/dsound/buffer.c -Idlls/dsound -Iinclude -Iinclude/msvcrt -D_UCRT -D__WINESRC__ \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -fno-PIC \
+  -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/dsound/capture.o dlls/dsound/capture.c -Idlls/dsound -Iinclude -Iinclude/msvcrt -D_UCRT -D__WINESRC__ \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -fno-PIC \
+  -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/dsound/dsound.o dlls/dsound/dsound.c -Idlls/dsound -Iinclude -Iinclude/msvcrt -D_UCRT -D__WINESRC__ \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -fno-PIC \
+  -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/dsound/dsound_convert.o dlls/dsound/dsound_convert.c -Idlls/dsound -Iinclude -Iinclude/msvcrt -D_UCRT \
+  -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -fno-PIC -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o dlls/dsound/dsound_main.o dlls/dsound/dsound_main.c -Idlls/dsound -Iinclude -Iinclude/msvcrt -D_UCRT \
+  -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -fno-PIC -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+tools/wrc/wrc -u -o dlls/dsound/version.res --nostdinc -Idlls/dsound -Iinclude -Iinclude/msvcrt -D_UCRT -D__WINESRC__ \
+  dlls/dsound/version.rc
+gcc -m32 -c -o libs/dxguid/dx10guid.o libs/dxguid/dx10guid.c -Ilibs/dxguid -Iinclude -Iinclude/msvcrt -D_MSVCR_VER=0 \
+  -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -fno-PIC -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o libs/dxguid/dxguid.o libs/dxguid/dxguid.c -Ilibs/dxguid -Iinclude -Iinclude/msvcrt -D_MSVCR_VER=0 \
+  -D__WINESRC__ -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector \
+  -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self \
+  -Wlogical-op -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes \
+  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation \
+  -fno-PIC -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o libs/uuid/d2d.o libs/uuid/d2d.c -Ilibs/uuid -Iinclude -Iinclude/msvcrt -D_MSVCR_VER=0 -D__WINESRC__ \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -fno-PIC \
+  -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+gcc -m32 -c -o libs/uuid/uuid.o libs/uuid/uuid.c -Ilibs/uuid -Iinclude -Iinclude/msvcrt -D_MSVCR_VER=0 -D__WINESRC__ \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -fno-PIC \
+  -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0
+tools/winebuild/winebuild -w --staticlib -o dlls/winecrt0/libwinecrt0.a -m32 dlls/winecrt0/arm64ec.o \
+  dlls/winecrt0/crt_dllmain.o dlls/winecrt0/crt_fltused.o dlls/winecrt0/debug.o \
+  dlls/winecrt0/delay_load.o dlls/winecrt0/dll_canunload.o dlls/winecrt0/dll_main.o \
+  dlls/winecrt0/dll_register.o dlls/winecrt0/dll_version.o dlls/winecrt0/exception.o \
+  dlls/winecrt0/exe16_entry.o dlls/winecrt0/register.o dlls/winecrt0/setjmp.o dlls/winecrt0/stub.o \
+  dlls/winecrt0/unix_lib.o dlls/winecrt0/dll_entry.o dlls/winecrt0/dll_soinit.o \
+  dlls/winecrt0/exe_entry.o dlls/winecrt0/exe_main.o dlls/winecrt0/exe_wentry.o \
+  dlls/winecrt0/exe_wmain.o
+tools/winebuild/winebuild -w --staticlib -o libs/dxguid/libdxguid.a -m32 libs/dxguid/dx10guid.o libs/dxguid/dx8guid.o \
+  libs/dxguid/dx9guid.o libs/dxguid/dxguid.o
+tools/winebuild/winebuild -w --staticlib -o libs/uuid/libuuid.a -m32 libs/uuid/d2d.o libs/uuid/uuid.o
+tools/winegcc/winegcc -o dlls/dsound/dsound.dll.so --wine-objdir . -m32 -mno-cygwin -fno-PIC -Wl,-z,notext \
+  -fasynchronous-unwind-tables -shared dlls/dsound/dsound.spec dlls/dsound/buffer.o \
+  dlls/dsound/capture.o dlls/dsound/dsound.o dlls/dsound/dsound_convert.o dlls/dsound/dsound_main.o \
+  dlls/dsound/duplex.o dlls/dsound/mixer.o dlls/dsound/primary.o dlls/dsound/propset.o \
+  dlls/dsound/sound3d.o dlls/dsound/version.res dlls/dsound/dsound_classes_r.res \
+  libs/dxguid/libdxguid.a libs/uuid/libuuid.a dlls/winmm/libwinmm.a dlls/ole32/libole32.a \
+  dlls/advapi32/libadvapi32.a dlls/user32/libuser32.a dlls/winecrt0/libwinecrt0.a \
+  dlls/ucrtbase/libucrtbase.a dlls/kernel32/libkernel32.a dlls/ntdll/libntdll.a -s

@@ -1,0 +1,71 @@
+   363036  2026-11-10 09:56   opt/wine/lib/wine/i386-unix/dsound.dll.so
+    88852  2026-11-10 09:56   opt/wine/lib/wine/i386-unix/midimap.dll.so
+    83600  2026-11-10 09:56   opt/wine/lib/wine/i386-unix/wineoss.drv.so
+    67128  2026-11-10 09:56   opt/wine/lib/wine/i386-unix/wineoss.so
+     4608  2026-11-10 09:56   opt/wine/lib/wine/i386-windows/dsound.dll
+     2048  2026-11-10 09:56   opt/wine/lib/wine/i386-windows/midimap.dll
+     1536  2026-11-10 09:56   opt/wine/lib/wine/i386-windows/wineoss.drv
+        0  2026-11-08 19:26   home/username/.wine/drive_c/webgl/
+   250089  1980-01-01 00:00   home/username/.wine/drive_c/webgl/d3d8.dll
+   330154  1980-01-01 00:00   home/username/.wine/drive_c/webgl/d3d9.dll
+   868652  1980-01-01 00:00   home/username/.wine/drive_c/webgl/d3dx9_36.dll
+   867027  1980-01-01 00:00   home/username/.wine/drive_c/webgl/d3dx9_43.dll
+   393035  1980-01-01 00:00   home/username/.wine/drive_c/webgl/d3dxof.dll
+   855365  1980-01-01 00:00   home/username/.wine/drive_c/webgl/ddraw.dll
+   483035  1980-01-01 00:00   home/username/.wine/drive_c/webgl/dxgi.dll
+  3995571  1980-01-01 00:00   home/username/.wine/drive_c/webgl/wined3d.dll
+     4608  2026-11-14 13:29   home/username/.wine/drive_c/windows/system32/dsound.dll
+     1032  2026-11-14 13:29   home/username/.wine/drive_c/windows/system32/dsound.vxd
+     2048  2026-11-14 13:29   home/username/.wine/drive_c/windows/system32/midimap.dll
+     1536  2026-11-14 13:29   home/username/.wine/drive_c/windows/system32/wineoss.drv
+total 356
+-rwxr-xr-x 1 runner runner 363036 Nov 10 09:56 dsound.dll.so
+< /home/james/boxedwine-wine11-fs40-web/wine-git/dlls/dsound/capture.c: DirectSoundCaptureDevice.lock
+< /home/james/boxedwine-wine11-fs40-web/wine-git/dlls/dsound/dsound.c: DirectSoundDevice.mixlock
+< /home/james/boxedwine-wine11-fs40-web/wine-git/dlls/dsound/dsound_main.c: DSOUND_renderers_lock
+< GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+> GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+> dlls/dsound/capture.c: DirectSoundCaptureDevice.lock
+> dlls/dsound/dsound.c: DirectSoundDevice.mixlock
+> dlls/dsound/dsound_main.c: DSOUND_renderers_lock
+cmp: EOF on out/dsound-base.dll.so after byte 358940
+123933
+5fbfa5ea80234d9788787b3422d4a406c66f3b4919bef26583017e8c65061697  /tmp/sec
+78ab75a12759d251c617a191b1eea4ed003e036156783eaf1c9d65a835e6e026  /tmp/sec
+b57c418f827d04135440d2e223cbf0b6e5e56d57eac3d224f0a439e39d3ddea4  /tmp/sec
+5f85a16f5e3298996d29afbec65fd9262e5537eeea43bccabd828c260242c5d3  /tmp/sec
+5b06c80fcbdac9a9880f056b53221f12aff57641de2af13a2599cd8b735a35f4  /tmp/sec
+c653f694352b7ae4e82858f77a0c3f422c11ec3a2b4138de2ab388f0ea69e3c7  /tmp/sec
+/tmp/i/dsound.dll.so: ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, BuildID[sha1]=85eb50bbe36922f2011f51e34257b1bdb1f3b3d6, stripped
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 9 program headers, starting at offset 52
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x000000 0x00000000 0x00000000 0x06cd0 0x06cd0 R   0x1000
+  LOAD           0x007000 0x00007000 0x00007000 0x2b318 0x2b318 R E 0x1000
+  LOAD           0x033000 0x00033000 0x00033000 0x22ee8 0x22ee8 R   0x1000
+  LOAD           0x056ee4 0x00056ee4 0x00056ee4 0x0161c 0x0162c RW  0x1000
+  DYNAMIC        0x056eec 0x00056eec 0x00056eec 0x000f8 0x000f8 RW  0x4
+  NOTE           0x000154 0x00000154 0x00000154 0x00024 0x00024 R   0x4
+  GNU_EH_FRAME   0x051624 0x00051624 0x00051624 0x00994 0x00994 R   0x4
+  GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RW  0x10
+  GNU_RELRO      0x056ee4 0x00056ee4 0x00056ee4 0x0011c 0x0011c R   0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .note.gnu.build-id .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rel.dyn .rel.plt 
+   01     .init .plt .plt.got .text .fini 
+   02     .rodata .eh_frame_hdr .eh_frame 
+   03     .init_array .fini_array .dynamic .got .got.plt .data .bss 
+   04     .dynamic 
+   05     .note.gnu.build-id 
+   06     .eh_frame_hdr 
+   07     
+   08     .init_array .fini_array .dynamic .got 
+
+String dump of section '.comment':
+  [     0]  GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+

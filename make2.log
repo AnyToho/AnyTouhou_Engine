@@ -1,0 +1,8 @@
+tools/winegcc/winegcc -o dlls/dsound/dsound.dll.so --wine-objdir . -m32 -mno-cygwin -fno-PIC -Wl,-z,notext \
+  -fasynchronous-unwind-tables -shared dlls/dsound/dsound.spec dlls/dsound/buffer.o \
+  dlls/dsound/capture.o dlls/dsound/dsound.o dlls/dsound/dsound_convert.o dlls/dsound/dsound_main.o \
+  dlls/dsound/duplex.o dlls/dsound/mixer.o dlls/dsound/primary.o dlls/dsound/propset.o \
+  dlls/dsound/sound3d.o dlls/dsound/version.res dlls/dsound/dsound_classes_r.res \
+  libs/dxguid/libdxguid.a libs/uuid/libuuid.a dlls/winmm/libwinmm.a dlls/ole32/libole32.a \
+  dlls/advapi32/libadvapi32.a dlls/user32/libuser32.a dlls/winecrt0/libwinecrt0.a \
+  dlls/ucrtbase/libucrtbase.a dlls/kernel32/libkernel32.a dlls/ntdll/libntdll.a -s

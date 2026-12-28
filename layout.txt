@@ -1,0 +1,67 @@
+
+File: dsound-base.dll.so
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 9 program headers, starting at offset 52
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x000000 0x00000000 0x00000000 0x06cd0 0x06cd0 R   0x1000
+  LOAD           0x007000 0x00007000 0x00007000 0x2b318 0x2b318 R E 0x1000
+  LOAD           0x033000 0x00033000 0x00033000 0x22e68 0x22e68 R   0x1000
+  LOAD           0x055ee4 0x00056ee4 0x00056ee4 0x0161c 0x0162c RW  0x1000
+  DYNAMIC        0x055eec 0x00056eec 0x00056eec 0x000f8 0x000f8 RW  0x4
+  NOTE           0x000154 0x00000154 0x00000154 0x00024 0x00024 R   0x4
+  GNU_EH_FRAME   0x0515a4 0x000515a4 0x000515a4 0x00994 0x00994 R   0x4
+  GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RW  0x10
+  GNU_RELRO      0x055ee4 0x00056ee4 0x00056ee4 0x0011c 0x0011c R   0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .note.gnu.build-id .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rel.dyn .rel.plt 
+   01     .init .plt .plt.got .text .fini 
+   02     .rodata .eh_frame_hdr .eh_frame 
+   03     .init_array .fini_array .dynamic .got .got.plt .data .bss 
+   04     .dynamic 
+   05     .note.gnu.build-id 
+   06     .eh_frame_hdr 
+   07     
+   08     .init_array .fini_array .dynamic .got 
+
+File: dsound.dll.so
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 9 program headers, starting at offset 52
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x000000 0x00000000 0x00000000 0x06d68 0x06d68 R   0x1000
+  LOAD           0x007000 0x00007000 0x00007000 0x2bebc 0x2bebc R E 0x1000
+  LOAD           0x033000 0x00033000 0x00033000 0x22c30 0x22c30 R   0x1000
+  LOAD           0x055ee4 0x00056ee4 0x00056ee4 0x0161c 0x01630 RW  0x1000
+  DYNAMIC        0x055eec 0x00056eec 0x00056eec 0x000f8 0x000f8 RW  0x4
+  NOTE           0x000154 0x00000154 0x00000154 0x00024 0x00024 R   0x4
+  GNU_EH_FRAME   0x0515a4 0x000515a4 0x000515a4 0x00944 0x00944 R   0x4
+  GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RW  0x10
+  GNU_RELRO      0x055ee4 0x00056ee4 0x00056ee4 0x0011c 0x0011c R   0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .note.gnu.build-id .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rel.dyn .rel.plt 
+   01     .init .plt .plt.got .text .fini 
+   02     .rodata .eh_frame_hdr .eh_frame 
+   03     .init_array .fini_array .dynamic .got .got.plt .data .bss 
+   04     .dynamic 
+   05     .note.gnu.build-id 
+   06     .eh_frame_hdr 
+   07     
+   08     .init_array .fini_array .dynamic .got 
+         w _ITM_deregisterTMCloneTable
+         w _ITM_registerTMCloneTable
+         w __cxa_finalize@GLIBC_2.1.3
+         w __gmon_start__
+00057024 D __wine_spec_nt_header
+00058514 B _end
+         U dladdr1@GLIBC_2.34

@@ -1,0 +1,7 @@
+gcc -m32 -c -o dlls/dsound/mixer.o dlls/dsound/mixer.c -Idlls/dsound -Iinclude -Iinclude/msvcrt -D_UCRT -D__WINESRC__ \
+  -Wall -pipe -fcf-protection=none -fvisibility=hidden -fno-stack-protector -fno-strict-aliasing \
+  -Wdeclaration-after-statement -Wempty-body -Wignored-qualifiers -Winit-self -Wlogical-op \
+  -Wno-packed-not-aligned -Wpointer-arith -Wshift-overflow=2 -Wstrict-prototypes -Wtype-limits \
+  -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wno-misleading-indentation -fno-PIC \
+  -fasynchronous-unwind-tables -D_WIN32 -fno-builtin -fshort-wchar -Wno-format \
+  -fno-omit-frame-pointer -DNDEBUG -O2 -msse2 -march=pentium4 -mfpmath=sse -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_78 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_78 -fno-asynchronous-unwind-tables
