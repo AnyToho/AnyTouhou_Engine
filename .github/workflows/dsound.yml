@@ -37,7 +37,8 @@ jobs:
           make -j4 dlls/dsound/dsound.dll.so > /tmp/make.log 2>&1 || { grep -n "rror\|No rule" /tmp/make.log | head; tail -20 /tmp/make.log; exit 1; }
           cp dlls/dsound/dsound.dll.so ../out/dsound-base.dll.so
           git apply --whitespace=nowarn ../anytouhou/patches-wine/0001-dsound-silence-and-native-mixing.patch
-          touch dlls/dsound/Makefile.in; make Makefile > /tmp/mm.log 2>&1 || tools/makedep; rm -f dlls/dsound/mixer.o; make -j4 dlls/dsound/dsound.dll.so 2>&1 | tee /tmp/make2.log | grep -i "warn\|error" || true
+          # mixer.c without unwind tables, which i386 Wine does not use: with them the file would need one memory page more than the original
+          make dlls/dsound/mixer.o CFLAGS="$CFLAGS -fno-asynchronous-unwind-tables" > /tmp/mm.log 2>&1; make -j4 dlls/dsound/dsound.dll.so 2>&1 | tee /tmp/make2.log | grep -i "warn\|error" || true
           cp dlls/dsound/dsound.dll.so ../out/dsound.dll.so; cd ../out; readelf -lW dsound-base.dll.so dsound.dll.so > layout.txt; nm -D dsound.dll.so >> layout.txt; sha256sum *.so; ls -l
       - name: Compare with the file in the Wine image the site uses
         run: |
