@@ -19,6 +19,9 @@ async def main():
         await pg.click('#stop')
         try:
             await pg.wait_for_function("!document.getElementById('track-save').hidden", timeout=300000)
+            print('before reload:', await pg.evaluate("document.getElementById('track-save').textContent"))
+            await pg.click('#stop'); await pg.wait_for_timeout(6000); await pg.wait_for_function("document.getElementById('track-save') && !document.getElementById('track-save').hidden", timeout=60000)
+            print('after reload:', await pg.evaluate("document.getElementById('track-save').textContent"))
             async with pg.expect_download(timeout=60000) as d: await pg.click('#track-save')
             await (await d.value).save_as(OUT + '.zip'); print('file saved')
         except Exception as e: print('no file', str(e)[:300])
