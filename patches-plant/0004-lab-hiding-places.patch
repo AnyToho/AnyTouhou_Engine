@@ -1,0 +1,146 @@
+diff --git a/include/anytouhoutrack.h b/include/anytouhoutrack.h
+--- a/include/anytouhoutrack.h
++++ b/include/anytouhoutrack.h
+@@ -11,6 +11,10 @@
+ #ifndef ANYTOUHOU_TRACK_H
+ #define ANYTOUHOU_TRACK_H
+ 
++#ifdef __EMSCRIPTEN__
++extern "C" void at_plant(int site); // lab only: places where the bug test hides delays
++#define ATP(site) at_plant(site)
++#endif
+ #ifdef ANYTOUHOU_TRACK
+ 
+ class CPU;
+diff --git a/platform/sdl/knativeinputSDL.cpp b/platform/sdl/knativeinputSDL.cpp
+--- a/platform/sdl/knativeinputSDL.cpp
++++ b/platform/sdl/knativeinputSDL.cpp
+@@ -935,7 +935,7 @@
+     return false;
+ }
+ 
+-bool KNativeInputSDL::processEvents() {
++bool KNativeInputSDL::processEvents() { ATP(3);
+     sdlStatusBarTick();
+     updateRelativeMouseMode();
+     SDL_Event e = {};
+diff --git a/source/kernel/kscheduler.cpp b/source/kernel/kscheduler.cpp
+--- a/source/kernel/kscheduler.cpp
++++ b/source/kernel/kscheduler.cpp
+@@ -251,7 +251,7 @@
+ }
+ 
+ void runTimers() {
+-    AT_ZONE(AT_TIMERS);
++    AT_ZONE(AT_TIMERS); ATP(1);
+     U32 millies = KSystem::getMilliesSinceStart();
+     timers.for_each([millies] (KListNode<KTimerCallback*>* node) {
+         KTimerCallback* timer = node->data;
+@@ -268,7 +268,7 @@
+ U64 elapsedTimeMIPS;
+ U64 elapsedInstructionsMIPS;
+ 
+-bool runSlice() {    
++bool runSlice() {     ATP(4);
+     runTimers();
+ 
+     if (scheduledThreads.isEmpty())
+diff --git a/source/kernel/syscall.cpp b/source/kernel/syscall.cpp
+--- a/source/kernel/syscall.cpp
++++ b/source/kernel/syscall.cpp
+@@ -115,14 +115,14 @@
+     return result;
+ }
+ 
+-static U32 syscall_read(CPU* cpu, U32 eipCount) {
++static U32 syscall_read(CPU* cpu, U32 eipCount) { ATP(7);
+     SYS_LOG1(SYSCALL_READ, cpu, "read: fd=%d buf=0x%X len=%d", ARG1, ARG2, ARG3);
+     U32 result = cpu->thread->process->read(cpu->thread, (FD)ARG1, ARG2, ARG3);
+     SYS_LOG(SYSCALL_READ, cpu, " result=%d(0x%X)\n", result, result);
+     return result;
+ }
+ 
+-static U32 syscall_write(CPU* cpu, U32 eipCount) {
++static U32 syscall_write(CPU* cpu, U32 eipCount) { ATP(8);
+     SYS_LOG1(SYSCALL_WRITE, cpu, "write: fd=%d buf=0x%X len=%d", ARG1, ARG2, ARG3);
+     U32 result = cpu->thread->process->write(cpu->thread, (FD)ARG1, ARG2, ARG3);
+     SYS_LOG(SYSCALL_WRITE, cpu, " result=%d(0x%X)\n", result, result);
+@@ -1197,7 +1197,7 @@
+     return result;
+ }
+ 
+-static U32 syscall_sched_yield(CPU* cpu, U32 eipCount) {
++static U32 syscall_sched_yield(CPU* cpu, U32 eipCount) { ATP(11);
+ #ifndef BOXEDWINE_MULTI_THREADED
+     cpu->yield = true;
+ #endif
+@@ -1796,7 +1796,7 @@
+     return result;
+ }
+ 
+-static U32 syscall_epoll_wait(CPU* cpu, U32 eipCount) {
++static U32 syscall_epoll_wait(CPU* cpu, U32 eipCount) { ATP(9);
+     SYS_LOG1(SYSCALL_PROCESS|SYSCALL_THREAD, cpu, "epoll_wait: epfd=%d events=%X maxevents=%d timeout=%d", ARG1, ARG2, ARG3, ARG4);
+     U32 result = cpu->thread->process->epollwait(cpu->thread, ARG1, ARG2, ARG3, ARG4);
+     SYS_LOG(SYSCALL_PROCESS|SYSCALL_THREAD, cpu, " result=%d(0x%X)\n", result, result);
+@@ -1818,7 +1818,7 @@
+     return result;
+ }
+ 
+-static U32 syscall_clock_gettime64(CPU* cpu, U32 eipCount) {
++static U32 syscall_clock_gettime64(CPU* cpu, U32 eipCount) { ATP(10);
+     SYS_LOG1(SYSCALL_SYSTEM, cpu, "clock_gettime64: clock_id=%d tp=%X", ARG1, ARG2);
+     U32 result = KSystem::clock_gettime64(cpu->thread, ARG1, ARG2);
+     SYS_LOG(SYSCALL_SYSTEM, cpu, " result=%d(0x%X)\n", result, result);
+diff --git a/source/sdl/emscripten/mainloop.cpp b/source/sdl/emscripten/mainloop.cpp
+--- a/source/sdl/emscripten/mainloop.cpp
++++ b/source/sdl/emscripten/mainloop.cpp
+@@ -166,7 +166,7 @@
+ }
+ 
+ void mainloop() {
+-    AT_ZONE(AT_MAINLOOP);
++    AT_ZONE(AT_MAINLOOP); ATP(5);
+     U64 startTime = KSystem::getMicroCounter();
+     checkBrowserSocketEvents();
+     bool idle = false;
+diff --git a/source/util/anytouhoutrack.cpp b/source/util/anytouhoutrack.cpp
+--- a/source/util/anytouhoutrack.cpp
++++ b/source/util/anytouhoutrack.cpp
+@@ -10,6 +10,8 @@
+ #include "../emulation/cpu/decoder.h"
+ #include <emscripten/emscripten.h>
+ #include <emscripten/heap.h>
++#include <emscripten/em_js.h>
++EM_JS(void, at_plant, (int site), { if (Module.plant) Module.plant(site); });
+ #include <algorithm>
+ #include <map>
+ #include <string>
+@@ -73,6 +75,7 @@
+     atCnt[AT_C_READS]++;
+ }
+ U32 atSwitch(U32 zone) {
++    ATP(23);
+     U32 previous = at.cur;
+     settle(costSwitch);
+     at.cur = zone;
+@@ -363,6 +366,7 @@
+     }
+     U32 previous = atSwitch(AT_TRACKER);
+     atCnt[AT_TRACKER]++;
++    ATP(22);
+     double t = at.last, ms = t - at.frameStart;
+     bool newCode = atCnt[AT_TRANSLATE] > 5;
+     U32 ran = collect();
+diff --git a/source/x11/xserver.cpp b/source/x11/xserver.cpp
+--- a/source/x11/xserver.cpp
++++ b/source/x11/xserver.cpp
+@@ -552,7 +552,7 @@
+ 	isDisplayDirty = true;
+ }
+ 
+-void XServer::draw(bool drawNow) {
++void XServer::draw(bool drawNow) { ATP(2);
+ 	static U32 lastDraw;
+ 
+ 	if (!isDisplayDirty || !root) {

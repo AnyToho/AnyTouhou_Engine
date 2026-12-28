@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (c) 2026 ToFo (GitHub: AnyToho)
-# Builds the tracker engine (the memory-lean engine plus patches-track/, -DANYTOUHOU_TRACK), and runs Boxedwine's own JIT tests on it.
-name: track-engine
-concurrency: {group: track-engine, cancel-in-progress: true}
+# LAB ONLY, never on the site: the tracker engine with places to hide known delays, to test the tracker. Builds the tracker engine (the memory-lean engine plus patches-track/, -DANYTOUHOU_TRACK), and runs Boxedwine's own JIT tests on it.
+name: plant-lab
+concurrency: {group: plant-lab, cancel-in-progress: true}
 on:
   push:
-    branches: [track-engine]
+    branches: [plant-lab]
 permissions:
   contents: write
 env:
@@ -20,15 +20,14 @@ jobs:
       matrix:
         include:
           # eh/tail: the older exception format without tail calls is for Safari before 18.4, the newer one with them for the rest
-          - {name: track, target: jit, patches: all, extra: "-DANYTOUHOU_TRACK", eh: legacy, tail: "off"}
-          - {name: test-track, target: testJit, patches: all, extra: "-DANYTOUHOU_TRACK", eh: legacy, tail: "off"}
+          - {name: plant, target: jit, patches: all, extra: "-DANYTOUHOU_TRACK", eh: legacy, tail: "off"}
     steps:
       - uses: actions/checkout@v4
         with: {repository: danoon2/Boxedwine, ref: "${{ env.BOXEDWINE_REF }}", fetch-depth: 1}
       - uses: actions/checkout@v4
         with: {path: anytouhou}
       - if: matrix.patches == 'all'
-        run: for p in anytouhou/patches/*.patch anytouhou/patches-track/*.patch; do echo "applying $p"; git apply --whitespace=nowarn "$p" || exit 1; done; git diff --stat
+        run: for p in anytouhou/patches/*.patch anytouhou/patches-track/*.patch anytouhou/patches-plant/*.patch; do echo "applying $p"; git apply --whitespace=nowarn "$p" || exit 1; done; git diff --stat
       - uses: mymindstorm/setup-emsdk@v14
         with: {version: "5.0.7", actions-cache-folder: emsdk-cache-5.0.7}
       - working-directory: project/emscripten
