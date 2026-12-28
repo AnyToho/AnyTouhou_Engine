@@ -2,7 +2,7 @@ diff --git a/include/anytouhoutrack.h b/include/anytouhoutrack.h
 new file mode 100644
 --- /dev/null
 +++ b/include/anytouhoutrack.h
-@@ -0,0 +1,139 @@
+@@ -0,0 +1,138 @@
 +/*
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + * Copyright (c) 2026 ToFo (GitHub: AnyToho)
@@ -59,7 +59,7 @@ new file mode 100644
 +    AT_MAX = 8192,
 +};
 +
-+struct AtSlot { U32 eip; void* memory; U32 block; };
++struct AtSlot { U32 eip; void* memory; U32 block; U32 count; }; // count: runs in this picture
 +
 +struct AtState {
 +    U32 level;          // 0 off, 1 only the length of every picture, 2 everything
@@ -72,8 +72,7 @@ new file mode 100644
 +    U32 lastBlock;
 +    U16* ring;
 +    AtSlot* slots;
-+    U32* counts;        // runs in this picture
-+    U32* touched;       // the pieces that ran in this picture
++    U32* touched;       // the slots that ran in this picture
 +    U32 touchedCount;
 +    double last;
 +    double frameStart;
@@ -87,6 +86,7 @@ new file mode 100644
 +void atLeave(U32 previous);
 +U32 atThreadZone(KThread* thread);
 +U32 atResolve(CPU* cpu, DecodedOp* op, U32 tableIndex, U32 eip, bool interpreted);
++void atCountInterpreted(U32 block);
 +void atSampleStart(U32 block);
 +void atSampleEnd();
 +void atForgetSlot(U32 tableIndex);
@@ -108,7 +108,6 @@ new file mode 100644
 +static inline void atCount(U32 zone, U32 n = 1) { if (at.level == 2) at.cnt[zone] += n; }
 +
 +static inline void atRecordBlock(U32 block) {
-+    if (!at.counts[block]++) at.touched[at.touchedCount++] = block;
 +    U16* ring = at.ring;
 +    if (block >= 0xE000) ring[at.ringPos++ & AT_RING_MASK] = (U16)(0xE000 | (block >> 16));
 +    ring[at.ringPos++ & AT_RING_MASK] = (U16)block;
@@ -119,13 +118,13 @@ new file mode 100644
 +// Before one compiled block is called.
 +static inline void atBlock(CPU* cpu, DecodedOp* op, U32 tableIndex, U32 eip, void* memory) {
 +    if (at.level != 2) return;
-+    U32 block;
-+    if (tableIndex < at.slotCount && at.slots[tableIndex].eip == eip && at.slots[tableIndex].memory == memory) {
-+        block = at.slots[tableIndex].block;
-+    } else {
-+        block = atResolve(cpu, op, tableIndex, eip, false);
++    AtSlot* slot = at.slots + tableIndex;
++    if (tableIndex >= at.slotCount || slot->eip != eip || slot->memory != memory) {
++        atResolve(cpu, op, tableIndex, eip, false);
++        slot = at.slots + tableIndex;
 +    }
-+    atRecordBlock(block);
++    if (!slot->count++) at.touched[at.touchedCount++] = tableIndex; // everything a run needs is in one cache line
++    atRecordBlock(slot->block);
 +}
 +static inline void atBlockDone() { if (at.sampleBlock) atSampleEnd(); }
 +
@@ -175,21 +174,23 @@ diff --git a/source/emulation/cpu/normal/normalCPU.cpp b/source/emulation/cpu/no
                  op = decodeBlock(this, startIp, this->isBig(), opCount, eipLen);
                  if (!op) {
                      return nullptr;
-@@ -557,6 +558,13 @@
+@@ -557,6 +558,15 @@
          startNewJIT(this, getEipAddress(), nextOp);
      }
  #endif
 +#ifdef ANYTOUHOU_TRACK
 +    bool atInterpreted = at.level == 2 && nextOp->pfn != thread->process->startJITOp;
 +    if (atInterpreted) {
-+        atRecordBlock(atResolve(this, nextOp, 0, getEipAddress(), true));
++        U32 atPiece = atResolve(this, nextOp, 0, getEipAddress(), true);
++        atCountInterpreted(atPiece);
++        atRecordBlock(atPiece);
 +        AT_COUNT(AT_C_INTERP);
 +    }
 +#endif
      if (nextOp->runCount <= JIT_RUN_COUNT) {
          firstOp(this, nextOp);
      } else {
-@@ -565,6 +573,7 @@
+@@ -565,6 +575,7 @@
  #endif
          nextOp->pfn(this, nextOp);
      }
@@ -449,7 +450,7 @@ diff --git a/source/util/anytouhoutrack.cpp b/source/util/anytouhoutrack.cpp
 new file mode 100644
 --- /dev/null
 +++ b/source/util/anytouhoutrack.cpp
-@@ -0,0 +1,509 @@
+@@ -0,0 +1,521 @@
 +/*
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + * Copyright (c) 2026 ToFo (GitHub: AnyToho)
@@ -482,7 +483,7 @@ new file mode 100644
 +enum : U32 { CAPTURE_REGULAR = 1, CAPTURE_SLOW = 2, CAPTURE_FREEZE = 3, CAPTURE_NEWCODE = 4 };
 +
 +static std::vector<Block> blocks;
-+static std::vector<U32> counts, touched, totals, secondSeen, sampleN;
++static std::vector<U32> counts, countTouched, touched, totals, secondSeen, sampleN;
 +static std::vector<double> sampleT;
 +static std::vector<Module> modules;
 +static std::vector<Instance> instances;
@@ -565,7 +566,17 @@ new file mode 100644
 +    atCnt[AT_C_SAMPLES]++;
 +    sampleStartAcc = atAcc[at.cur]; gapZone = at.cur; gapNext = true; at.sampleLeft = 1;
 +}
-+void atForgetSlot(U32 tableIndex) { if (tableIndex < at.slotCount) at.slots[tableIndex].eip = 0; }
++static void addRuns(U32 block, U32 n) {
++    if (!counts[block]) countTouched.push_back(block);
++    counts[block] += n;
++}
++void atCountInterpreted(U32 block) { addRuns(block, 1); }
++static void emptySlot(AtSlot& s) { if (s.count) { addRuns(s.block, s.count); s.count = 0; } }
++static U32 collect();
++void atForgetSlot(U32 tableIndex) {
++    if (at.touchedCount > (1u << 18)) collect(); // a very long picture with much code thrown away: keep the list short
++    if (tableIndex < at.slotCount) { emptySlot(at.slots[tableIndex]); at.slots[tableIndex].eip = 0; }
++}
 +
 +U32 atThreadZone(KThread* thread) {
 +    if (at.level != 2) return AT_THREAD;
@@ -719,15 +730,15 @@ new file mode 100644
 +            group = std::prev(next)->second;
 +        } else group = newGroup(key, block);
 +        blocks.push_back({eip, (U32)thread->process->id, instance, group, (U16)std::min<U32>(ops, 65535), (U8)call, (U8)interpreted});
-+        counts.push_back(0); touched.push_back(0); totals.push_back(0); secondSeen.push_back(0); sampleN.push_back(0); sampleT.push_back(0);
-+        at.counts = counts.data(); at.touched = touched.data();
++        counts.push_back(0); totals.push_back(0); secondSeen.push_back(0); sampleN.push_back(0); sampleT.push_back(0);
 +    }
 +    if (!interpreted) {
 +        if (tableIndex >= at.slotCount) {
-+            slots.resize(tableIndex + 8192, AtSlot{0, nullptr, 0});
++            slots.resize(tableIndex + 8192, AtSlot{0, nullptr, 0, 0});
 +            at.slots = slots.data(); at.slotCount = (U32)slots.size();
 +        }
-+        slots[tableIndex] = {eip, thread->memory, block};
++        emptySlot(slots[tableIndex]);
++        slots[tableIndex] = {eip, thread->memory, block, 0};
 +    }
 +    return block;
 +}
@@ -786,11 +797,13 @@ new file mode 100644
 +}
 +static U32 collect() { // moves this picture's runs into the totals of the pieces and functions
 +    U32 ran = 0;
++    auto add = [&](U32 i, U32 d) { totals[i] += d; groupSum[blocks[i].group] += d; ran += d; };
 +    for (U32 k = 0; k < at.touchedCount; k++) {
-+        U32 i = touched[k], d = counts[i];
-+        counts[i] = 0; totals[i] += d; groupSum[blocks[i].group] += d; ran += d;
++        AtSlot& s = at.slots[touched[k]];
++        if (s.count) { add(s.block, s.count); s.count = 0; }
 +    }
-+    at.touchedCount = 0;
++    for (U32 i : countTouched) { add(i, counts[i]); counts[i] = 0; }
++    at.touchedCount = 0; countTouched.clear();
 +    return ran;
 +}
 +void atFrameEnd() {
@@ -864,15 +877,15 @@ new file mode 100644
 +    a = clockNow();
 +    for (int i = 0; i < 20000; i++) { AtZone z(AT_SCHEDULER); }
 +    costSwitch = (clockNow() - a) / 40000;
-+    slots.assign(65536, AtSlot{0x1000, nullptr, 0}); at.slots = slots.data(); at.slotCount = 65536;
-+    std::vector<U32> fake(4096), fakeTouched(4096); at.counts = fake.data(); at.touched = fakeTouched.data(); at.touchedCount = 0;
++    slots.assign(65536, AtSlot{0x1000, nullptr, 0, 0}); at.slots = slots.data(); at.slotCount = 65536;
++    touched.resize(1u << 19); at.touched = touched.data(); at.touchedCount = 0;
 +    for (U32 i = 0; i < 65536; i++) slots[i].block = i & 4095;
 +    at.sampleLeft = 0x7FFFFFFF;
 +    a = clockNow();
 +    for (U32 i = 0; i < 2000000; i++) { atBlock(nullptr, nullptr, (i * 37) & 4095, 0x1000, nullptr); atBlockDone(); }
 +    costBlock = (clockNow() - a) / 2000000;
-+    slots.assign(65536, AtSlot{0, nullptr, 0}); at.slots = slots.data();
-+    counts.reserve(65536); touched.reserve(65536); at.counts = counts.data(); at.touched = touched.data(); at.touchedCount = 0;
++    slots.assign(65536, AtSlot{0, nullptr, 0, 0}); at.slots = slots.data();
++    counts.reserve(65536); countTouched.reserve(65536); at.touchedCount = 0;
 +    gapNext = false;
 +    clearNumbers();
 +    at.level = level; at.cur = at.outside = AT_OUT_START; at.lastBlock = 0;
