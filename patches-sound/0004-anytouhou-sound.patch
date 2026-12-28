@@ -1,6 +1,6 @@
 diff --git a/include/anytouhousound.h b/include/anytouhousound.h
 new file mode 100644
-index 00000000..54009fa5
+index 00000000..db057239
 --- /dev/null
 +++ b/include/anytouhousound.h
 @@ -0,0 +1,224 @@
@@ -8,7 +8,7 @@ index 00000000..54009fa5
 +// Copyright (c) 2026 ToFo (GitHub: AnyToho)
 +//
 +// AnyTouhou's sound helper: mixes one part of one DirectSound buffer with native code. Wine's dsound.dll (with
-+// AnyTouhou's changes) asks for it with cpuid and calls it with int 0x99. The arithmetic is that of Wine's
++// AnyTouhou's changes) asks for it with cpuid and calls it with int 0x99 (the call number follows as 4 bytes, as for the OpenGL calls). The arithmetic is that of Wine's
 +// dlls/dsound/mixer.c, operation by operation and in the same order, so the samples are identical bit for bit.
 +// This header has no dependency on the emulator, so that tests can compile it as it is.
 +#ifndef __ANYTOUHOUSOUND_H__
@@ -228,50 +228,6 @@ index 00000000..54009fa5
 +}
 +
 +#endif
-diff --git a/source/emulation/cpu/common/common_other.cpp b/source/emulation/cpu/common/common_other.cpp
-index c80a90d6..457c7e8e 100644
---- a/source/emulation/cpu/common/common_other.cpp
-+++ b/source/emulation/cpu/common/common_other.cpp
-@@ -17,6 +17,7 @@
-  */
- 
- #include "boxedwine.h"
-+#include "anytouhousound.h"
- 
- U32 common_bound16(CPU* cpu, U32 reg, U32 address){
- 	S16 value = cpu->reg[reg].u16;
-@@ -36,8 +37,31 @@ U32 common_bound32(CPU* cpu, U32 reg, U32 address){
-         return 1;
-     }
- }
-+// AnyTouhou, 2026-12-28: native mixing for Wine's dsound.dll, see anytouhousound.h.
-+static bool anytouhouSoundCall(CPU* cpu, U32 index) {
-+    struct GuestMemory {
-+        KMemory* memory;
-+        void read(void* p, U32 address, U32 len) { memory->memcpy(p, address, len); }
-+        void write(U32 address, const void* p, U32 len) { memory->memcpy(address, p, len); }
-+    };
-+    static thread_local std::unique_ptr<AnyTouhouSound::Mixer> mixer;
-+
-+    if (index != AnyTouhouSound::CALL_MIX && index != AnyTouhouSound::CALL_NORM16) return false;
-+    if (!mixer) mixer = std::make_unique<AnyTouhouSound::Mixer>();
-+    GuestMemory memory = {cpu->memory};
-+    if (index == AnyTouhouSound::CALL_MIX) {
-+        AnyTouhouSound::MixArgs args;
-+        memory.read(&args, EAX, sizeof(args));
-+        EAX = mixer->run(memory, args, cpu->thread->process->id) ? 1 : 0;
-+    } else {
-+        EAX = mixer->norm16(memory, EAX, EDX, ECX) ? 1 : 0;
-+    }
-+    return true;
-+}
-+
- void common_int99(CPU* cpu){
-     U32 index = cpu->peek32(0);
-+    if (anytouhouSoundCall(cpu, index)) return;
-     callOpenGL(cpu, index);    
- }
- void common_int9B(CPU* cpu) {
 diff --git a/source/emulation/cpu/common/cpu.cpp b/source/emulation/cpu/common/cpu.cpp
 index e5201057..ad2ccac0 100644
 --- a/source/emulation/cpu/common/cpu.cpp
@@ -308,6 +264,49 @@ index c8b05c49..e336c2e2 100644
          dspMaxOutputFreq = freq;
      } else {
          kwarn_fmt("Unsupported Emscripten audio frequency %d, using %d", freq, dspMaxOutputFreq);
+diff --git a/source/opengl/glcommon.cpp b/source/opengl/glcommon.cpp
+index c6f3dc80..402307a8 100644
+--- a/source/opengl/glcommon.cpp
++++ b/source/opengl/glcommon.cpp
+@@ -17,6 +17,7 @@
+  */
+ 
+ #include "boxedwine.h"
++#include "anytouhousound.h"
+ 
+ #ifdef BOXEDWINE_OPENGL
+ #include GLH
+@@ -2696,7 +2697,30 @@ static bool glCanRunOnCurrentThread(U32 index) {
+ }
+ #endif
+ 
++// AnyTouhou, 2026-12-28: native mixing for Wine's dsound.dll, see anytouhousound.h.
++static bool anytouhouSoundCall(CPU* cpu, U32 index) {
++    struct GuestMemory {
++        KMemory* memory;
++        void read(void* p, U32 address, U32 len) { memory->memcpy(p, address, len); }
++        void write(U32 address, const void* p, U32 len) { memory->memcpy(address, p, len); }
++    };
++    static thread_local std::unique_ptr<AnyTouhouSound::Mixer> mixer;
++
++    if (index != AnyTouhouSound::CALL_MIX && index != AnyTouhouSound::CALL_NORM16) return false;
++    if (!mixer) mixer = std::make_unique<AnyTouhouSound::Mixer>();
++    GuestMemory memory = {cpu->memory};
++    if (index == AnyTouhouSound::CALL_MIX) {
++        AnyTouhouSound::MixArgs args;
++        memory.read(&args, EAX, sizeof(args));
++        EAX = mixer->run(memory, args, cpu->thread->process->id) ? 1 : 0;
++    } else {
++        EAX = mixer->norm16(memory, EAX, EDX, ECX) ? 1 : 0;
++    }
++    return true;
++}
++
+ void callOpenGL(CPU* cpu, U32 index) {
++    if (anytouhouSoundCall(cpu, index)) return;
+ #ifdef BOXEDWINE_OPENGL
+     //KNativeWindow::getNativeWindow()->preOpenGLCall(index);
+ #ifdef __EMSCRIPTEN__
 diff --git a/source/sdl/startupArgs.cpp b/source/sdl/startupArgs.cpp
 index cc561ffe..92baca71 100644
 --- a/source/sdl/startupArgs.cpp
