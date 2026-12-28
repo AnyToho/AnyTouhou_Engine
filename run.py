@@ -8,20 +8,28 @@ HOOK = """(() => { const rec = window.__rec = { chunks: [], rate: 0, channels: 0
  let last = 0; const t = setInterval(() => { const a = window.Module && Module.boxedwineAudio; if (!a || a.__hook) return; a.__hook = 1; const q = a.queue;
   a.queue = function (id, pointer, frames) { const d = a.devices.get(id); const w = d ? Atomics.load(d.control, 1) >>> 0 : 0; const r = q.call(this, id, pointer, frames);
    if (d && r) { rec.rate = d.rate; rec.channels = d.channels; const n = r * d.channels, c = new Float32Array(n); for (let i = 0; i < r; i++) for (let k = 0; k < d.channels; k++) c[i * d.channels + k] = d.pcm[((w + i) & (d.capacity - 1)) * d.channels + k]; rec.chunks.push(c); } else rec.lost++; return r; }; }, 5); })()"""
+async def guarded():
+    try: await asyncio.wait_for(main(), SECS + 170)
+    except Exception as e:
+        print('FAILED', type(e).__name__, str(e)[:300], flush=True)
+        try: open(OUT + '.fail.log', 'w').write(await asyncio.wait_for(PG.evaluate("document.getElementById('log-view').value + '\\n' + document.body.innerText.slice(0, 1500)"), 10))
+        except Exception as x: print('no log', x)
 async def main():
+    import time; T0=time.time()
+    def say(*a): print(f'[{time.time()-T0:.0f}s]',*a,flush=True)
     async with async_playwright() as p:
         kw = {'args': ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader']} if BROWSER == 'chromium' else {}
         ctx = await getattr(p, BROWSER).launch_persistent_context(tempfile.mkdtemp(), viewport={'width': 900, 'height': 700}, **kw)
-        await ctx.add_init_script(HOOK); pg = await ctx.new_page()
+        await ctx.add_init_script(HOOK); pg = await ctx.new_page(); globals()['PG'] = pg
         pg.on('pageerror', lambda e: print('pageerror', str(e)[:200])); pg.on('crash', lambda *_: print('PAGE CRASH'))
-        await pg.goto('http://localhost:8766/' + Q, wait_until='load'); await pg.wait_for_timeout(4000)
+        say('page'); await pg.goto('http://localhost:8766/' + Q, wait_until='load'); await pg.wait_for_timeout(4000)
         ok = "document.getElementById('base-status') && /cached|ready|Downloaded|loaded/i.test(document.getElementById('base-status').textContent)"
-        await pg.wait_for_function(ok, timeout=180000); await pg.set_input_files('#zip', 'snd.zip'); await pg.wait_for_timeout(1500); await pg.click('#launch'); await pg.wait_for_timeout(10000)
+        await pg.wait_for_function(ok, timeout=180000); say('base ready'); await pg.set_input_files('#zip', 'snd.zip'); await pg.wait_for_timeout(1500); await pg.click('#launch'); await pg.wait_for_timeout(10000)
         await pg.wait_for_function(ok, timeout=180000)
         if not await pg.evaluate("document.getElementById('launch').disabled"): await pg.click('#launch')
         await pg.wait_for_function("(()=>{try{return !!window.FS.lookupPath('/boxedwine.zip').node && !document.getElementById('run-exe').disabled}catch{return false}})()", timeout=180000)
         await pg.wait_for_timeout(2000); await pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=!d.querySelector('#log-view'))")
-        await pg.select_option('#exe', '/game/' + EXE); await pg.click('#run-exe')
+        say('running'); await pg.select_option('#exe', '/game/' + EXE); await pg.click('#run-exe')
         for i in range(SECS):
             await pg.wait_for_timeout(1000)
             if i == 25:
@@ -33,6 +41,7 @@ async def main():
         await pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)"); await pg.wait_for_timeout(1500)
         log = await pg.evaluate("document.getElementById('log-view').value"); open(OUT + '.log', 'w').write(re.sub(r'\x1b\[[?0-9]*[a-zA-Z]', '', log))
         json.dump({'rate': pcm['rate'], 'channels': pcm['channels'], 'lost': pcm['lost'], 'snap': snap}, open(OUT + '.json', 'w'))
-        await ctx.close()
-try: asyncio.run(main())
-except Exception as e: print('FAILED', str(e)[:500])
+        say('done'); await asyncio.wait_for(ctx.close(), 20)
+try: asyncio.run(guarded())
+except Exception as e: print('FAILED', type(e).__name__, str(e)[:500])
+os._exit(0)

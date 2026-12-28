@@ -1,0 +1,7 @@
+LIBRARY winmm.dll
+EXPORTS
+midiOutGetNumDevs@0
+midiOutOpen@20
+midiOutShortMsg@8
+midiOutReset@4
+midiOutClose@4

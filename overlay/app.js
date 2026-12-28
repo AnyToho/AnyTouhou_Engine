@@ -153,7 +153,7 @@
     'front.anm', 'music01.anm', 'music02.anm', 'replay00.anm', 'result01.anm', 'text.anm',
     'title01.anm', 'title01s.anm', 'title04.anm', 'title04s.anm',
   ];
-  const BUILD_ID = '20261228g';
+  const BUILD_ID = '20261228h';
 
   // Fetches one file of the site as bytes; null when it is not there.
   async function fetchSiteBytes(url) {
@@ -1637,7 +1637,7 @@
     }
     navigator.serviceWorker?.addEventListener('controllerchange', () => log('Service worker changed', 'page'));
 
-    log('Build 20261228g (Boxedwine 26R2, Wine 11 image)', 'env');
+    log('Build 20261228h (Boxedwine 26R2, Wine 11 image)', 'env');
     if (PAGE_PARAMS.get('sound') && !SOUND) log(`?sound=${PAGE_PARAMS.get('sound')} is not known in this build (known: new, dll); the normal sound is used instead.`, 'env');
     if (D3D8WRAP_IGNORED) log(`?d3d8wrap=${D3D8WRAP_IGNORED} is not known in this build (known: merge, adaptive, drop, skip4, rprof, rhold, rprof2, rlog, rstats, rsplit, radapt, radapt0, rfuse, off); the default wrapper (${D3D8WRAP}) is used instead.`, 'env');
     log(`Browser: ${navigator.userAgent}`, 'env');
@@ -2538,12 +2538,14 @@
   // ?sound=new: start the browser's sound output inside the tap on Run. The engine makes its AudioContext later, when the
   // game opens the sound device, and could then only start it at the first touch in the game; on an iPad 8 that call held
   // everything up for 0.9 s in the middle of play. The engine gets this one when it asks for an AudioContext.
+  let earlySound = null; // that AudioContext
   function startSoundEarly() {
     if (SOUND !== 'new' || !$('sound').checked || typeof AudioContext !== 'function') return;
     try {
       const since = performance.now();
       const Original = window.AudioContext;
       const context = new Original({ latencyHint: 'interactive' });
+      earlySound = context;
       const source = context.createBufferSource(); // Safari only starts the output for real when something plays
       source.buffer = context.createBuffer(1, 128, context.sampleRate);
       source.connect(context.destination);
@@ -2563,6 +2565,16 @@
     } catch (error) {
       log(`Sound output could not be started with Run: ${describe(error)}`, 'app');
     }
+  }
+
+  // ?sound=new: MIDI music (anytouhou-midi.js). The engine calls Module.anytouhouMidi with every MIDI message of the game.
+  function connectMidi() {
+    if (SOUND !== 'new' || !$('sound').checked || !window.AnyTouhouMidi) return;
+    const player = window.AnyTouhouMidi.create({
+      context: () => Module.boxedwineAudio?.context || (earlySound ||= new AudioContext({ latencyHint: 'interactive' })),
+      log: (text) => log(text, 'app'),
+    });
+    Module.anytouhouMidi = player.send;
   }
 
   // ---------- Touch overlay ----------
@@ -3649,6 +3661,7 @@
 
   function runProgram() {
     startSoundEarly();
+    connectMidi();
     watchPictures();
     leanFile?.start(); // from here on, pieces of the Wine image that nobody reads are forgotten
     if (IS_WEBKIT_ENGINE) { // Chrome frees this by itself while the game runs: 541 MB without these two, 528 and 537 with them
