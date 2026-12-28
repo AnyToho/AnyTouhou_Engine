@@ -42,7 +42,7 @@ jobs:
       - name: Compare with the file in the Wine image the site uses
         run: |
           curl -sSL --retry 3 -o /tmp/base.zip https://huggingface.co/datasets/AnyToho/boxedwine-base/resolve/main/TinyCore15Wine11.0-web-ja.zip
-          (unzip -l /tmp/base.zip | grep -i "dsound\|wineoss\|gm.dls\|\.sf2\|midi\|webgl"; mkdir /tmp/i; unzip -q -o -j /tmp/base.zip 'opt/wine/lib/wine/i386-unix/dsound.dll.so' -d /tmp/i; ls -l /tmp/i; cmp -l /tmp/i/dsound.dll.so out/dsound-base.dll.so | wc -l; for s in .text .rodata .data; do for f in /tmp/i/dsound.dll.so out/dsound-base.dll.so; do objcopy -O binary -j $s $f /tmp/sec; sha256sum /tmp/sec; done; done; for f in /tmp/i/*; do file $f; readelf -lW $f; readelf -p .comment $f; done) > out/image.txt 2>&1 || true
+          (unzip -l /tmp/base.zip | grep -i "dsound\|wineoss\|gm.dls\|\.sf2\|midi\|webgl"; mkdir /tmp/i; unzip -q -o -j /tmp/base.zip 'opt/wine/lib/wine/i386-unix/dsound.dll.so' -d /tmp/i; ls -l /tmp/i; strings -n 6 /tmp/i/dsound.dll.so | sort > /tmp/a1; strings -n 6 out/dsound-base.dll.so | sort > /tmp/a2; diff /tmp/a1 /tmp/a2 | grep -E "dsound|/|[A-Za-z]{6}" | head -30; cmp -l /tmp/i/dsound.dll.so out/dsound-base.dll.so | wc -l; for s in .text .rodata .data; do for f in /tmp/i/dsound.dll.so out/dsound-base.dll.so; do objcopy -O binary -j $s $f /tmp/sec; sha256sum /tmp/sec; done; done; for f in /tmp/i/*; do file $f; readelf -lW $f; readelf -p .comment $f; done) > out/image.txt 2>&1 || true
       - if: always()
         run: |
           cp /tmp/make.log /tmp/conf.log out/ 2>/dev/null || true

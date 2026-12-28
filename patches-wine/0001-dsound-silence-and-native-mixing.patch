@@ -1,6 +1,19 @@
 Subject: dsound: skip silent sounds and let AnyTouhou's engine mix. Base: Wine 11.0 (db11d0fe6a169c457e23d007e20404643d067aa8) plus Boxedwine's wine11_dsound_sse_resampler.patch and wine11_dsound_primary_owner.patch.
 License: LGPL-2.1-or-later, like Wine. Changes copyright (c) 2026 ToFo (GitHub: AnyToho), 2026-12-28.
 
+diff --git a/dlls/dsound/Makefile.in b/dlls/dsound/Makefile.in
+index 13cb6e8..13afbbf 100644
+--- a/dlls/dsound/Makefile.in
++++ b/dlls/dsound/Makefile.in
+@@ -1,5 +1,8 @@
+ MODULE    = dsound.dll
+ IMPORTLIB = dsound
++# AnyTouhou: i386 does not use these tables; without them the file keeps its number of memory pages
++mixer_EXTRADEFS = -fno-asynchronous-unwind-tables
++
+ IMPORTS   = dxguid uuid winmm ole32 advapi32 user32
+ 
+ SOURCES = \
 diff --git a/dlls/dsound/mixer.c b/dlls/dsound/mixer.c
 index 20dd0d3..2f07079 100644
 --- a/dlls/dsound/mixer.c
