@@ -1,0 +1,181 @@
+== pre0 busy 0
+158 resumed
+160 state running
+warm module 165
+1.2s ctx 1.00 (+1.00) worklet frames +0 running
+2.2s ctx 2.00 (+1.00) worklet frames +0 running
+3.2s ctx 3.00 (+1.00) worklet frames +0 running
+4.2s ctx 4.00 (+1.00) worklet frames +0 running
+5.2s ctx 5.00 (+1.00) worklet frames +0 running
+6.2s ctx 6.00 (+1.00) worklet frames +0 running
+7.2s ctx 7.00 (+1.00) worklet frames +0 running
+worklet connected
+8.2s ctx 8.00 (+1.00) worklet frames +43904 running
+9.2s ctx 9.00 (+1.00) worklet frames +44160 running
+10.2s ctx 10.00 (+1.00) worklet frames +44160 running
+third module and node
+11.2s ctx 11.00 (+1.00) worklet frames +44032 running
+12.2s ctx 12.00 (+1.00) worklet frames +44160 running
+-- click
+14.2s ctx 14.01 (+1.00) worklet frames +44160 running
+15.2s ctx 15.01 (+1.00) worklet frames +44160 running
+16.2s ctx 16.01 (+1.00) worklet frames +44160 running
+== pre0 busy 40
+42 resumed
+44 state running
+warm module 49
+1.1s ctx 1.01 (+1.01) worklet frames +0 running
+2.1s ctx 2.03 (+1.02) worklet frames +0 running
+3.1s ctx 3.05 (+1.02) worklet frames +0 running
+4.1s ctx 4.06 (+1.02) worklet frames +0 running
+5.1s ctx 5.08 (+1.01) worklet frames +0 running
+6.1s ctx 6.09 (+1.02) worklet frames +0 running
+7.2s ctx 7.11 (+1.02) worklet frames +0 running
+worklet connected
+8.2s ctx 8.13 (+1.01) worklet frames +44672 running
+9.2s ctx 9.15 (+1.02) worklet frames +45056 running
+10.2s ctx 10.17 (+1.02) worklet frames +44928 running
+third module and node
+11.2s ctx 11.19 (+1.02) worklet frames +44928 running
+12.3s ctx 12.20 (+1.02) worklet frames +44928 running
+-- click
+13.3s ctx 13.22 (+1.01) worklet frames +44672 running
+14.3s ctx 14.24 (+1.02) worklet frames +44928 running
+15.3s ctx 15.26 (+1.02) worklet frames +45056 running
+== pre1 busy 0
+42 resumed
+43 state running
+warm module 49
+1.0s ctx 1.00 (+1.00) worklet frames +0 running
+2.0s ctx 2.00 (+1.00) worklet frames +0 running
+3.0s ctx 3.00 (+1.00) worklet frames +0 running
+4.0s ctx 4.00 (+1.00) worklet frames +0 running
+5.0s ctx 5.00 (+1.00) worklet frames +0 running
+6.0s ctx 6.00 (+1.00) worklet frames +0 running
+7.0s ctx 7.00 (+1.00) worklet frames +0 running
+worklet connected
+8.0s ctx 8.00 (+1.00) worklet frames +43776 running
+9.0s ctx 9.00 (+1.00) worklet frames +44160 running
+10.0s ctx 10.00 (+1.00) worklet frames +44160 running
+third module and node
+11.1s ctx 11.00 (+1.00) worklet frames +44160 running
+12.1s ctx 12.00 (+1.00) worklet frames +44160 running
+13.1s ctx 13.01 (+1.00) worklet frames +44160 running
+-- click
+14.1s ctx 14.00 (+1.00) worklet frames +44032 running
+15.1s ctx 15.01 (+1.00) worklet frames +44160 running
+16.1s ctx 16.01 (+1.00) worklet frames +44160 running
+== pre1 busy 40
+41 resumed
+45 state running
+warm module 48
+1.1s ctx 1.01 (+1.01) worklet frames +0 running
+2.1s ctx 2.03 (+1.02) worklet frames +0 running
+3.1s ctx 3.05 (+1.02) worklet frames +0 running
+4.1s ctx 4.07 (+1.02) worklet frames +0 running
+5.1s ctx 5.09 (+1.02) worklet frames +0 running
+6.2s ctx 6.11 (+1.02) worklet frames +0 running
+worklet connected
+7.2s ctx 7.13 (+1.02) worklet frames +1792 running
+8.2s ctx 8.14 (+1.02) worklet frames +44928 running
+9.2s ctx 9.16 (+1.02) worklet frames +44800 running
+10.2s ctx 10.18 (+1.02) worklet frames +44800 running
+third module and node
+11.2s ctx 11.19 (+1.02) worklet frames +44800 running
+12.3s ctx 12.20 (+1.01) worklet frames +44672 running
+-- click
+13.3s ctx 13.23 (+1.02) worklet frames +45056 running
+14.3s ctx 14.24 (+1.01) worklet frames +44672 running
+15.3s ctx 15.26 (+1.02) worklet frames +44800 running
+== prewait busy 0
+23 state running
+warm module 31
+72 resumed
+1.1s ctx 1.04 (+1.04) worklet frames +0 running
+2.1s ctx 2.05 (+1.00) worklet frames +0 running
+3.1s ctx 3.04 (+1.00) worklet frames +0 running
+4.1s ctx 4.05 (+1.00) worklet frames +0 running
+5.1s ctx 5.05 (+1.00) worklet frames +0 running
+6.1s ctx 6.05 (+1.00) worklet frames +0 running
+7.1s ctx 7.05 (+1.00) worklet frames +0 running
+worklet connected
+8.1s ctx 8.05 (+1.00) worklet frames +43904 running
+9.1s ctx 9.05 (+1.00) worklet frames +44160 running
+10.1s ctx 10.05 (+1.00) worklet frames +44160 running
+third module and node
+11.1s ctx 11.05 (+1.00) worklet frames +44160 running
+12.1s ctx 12.05 (+1.00) worklet frames +44160 running
+-- click
+13.1s ctx 13.05 (+1.00) worklet frames +44032 running
+14.1s ctx 14.05 (+1.00) worklet frames +44160 running
+15.1s ctx 15.06 (+1.00) worklet frames +44160 running
+== prewait busy 40
+23 state running
+warm module 31
+71 resumed
+1.1s ctx 1.06 (+1.06) worklet frames +0 running
+2.1s ctx 2.07 (+1.02) worklet frames +0 running
+3.1s ctx 3.09 (+1.02) worklet frames +0 running
+4.1s ctx 4.11 (+1.02) worklet frames +0 running
+5.2s ctx 5.13 (+1.02) worklet frames +0 running
+6.2s ctx 6.15 (+1.02) worklet frames +0 running
+worklet connected
+7.2s ctx 7.17 (+1.02) worklet frames +1920 running
+8.2s ctx 8.19 (+1.02) worklet frames +44928 running
+9.2s ctx 9.21 (+1.02) worklet frames +44928 running
+10.3s ctx 10.23 (+1.02) worklet frames +44928 running
+third module and node
+11.3s ctx 11.24 (+1.02) worklet frames +44928 running
+12.3s ctx 12.26 (+1.02) worklet frames +44800 running
+-- click
+13.3s ctx 13.28 (+1.02) worklet frames +44928 running
+14.3s ctx 14.30 (+1.02) worklet frames +44928 running
+15.3s ctx 15.32 (+1.02) worklet frames +44928 running
+== kick busy 0
+41 resumed
+42 state running
+1.0s ctx 1.02 (+1.02) worklet frames +0 running
+2.0s ctx 2.03 (+1.00) worklet frames +0 running
+3.0s ctx 3.02 (+1.00) worklet frames +0 running
+4.0s ctx 4.03 (+1.00) worklet frames +0 running
+5.0s ctx 5.03 (+1.00) worklet frames +0 running
+6.0s ctx 6.03 (+1.00) worklet frames +0 running
+7.0s ctx 7.03 (+1.00) worklet frames +0 running
+worklet connected
+8.0s ctx 7.05 (+0.02) worklet frames +0 running
+9.1s ctx 7.05 (+0.00) worklet frames +0 running
+suspend+resume without a tap
+kicked running
+9544 state running
+9544 state running
+10.1s ctx 7.07 (+0.02) worklet frames +896 running
+11.1s ctx 7.07 (+0.00) worklet frames +0 running
+12.1s ctx 7.07 (+0.00) worklet frames +0 running
+-- click
+13.1s ctx 7.07 (+0.00) worklet frames +0 running
+14.1s ctx 7.07 (+0.00) worklet frames +0 running
+15.1s ctx 7.07 (+0.00) worklet frames +0 running
+== kick busy 40
+41 resumed
+42 state running
+1.1s ctx 1.04 (+1.04) worklet frames +0 running
+2.1s ctx 2.05 (+1.02) worklet frames +0 running
+3.1s ctx 3.07 (+1.02) worklet frames +0 running
+4.1s ctx 4.09 (+1.02) worklet frames +0 running
+5.1s ctx 5.11 (+1.02) worklet frames +0 running
+6.2s ctx 6.13 (+1.02) worklet frames +0 running
+worklet connected
+7.2s ctx 7.09 (+0.95) worklet frames +0 running
+8.2s ctx 7.09 (+0.00) worklet frames +0 running
+9.2s ctx 7.09 (+0.00) worklet frames +0 running
+suspend+resume without a tap
+kicked running
+9583 state running
+9583 state running
+10.2s ctx 7.11 (+0.02) worklet frames +896 running
+11.2s ctx 7.11 (+0.00) worklet frames +0 running
+12.2s ctx 7.11 (+0.00) worklet frames +0 running
+-- click
+13.3s ctx 7.11 (+0.00) worklet frames +0 running
+14.3s ctx 7.11 (+0.00) worklet frames +0 running
+15.3s ctx 7.11 (+0.00) worklet frames +0 running
