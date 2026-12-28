@@ -1,0 +1,10 @@
+<button id=b style="width:300px;height:200px">go</button><script>
+const q=new URLSearchParams(location.search), mode=q.get('m'), busy=+q.get('busy')||0; const L=window.L=[]; 
+b.onclick=async()=>{ const c=new AudioContext({latencyHint:'interactive'}); window.c=c; c.onstatechange=()=>L.push(`${(performance.now()-t0|0)} state ${c.state}`); const t0=performance.now();
+ if(mode!=='resume'){ const s=c.createBufferSource(); s.buffer=c.createBuffer(1,mode==='loop'?c.sampleRate:128,c.sampleRate); s.loop=mode==='loop'; if(mode==='const'){const k=c.createConstantSource();const g=c.createGain();g.gain.value=0;k.connect(g).connect(c.destination);k.start();} else {s.connect(c.destination); s.start();} }
+ c.resume().then(()=>L.push(`${(performance.now()-t0|0)} resumed`)); let ctl=null, last=0, lastT=0;
+ setInterval(()=>{const f=ctl?Atomics.load(ctl,0):0; L.push(`${((performance.now()-t0)/1000).toFixed(1)}s ctx ${c.currentTime.toFixed(2)} (+${(c.currentTime-lastT).toFixed(2)}) worklet frames +${f-last} ${c.state}`); last=f; lastT=c.currentTime;},1000);
+ setTimeout(async()=>{ const u=URL.createObjectURL(new Blob([`registerProcessor('x',class extends AudioWorkletProcessor{constructor(o){super();this.c=new Int32Array(o.processorOptions)}process(i,o){Atomics.add(this.c,0,o[0][0].length);return true}})`],{type:'text/javascript'})); await c.audioWorklet.addModule(u); ctl=new Int32Array(new SharedArrayBuffer(4)); const n=new AudioWorkletNode(c,'x',{numberOfInputs:0,outputChannelCount:[2],processorOptions:ctl.buffer}); n.connect(c.destination); L.push('worklet connected'); },7000);
+ if(busy) setInterval(()=>{const e=performance.now()+busy; while(performance.now()<e);},busy+2);
+};
+</script>

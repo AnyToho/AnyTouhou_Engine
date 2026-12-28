@@ -1,0 +1,17 @@
+name: audioexp
+concurrency: {group: audioexp, cancel-in-progress: true}
+on: {push: {branches: [audioexp]}}
+permissions: {contents: write}
+jobs:
+  e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m pip install --break-system-packages playwright==1.49.1 2>&1 | tail -1; python3 -m playwright install --with-deps webkit 2>&1 | tail -1
+          (cd site && python3 ../serve.py >/dev/null 2>&1 &) ; sleep 2; mkdir out; timeout 900 python3 exp.py 2>&1 | tee out/exp.txt
+      - if: always()
+        run: |
+          mkdir pub && cd pub && git init -q && git config user.name bot && git config user.email noreply@github.com; cp -R ../out/. .; git checkout -q -b audioexp-out; git add -A; git commit -qm "audioexp ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" audioexp-out
