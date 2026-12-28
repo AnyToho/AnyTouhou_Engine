@@ -1,1 +1,1 @@
-SECS=45 one "$DLL" sndall.exe all-dll1; SECS=45 one "$NEW&audioFreq=11025" sndnone.exe none-new111; SECS=45 one "$NEW&audioFreq=11025" sndzero.exe zero-new111; SECS=45 one "$NEW&audioFreq=11025" sndall.exe all-new111; SECS=45 one "$NEW" sndzero.exe zero-new441
+SECS=60 one "$OLD" sndall.exe all-old1; SECS=60 one "$NEW" sndall.exe all-new441; SECS=60 one "$NEW" sndmidi.exe none-midi1
