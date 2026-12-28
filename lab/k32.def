@@ -1,0 +1,13 @@
+LIBRARY kernel32.dll
+EXPORTS
+GetStdHandle@4
+WriteFile@20
+ExitProcess@4
+GetTickCount@0
+QueryPerformanceCounter@4
+QueryPerformanceFrequency@4
+Sleep@4
+GetModuleHandleA@4
+CreateFileA@28
+VirtualAlloc@16
+SetFilePointer@16

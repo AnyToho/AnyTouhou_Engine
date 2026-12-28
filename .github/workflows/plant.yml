@@ -4,6 +4,7 @@
 name: plant-lab
 concurrency: {group: plant-lab, cancel-in-progress: true}
 on:
+  workflow_dispatch:
   push:
     branches: [plant-lab]
 permissions:

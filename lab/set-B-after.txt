@@ -1,0 +1,49 @@
+run 0 slot 2 EMPTY but reported: browser: compiling or starting translated code 0.013 time
+run 0 slot 6 EMPTY but reported: browser: compiling or starting translated code 0.014 time
+run 0 slot 8 level 4 PLACE WRONG SIZE WRONG: farApart [walkList|EMULATED-HELPER] true 0.381 NOT FOUND || top: 
+run 0 slot 21 level 4 PLACE WRONG SIZE WRONG: c16 [EMULATED-HELPER] true 6.100 NOT FOUND || top: 
+run 0 slot 25 level 4 PLACE WRONG SIZE WRONG: x:native [waiting|handed|UNNAMED] true 1.053 NOT FOUND || top: 
+run 0 slot 30 level 3 PLACE WRONG SIZE WRONG: c15 [EMULATED-HELPER] true 0.151 NOT FOUND || top: 
+run 0 slot 44 EMPTY but reported: WebGL flush 0.022 time | system call: read 0.014 time
+run 0 slot 46 level 2 place ok SIZE WRONG: game 1 [plant.exe\S* .*(moveShots)] true 0.425 found 0.750 rank 1 || top: plant.exe+0x10b0 (after moveShots) 0.695 code
+run 1 slot 0 EMPTY but reported: engine: translating new code 6.996 spike | system call: statx 0.012 time
+run 1 slot 2 level 4 place ok SIZE WRONG: c8 [system call: write$] true 0.623 found 0.659 rank 1 + eg:useProgram [engine side: glUseProgram$] true 0.281 found 0.280 rank 3 + game 3 [plant.exe\S* .*(sortItems)] true 0.199 found 0.324 rank 2 || top: system call: write 0.659 time | graphics, engine side: glUseProgram 0.280 time | plant.exe+0x12f0 (after sortItems) 0.210 code | plant.exe+0x1130 sortItems 0.091 code
+run 1 slot 9 level 4 PLACE WRONG size ok: w:activeTexture [^WebGL activeTexture$] true 0.031 found 0.036 rank 2 || top: EMULATED-HELPER 1.310 time | WebGL activeTexture 0.036 time | page: timer (appendFullLog, app.js:1173) 0.013 time
+run 1 slot 11 EMPTY but reported: WebGL colorMask 4.057 spike | WebGL activeTexture 0.020 time
+run 1 slot 12 level 2 place ok SIZE WRONG: game 7 [plant.exe\S* .*(leafAdd|tinyCalls)] true 0.320 found 0.498 rank 1 || top: plant.exe+0x14b0 (after tinyCalls) 0.111 code | plant.exe+0x14b7 (after tinyCalls) 0.111 code | plant.exe+0x1480 leafAdd 0.111 code | graphics, engine side: glDisable 4.036 spike
+run 1 slot 20 EMPTY but reported: EMULATED-HELPER 39.205 spike | page: timer every 2000 ms (app.js:1368) 9.881 spike | WebGL bindFramebuffer 0.019 time
+run 1 slot 26 level 4 PLACE WRONG SIZE WRONG: farApart [walkList|EMULATED-HELPER] true 0.570 NOT FOUND || top: system call: read 0.016 time
+run 1 slot 35 level 3 place ok SIZE WRONG: game 6 [plant.exe\S* .*(walkList)] true 0.084 found 0.118 rank 1 || top: plant.exe+0x1440 walkList 0.118 code
+run 1 slot 37 level 4 PLACE WRONG SIZE WRONG: x:native [waiting|handed|UNNAMED] true 0.729 NOT FOUND || top: 
+run 1 slot 46 level 4 PLACE WRONG SIZE WRONG: x:native [waiting|handed|UNNAMED] true 0.784 NOT FOUND || top: 
+run 2 slot 0 EMPTY but reported: EMULATED-HELPER 19.906 spike | graphics, engine side: glUniformMatrix4fv 4.069 spike
+run 2 slot 1 level 3 PLACE WRONG size ok: eg:activeTexture [engine side: glActiveTexture$] true 0.085 found 0.091 rank 3 || top: engine: translating new code 28.569 spike | EMULATED-HELPER 18.268 spike | graphics, engine side: glActiveTexture 0.091 time | browser: compiling or starting translated code 8.108 spike
+run 2 slot 3 level 4 place ok SIZE WRONG: c9 [system call: epoll_wait] true 5.650 found 0.027 rank 1 || top: system call: epoll_wait 0.027 time
+run 2 slot 4 level 4 place ok SIZE WRONG: eg:bindTexture [engine side: glBindTexture$] true 0.571 found 0.570 rank 1 + eg:colorMask [engine side: glColorMask$] true 0.279 found 0.284 rank 3 + game 7 [plant.exe\S* .*(leafAdd|tinyCalls)] true 0.883 found 0.641 rank 2 || top: graphics, engine side: glBindTexture 0.570 time | graphics, engine side: glColorMask 0.284 time | the tracker itself 0.210 time | plant.exe+0x1480 leafAdd 0.144 code
+run 2 slot 7 level 4 place ok SIZE WRONG: w:clear [^WebGL clear$] true 0.806 found 0.799 rank 2 + game 2 [plant.exe\S* .*(checkHits)] true 0.337 found 0.410 rank 3 + eg:uniform4fv [engine side: glUniform4fv$] true 0.976 found 0.968 rank 1 || top: graphics, engine side: glUniform4fv 0.968 time | WebGL clear 0.799 time | plant.exe+0x1100 (after checkHits) 0.402 code
+run 2 slot 11 level 3 place ok SIZE WRONG: c7 [system call: read$] true 0.670 found 0.664 rank 1 + game 6 [plant.exe\S* .*(walkList)] true 0.704 found 0.498 rank 2 || top: system call: read 0.664 time | plant.exe+0x1440 walkList 0.498 code
+run 2 slot 37 level 3 place ok SIZE WRONG: game 7 [plant.exe\S* .*(leafAdd|tinyCalls)] true 0.207 found 0.260 rank 1 || top: plant.exe+0x1480 leafAdd 0.042 code | plant.exe+0x14b7 (after tinyCalls) 0.042 code | plant.exe+0x14b0 (after tinyCalls) 0.042 code
+run 2 slot 40 level 2 place ok SIZE WRONG: game 5 [plant.exe\S* .*(findText)] true 1.313 found 0.940 rank 1 || top: plant.exe+0x1420 (after findText) 0.800 code | plant.exe+0x13e0 findText 0.126 code
+run 2 slot 44 level 3 place ok SIZE WRONG: game 7 [plant.exe\S* .*(leafAdd|tinyCalls)] true 0.107 found 0.047 rank 1 || top: plant.exe+0x1480 leafAdd 0.012 code | plant.exe+0x14b7 (after tinyCalls) 0.012 code | plant.exe+0x14b0 (after tinyCalls) 0.011 code
+run 3 slot 2 level 1 PLACE WRONG size ok: game 7 [plant.exe\S* .*(leafAdd|tinyCalls)] true 4.572 found 3.682 rank 2 || top: EVERYTHING-SLOWER 5.532 slower | the tracker itself 1.583 time | plant.exe+0x1480 leafAdd 0.700 code | plant.exe+0x14b7 (after tinyCalls) 0.700 code
+run 3 slot 9 EMPTY but reported: graphics, engine side: glUseProgram 0.016 time
+run 3 slot 10 level 3 place ok SIZE WRONG: eg:bindBuffer [engine side: glBindBuffer$] true 1.343 found 1.329 rank 1 + game 3 [plant.exe\S* .*(sortItems)] true 0.759 found 0.556 rank 2 || top: graphics, engine side: glBindBuffer 1.329 time | plant.exe+0x12f0 (after sortItems) 0.265 code | plant.exe+0x1130 sortItems 0.187 code | plant.exe+0x1150 (after sortItems) 0.063 code
+run 3 slot 22 level 3 place ok SIZE WRONG: checkSave2 [page: .*checkSave2] true 0.412 found 0.412 rank 2 + game 5 [plant.exe\S* .*(findText)] true 0.703 found 0.532 rank 1 || top: plant.exe+0x1420 (after findText) 0.445 code | page: event go (checkSave2, app.js:1112) 0.412 time | plant.exe+0x13e0 findText 0.082 code
+run 3 slot 29 level 4 place ok SIZE WRONG: game 7 [plant.exe\S* .*(leafAdd|tinyCalls)] true 0.061 found 0.022 rank 1 || top: plant.exe+0x1480 leafAdd 0.008 code | plant.exe+0x14b7 (after tinyCalls) 0.007 code | plant.exe+0x14b0 (after tinyCalls) 0.007 code
+run 3 slot 31 level 4 PLACE WRONG SIZE WRONG: x:native [waiting|handed|UNNAMED] true 1.421 NOT FOUND || top: EMULATED-HELPER 8.874 spike
+run 3 slot 32 level 4 PLACE WRONG SIZE WRONG: farApart [walkList|EMULATED-HELPER] true 0.456 NOT FOUND || top: engine: translating new code 6.147 spike
+run 3 slot 47 level 3 PLACE WRONG SIZE WRONG: eg:colorMask [engine side: glColorMask$] true 1.179 found 1.169 rank 1 + c16 [EMULATED-HELPER] true 0.719 NOT FOUND || top: graphics, engine side: glColorMask 1.169 time | WebGL uniformMatrix4fv 0.014 time
+run 4 slot 2 EMPTY but reported: EMULATED-HELPER 11.445 spike | graphics, engine side: eglSwapBuffers 0.043 time | WebGL flush 0.029 time
+run 4 slot 9 level 1 place ok SIZE WRONG: game 2 [plant.exe\S* .*(checkHits)] true 6.392 found 4.836 rank 1 || top: plant.exe+0x1100 (after checkHits) 4.785 code | graphics, engine side: glBindBuffer 0.014 time
+run 4 slot 12 level 2 place ok SIZE WRONG: game 4 [plant.exe\S* .*(copyRows)] true 1.175 found 0.768 rank 1 || top: plant.exe+0x13a0 (after copyRows) 0.513 code | plant.exe+0x1360 (after copyRows) 0.174 code
+run 4 slot 17 level 4 PLACE WRONG SIZE WRONG: x:native [waiting|handed|UNNAMED] true 1.296 NOT FOUND || top: 
+run 4 slot 18 level 2 place ok SIZE WRONG: special12 [saveBits|system call|ntdll|kernelbase|KE] true 0.368 found 0.207 rank 1 || top: ntdll.so+0x21be7 NtWriteFile 0.072 code | EMULATED-HELPER 6.240 spike | ntdll.so+0x3bef8 (after NtDuplicateObject) 0.029 code | system call: write 0.028 time
+run 4 slot 24 level 3 place ok SIZE WRONG: game 5 [plant.exe\S* .*(findText)] true 0.246 found 0.183 rank 1 || top: plant.exe+0x1420 (after findText) 0.164 code | plant.exe+0x13e0 findText 0.019 code
+run 4 slot 26 level 4 PLACE WRONG SIZE WRONG: farApart [walkList|EMULATED-HELPER] true 0.374 NOT FOUND || top: 
+run 4 slot 32 EMPTY but reported: engine: translating new code 7.165 spike
+run 4 slot 36 level 4 PLACE WRONG SIZE WRONG: farApart [walkList|EMULATED-HELPER] true 0.369 NOT FOUND || top: 
+level 1: 50 bugs, place 49, size 49, both 48
+level 2: 50 bugs, place 50, size 45, both 45
+level 3: 50 bugs, place 47, size 41, both 40
+level 4: 50 bugs, place 38, size 34, both 33
+empty slots 40, false alarms 10
