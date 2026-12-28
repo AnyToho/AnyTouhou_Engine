@@ -34,9 +34,11 @@ async def main():
             await pg.wait_for_timeout(1000)
             if i % 2 == 0 and i < 40:
                 open(OUT + '.fail.log', 'w').write(await pg.evaluate("document.getElementById('log-view').value")) if await pg.evaluate("(document.querySelectorAll('details').forEach(d=>{if(d.querySelector('#log-view'))d.open=true}),1)") else 0
-            if i == 25:
+            if i == 40:
                 try: await pg.mouse.click(450, 350)
                 except Exception: pass
+        midi = await pg.evaluate("(()=>{const m=window.Module&&Module.anytouhouMidiPlayer;return m?[m.count,m.ready]:null})()")
+        if midi and midi[0]: print('MIDI messages', midi)
         snap = await pg.evaluate("(()=>{const a=window.Module&&Module.boxedwineAudio;return a?a.snapshot():null})()")
         pcm = await pg.evaluate("(()=>{const r=window.__rec;let n=0;for(const c of r.chunks)n+=c.length;const o=new Float32Array(n);n=0;for(const c of r.chunks){o.set(c,n);n+=c.length}const b=new Uint8Array(o.buffer);let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return {rate:r.rate,channels:r.channels,lost:r.lost,data:btoa(s)}})()")
         open(OUT + '.f32', 'wb').write(base64.b64decode(pcm['data']))

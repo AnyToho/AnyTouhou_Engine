@@ -20,6 +20,10 @@ for j in sorted(glob.glob(sys.argv[1] + '/*.json')):
             amp, r = fit(seg[:, c], m['rate'], TONES[k][c]); p = sum(a*a/2 for a in amp)
             s += f" | {'LR'[c]} " + ' '.join(f'{a*32768:.0f}' for a in amp) + f" SNR {10*np.log10(p/max(np.mean(r*r),1e-20)):.1f} dB worst {np.abs(r).max()*32768:.1f}"
     elif len(x): s += f" peak {np.abs(x).max()*32768:.1f}"
+    o=re.search(r'(\d+):(\d+):([\d.]+) .*openAudio',log); f=re.search(r'(\d+):(\d+):([\d.]+) .*\[bench\] finished',log)
+    if o and f:
+        a,b2=[int(q[1])*3600+int(q[2])*60+float(q[3]) for q in (o,f)]; s+=f' of {b2-a:.1f}s'
+    if 'stands still' in log: s+=' OUTPUT STOOD STILL'
     d = (m['snap'] or {}).get('devices') or []
     if d: s += f" | gaps {d[0]['starvationEpisodes']} ({d[0]['starvedFrames']} frames) state {m['snap']['state']}"
     print(s)

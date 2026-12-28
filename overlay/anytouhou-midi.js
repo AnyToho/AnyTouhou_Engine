@@ -6,7 +6,7 @@
 // instruments of TimGM6mb.sf2. The synthesizer runs on the browser's sound thread, so it takes nothing from the game.
 // Nothing is loaded before a game sends its first MIDI message.
 (() => {
-  const VERSION = '20261228h';
+  const VERSION = '20261228i';
   const here = (name) => new URL(`${name}?v=${VERSION}`, document.currentScript ? document.currentScript.src : location.href).href;
   const FILES = { wasm: here('anytouhou-midi.wasm'), font: here('TimGM6mb.sf2') };
 

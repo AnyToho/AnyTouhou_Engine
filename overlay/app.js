@@ -153,7 +153,7 @@
     'front.anm', 'music01.anm', 'music02.anm', 'replay00.anm', 'result01.anm', 'text.anm',
     'title01.anm', 'title01s.anm', 'title04.anm', 'title04s.anm',
   ];
-  const BUILD_ID = '20261228h';
+  const BUILD_ID = '20261228i';
 
   // Fetches one file of the site as bytes; null when it is not there.
   async function fetchSiteBytes(url) {
@@ -1637,7 +1637,7 @@
     }
     navigator.serviceWorker?.addEventListener('controllerchange', () => log('Service worker changed', 'page'));
 
-    log('Build 20261228h (Boxedwine 26R2, Wine 11 image)', 'env');
+    log('Build 20261228i (Boxedwine 26R2, Wine 11 image)', 'env');
     if (PAGE_PARAMS.get('sound') && !SOUND) log(`?sound=${PAGE_PARAMS.get('sound')} is not known in this build (known: new, dll); the normal sound is used instead.`, 'env');
     if (D3D8WRAP_IGNORED) log(`?d3d8wrap=${D3D8WRAP_IGNORED} is not known in this build (known: merge, adaptive, drop, skip4, rprof, rhold, rprof2, rlog, rstats, rsplit, radapt, radapt0, rfuse, off); the default wrapper (${D3D8WRAP}) is used instead.`, 'env');
     log(`Browser: ${navigator.userAgent}`, 'env');
@@ -2546,10 +2546,14 @@
       const Original = window.AudioContext;
       const context = new Original({ latencyHint: 'interactive' });
       earlySound = context;
-      const source = context.createBufferSource(); // Safari only starts the output for real when something plays
-      source.buffer = context.createBuffer(1, 128, context.sampleRate);
-      source.connect(context.destination);
-      source.start();
+      // The first worklet module moves Safari's sound to another thread. Without a tap that stops the output until the next
+      // touch, although it still says "running" (seen in WebKit 18.2). So a module that does nothing is loaded within this
+      // tap; the engine's own module later changes nothing any more. Its silent node also keeps the output awake.
+      const url = URL.createObjectURL(new Blob(["registerProcessor('anytouhou-idle', class extends AudioWorkletProcessor { process() { return true; } });"], { type: 'text/javascript' }));
+      context.audioWorklet.addModule(url)
+        .then(() => new AudioWorkletNode(context, 'anytouhou-idle', { numberOfInputs: 0 }).connect(context.destination))
+        .catch((error) => log(`Sound output: the first module did not load: ${describe(error)}`, 'app'))
+        .finally(() => URL.revokeObjectURL(url));
       const started = context.resume();
       const called = performance.now() - since;
       started.then(() => log(`Sound output started with Run: ${context.sampleRate} Hz, the call took ${called.toFixed(0)} ms, running after ${(performance.now() - since).toFixed(0)} ms`, 'app'),
@@ -2562,6 +2566,15 @@
       const wake = () => { if (context.state === 'interrupted') context.resume().catch(() => {}); };
       for (const type of ['pointerdown', 'keydown']) window.addEventListener(type, wake, true);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+      // Says so in the log when the output stands still although it claims to run.
+      let clock = -1, still = 0;
+      const watch = setInterval(() => {
+        if (context.state === 'closed') { clearInterval(watch); return; }
+        const stands = context.state === 'running' && !document.hidden && context.currentTime === clock;
+        if (stands && ++still === 1) log('Sound output stands still although it says it is running; the next touch should bring it back.', 'warn');
+        if (!stands && still) { log(`Sound output runs again after about ${still * 2} s`, 'app'); still = 0; }
+        clock = context.currentTime;
+      }, 2000);
     } catch (error) {
       log(`Sound output could not be started with Run: ${describe(error)}`, 'app');
     }
@@ -2575,6 +2588,7 @@
       log: (text) => log(text, 'app'),
     });
     Module.anytouhouMidi = player.send;
+    Module.anytouhouMidiPlayer = player;
   }
 
   // ---------- Touch overlay ----------
