@@ -5,7 +5,7 @@ jobs:
   lab:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
-    strategy: {fail-fast: false, matrix: {job: [many1, many2, many3, many4, killwk]}}
+    strategy: {fail-fast: false, matrix: {job: [main1, main2, main3, main4, main5, main6, main7, main8]}}
     env: {J: "${{ matrix.job }}"}
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +22,7 @@ jobs:
             for n in th07 th128; do i686-w64-mingw32-gcc -O1 -s -static -DNAME="\"$n\"" -o $n.exe game.c; done
             curl -sSL --retry 3 -o site/base.zip https://huggingface.co/datasets/AnyToho/boxedwine-base/resolve/main/TinyCore15Wine11.0-web-ja.zip
             perl -pi -e "s#ROOT_ZIP_URL = .https[^;]*;#ROOT_ZIP_URL = 'base.zip';#" site/app.js; (cd site && python3 ../serve.py >/dev/null 2>&1 &); sleep 2
-            MODE=${J%?} SH=${J: -1} N=30 timeout 1000 python3 loop.py > pub/out.txt 2>&1 || true;;
+            MODE=${J%?} SH=${J: -1} PROG=$([ $((${J: -1} % 2)) = 0 ] && echo th128 || echo th07) N=50 timeout 1400 python3 loop.py > pub/out.txt 2>&1 || true;;
           killwk) sleep 2; timeout 1000 python3 t2.py killed > pub/out.txt 2>&1 || true;;
           restcr) sleep 2; (timeout 900 python3 t2.py > pub/a.txt 2>&1 & for i in 11 13 14; do SEED=$i STEPS=100 timeout 900 python3 t3.py > pub/b$i.txt 2>&1 & done; wait) || true; cat pub/a.txt pub/b*.txt > pub/out.txt;;
           esac

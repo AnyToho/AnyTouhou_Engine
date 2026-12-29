@@ -20,11 +20,11 @@ async def loop(s):
                 if await s.pg.evaluate("!window.__old"): break
             except Exception: pass
         await s.ready()
-    await start(); await inst(zp(G('th07')))
-    if MODE=='many': await inst(zp(G('th128')))
+    P0=os.environ.get('PROG','th07'); await start(); await inst(zp(G(P0)))
+    if MODE=='many': await inst(zp(G('th128' if P0=='th07' else 'th07')))
     good=0; want={'th07':0,'th128':0}
     for i in range(N):
-        errs.clear(); g='th07'
+        errs.clear(); g=P0
         if i%3==0 and i: await s.close(); await start()
         if MODE=='many':
             g=('th07','th128')[i%2]; await s.pg.evaluate("document.getElementById('saved-games').open=true"); await s.pg.select_option('#saved-game','anytouhou-library-'+g); await s.pg.wait_for_timeout(300)
