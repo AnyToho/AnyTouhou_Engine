@@ -40,7 +40,7 @@ async def worse(s):
     "the original is installed, then a patched copy is dropped in"
     await begin(s); await s.add(zp(F({'c/th07.exe':'O','c/th07.dat':'d'}))); await s.put(H7,'c/score.dat','S'); s.answer=False; r=await s.add(zp(F({'m/th07.exe':'?m','m/th07.dat':'d3','m/d3d9.dll':'x'}))); l=await s.libs()
     ok('asked, answered no: original kept',len(s.dialogs)==1 and 'c/th07.exe' in l[H7]['files'] and l[H7]['ch'].get('c/score.dat')=='S',(r,s.dialogs)); s.answer=True; await s.go(MANY); r=await s.add(zp(F({'m/th07.exe':'?m','m/th07.dat':'d3','m/d3d9.dll':'x'}))); d=await drive(s); l=await s.libs()
-    ok('answered yes: patched copy with its DLL, scores kept','m/d3d9.dll' in d['files'] and l[H7]['ch'].get('m/score.dat')=='S',(r,l[H7]))
+    ok('told about its graphics DLL','d3d9.dll, which replaces' in s.dialogs[-1],s.dialogs); ok('answered yes: patched copy with its DLL, scores kept','m/d3d9.dll' in d['files'] and l[H7]['ch'].get('m/score.dat')=='S',(r,l[H7]))
 async def six(s):
     "Touhou 6: Japanese names, English edition beside it"
     await begin(s); f=g06(root='k/'); f['k/東方紅魔郷.exe']=big('O6'); e=g06e(root='k/'); e['k/th06e.exe']=big('E6'); await s.add(zp({**f,**e,'k/d3d9.dll':b'1'})); d=await drive(s,H+'-th06'); ok('Japanese original chosen',d['run']=='k/東方紅魔郷.exe' and d['views'][0]['kind']=='original' and 'k/d3d9.dll' not in d['files'],d['views'])

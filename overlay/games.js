@@ -176,6 +176,9 @@
   const NOT_THE_GAME = /^(custom|vpatch|thprac|unins|setup|install|config|thcrap|update)/i;
   const LARGEST_PROGRAM = 6 * 1048576; // every known one is below 2.4 MB
   // DLLs that Windows brings itself. Beside a game they are always an addition (ENB, ReShade, cheats, translations).
+  // Measured 2026-12-29: the emulator's Wine really takes d3d8, d3d9, dxgi and ddraw from the game's folder, and then
+  // the site's own fast d3d8.dll is not used. It ignores the others there.
+  const GRAPHICS_DLL = /^(d3d8|d3d9|dxgi|ddraw)\.dll$/i;
   const MOD_DLL = /^(d3d(8|9|10|10_1|10core|11|12)|dxgi|ddraw|dinput8?|dsound|opengl32|winmm|version|xinput\w*|d3dimm)\.dll$/i;
   const OTHER_COPY = /(^|[^a-z])(eng?|english|translated|translation|patched|patch|mod|modded|thcrap|backup|old|cheat|hack)([^a-z]|$)/i;
 
@@ -277,8 +280,10 @@
     for (const { quality, named, ...option } of options) {
       if (views.some((view) => view.profileId === option.profileId)) continue;
       // A changed program may need its DLLs, so only an original loses them.
-      option.hide = option.kind === 'original'
-        ? [...folders.get(option.root).values()].filter((f) => MOD_DLL.test(nameOf(f.path))).map((f) => f.path) : [];
+      const mods = [...folders.get(option.root).values()].map((f) => f.path).filter((path) => MOD_DLL.test(nameOf(path)))
+        .sort((a, b) => fold(a).localeCompare(fold(b)));
+      option.hide = option.kind === 'original' ? mods : [];
+      option.graphics = option.kind === 'original' ? [] : mods.filter((path) => GRAPHICS_DLL.test(nameOf(path)));
       views.push(option);
     }
     return views;
@@ -287,13 +292,15 @@
   // One or two sentences for the page.
   function explain(view) {
     const program = nameOf(view.source);
+    const list = (paths) => paths.map(nameOf).join(', ');
     const where = view.source === view.run ? '' : `, stored as "${view.source}"`;
-    const hidden = view.hide.length ? ` Left out: ${view.hide.map(nameOf).join(', ')} (added by a mod).` : '';
+    const hidden = view.hide.length ? ` Left out: ${list(view.hide)} (added by a mod).` : '';
+    const replaced = view.graphics.length ? ` It comes with ${list(view.graphics)}, which replaces this site's own graphics part, so it may be slow or not start.` : '';
     if (view.kind === 'original') return `Original version ${view.version} found${where}.${hidden}`;
-    if (view.kind === 'steam') return `This is the Steam version ${view.version}. Its copy protection needs Steam, so it will probably not start here.`;
-    if (view.kind === 'translated' || view.translatedData) return `Only a patched ${program} was found${view.variety ? ` (${view.variety.replace(/ \(not recommended\)/, '')})` : ''}, not the original.`;
-    if (view.kind === 'modified') return `Only a changed ${program} was found (${view.variety}), not the original.`;
-    return `${program} is not a version this site knows. It may have been changed by a patch.`;
+    if (view.kind === 'steam') return `This is the Steam version ${view.version}. Its copy protection needs Steam, so it will probably not start here.${replaced}`;
+    if (view.kind === 'translated' || view.translatedData) return `Only a patched ${program} was found${view.variety ? ` (${view.variety.replace(/ \(not recommended\)/, '')})` : ''}, not the original.${replaced}`;
+    if (view.kind === 'modified') return `Only a changed ${program} was found (${view.variety}), not the original.${replaced}`;
+    return `${program} is not a version this site knows. It may have been changed by a patch.${replaced}`;
   }
 
   function describe(result) {

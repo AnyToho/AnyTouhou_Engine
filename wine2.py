@@ -1,17 +1,17 @@
 import os,sys; os.environ['URL']='http://localhost:8766/'
 from lib import *
 BR=os.environ['BR']; sys.argv=sys.argv[:1]; H7='anytouhou-library-th07'
-e=lambda n:open(n,'rb').read(); O,M,D=e('orig.exe'),e('mod.exe'),e('version.dll'); READY="(()=>{try{return !!window.FS.lookupPath('/boxedwine.zip').node&&!document.getElementById('run-exe').disabled}catch{return false}})()"
+e=lambda n:open(n,'rb').read(); O,M,D=e('orig.exe'),e('mod.exe'),e('d3d8.dll'); READY="(()=>{try{return !!window.FS.lookupPath('/boxedwine.zip').node&&!document.getElementById('run-exe').disabled}catch{return false}})()"
 BASE="/cached|ready|Downloaded|loaded/i.test(document.getElementById('base-status').textContent)"
 async def real(s):
     "real Wine: which copy starts, and is the mod loaded"
     d=blob('d',60000)
-    cases=[('clean + mod DLL',{'P/th07.exe':O,'P/th07.dat':d,'P/version.dll':D},'','P','ORIG;',False),
+    cases=[('clean + mod DLL',{'P/th07.exe':O,'P/th07.dat':d,'P/d3d8.dll':D},'','P','ORIG;',False),
      ('en and jp',{'en/th07.exe':M,'en/th07.dat':d,'jp/th07.exe':O,'jp/th07.dat':d},'','jp','ORIG;',False),
-     ('.bak',{'P/th07.exe':M,'P/th07.dat':d,'P/version.dll':D,'P/th07.exe.bak':O},'','P','ORIG;',False),
+     ('.bak',{'P/th07.exe':M,'P/th07.dat':d,'P/d3d8.dll':D,'P/th07.exe.bak':O},'','P','ORIG;',False),
      ('Japanese folder',{'東方妖々夢/th07.exe':M,'東方妖々夢/th07.dat':d,'東方妖々夢/原本/東方妖々夢.exe':O},'','東方妖々夢','ORIG;',False),
-     ('only patched, with its DLL',{'P/th07.exe':M,'P/th07.dat':d,'P/version.dll':D},'','P','MOD;',True),
-     ('switched off with original=0',{'P/th07.exe':M,'P/th07.dat':d,'P/version.dll':D,'P/th07.exe.bak':O},'&original=0','P','MOD;',True)]
+     ('only patched, with its DLL',{'P/th07.exe':M,'P/th07.dat':d,'P/d3d8.dll':D},'','P','MOD;',True),
+     ('switched off with original=0',{'P/th07.exe':M,'P/th07.dat':d,'P/d3d8.dll':D,'P/th07.exe.bak':O},'&original=0','P','MOD;',True)]
     for name,f,q,root,want,mod in cases:
         for attempt in range(3):
             s.dir=tempfile.mkdtemp(); kw={'args':['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']} if s.b=='chromium' else {}

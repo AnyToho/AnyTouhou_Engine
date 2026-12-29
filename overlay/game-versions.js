@@ -1,5 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
-// Copyright (c) 2026 ToFo (GitHub: AnyToho) for this file's form. The fingerprints were collected by the Touhou Patch
+// The fingerprints were collected by the Touhou Patch
 // Center community: base_tsa/versions.js of https://github.com/thpatch/thcrap-tsa, commit 1a4e2411 (2026-12-18).
 // SHA-256 of each known game program: [version, what it is]. Used by games.js to tell an original from a changed one.
 (() => {
