@@ -1,0 +1,14 @@
+# session - random long session compared with a simple model
+  BREAK session ran   -> Traceback (most recent call last):
+  File "/home/runner/work/AnyTouhou_Engine/AnyTouhou_Engine/lib.py", line 98, in run
+    try: await asyncio.wait_for(t(s),1500)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/runner/work/AnyTouhou_Engine/AnyTouhou_Engine/t3.py", line 39, in session
+    n=[k for k,v in (await s.libs()).items() if v and {'one':'u1','two':'u2'}.get(v['files'][0].split('/')[0],v['game'])==g][0]
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+0 ok, 1 broken
