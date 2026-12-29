@@ -55,7 +55,7 @@ class S:
         pg=pg or s.pg
         for _ in range(4):
             try:
-                await pg.wait_for_function("window.Dock&&Dock.games&&window.T&&!/Checking/.test(document.getElementById('saved-name').textContent)&&!document.getElementById('launch').disabled&&document.readyState==='complete'",timeout=20000); await pg.wait_for_timeout(500)
+                await pg.wait_for_function("window.crossOriginIsolated&&window.Dock&&Dock.games&&window.T&&!/Checking/.test(document.getElementById('saved-name').textContent)&&!document.getElementById('launch').disabled&&document.readyState==='complete'",timeout=20000); await pg.wait_for_timeout(500)
                 if await pg.evaluate("!!window.T&&!/Checking/.test(document.getElementById('saved-name').textContent)"): return
             except Exception as e: err=e
         raise err

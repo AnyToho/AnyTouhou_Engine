@@ -5,21 +5,26 @@ jobs:
   lab:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
-    strategy: {fail-fast: false, matrix: {browser: [chromium, webkit]}}
-    env: {BR: "${{ matrix.browser }}"}
+    strategy: {fail-fast: false, matrix: {job: [main1, main2, many1, many2, killwk, restcr]}}
+    env: {J: "${{ matrix.job }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with: {repository: AnyToho/AnyTouhou, path: site}
       - run: |
-          cp -R overlay/. site/; python3 -m pip install --break-system-packages playwright==1.49.1 2>&1 | tail -1
+          export BR=webkit; [ $J = restcr ] && export BR=chromium
+          python3 -m pip install --break-system-packages playwright==1.49.1 2>&1 | tail -1
           python3 -m playwright install --with-deps $BR 2>&1 | tail -2
-          sudo apt-get install -y gcc-mingw-w64-i686-win32 2>&1 | tail -1 || sudo apt-get install -y gcc-mingw-w64-i686 2>&1 | tail -1
-          for n in th06 th07 th128; do i686-w64-mingw32-gcc -O1 -s -static -DNAME="\"$n\"" -o $n.exe game.c; done; ls -l *.exe
+          case $J in main*) ;; *) cp -R overlay/. site/;; esac
           mkdir pub; cp -R site plain; (cd plain && python3 -m http.server 8790 >/dev/null 2>&1 &)
-          curl -sSL --retry 3 -o site/base.zip https://huggingface.co/datasets/AnyToho/boxedwine-base/resolve/main/TinyCore15Wine11.0-web-ja.zip
-          perl -pi -e "s#ROOT_ZIP_URL = .https[^;]*;#ROOT_ZIP_URL = 'base.zip';#" site/app.js; (cd site && python3 ../serve.py >/dev/null 2>&1 &); sleep 2
-          timeout 1300 python3 wine.py > pub/wine.txt 2>&1 || true
-          (timeout 500 python3 t1.py > pub/t1.txt 2>&1 & timeout 500 python3 t2.py > pub/t2.txt 2>&1 & SEED=11 STEPS=80 timeout 500 python3 t3.py > pub/t3a.txt 2>&1 & SEED=12 STEPS=80 timeout 500 python3 t3.py > pub/t3b.txt 2>&1 & wait) || true
-          cd pub; git init -q; git config user.name bot; git config user.email noreply@github.com; git checkout -q -b "patchlab-out-$BR"; git add -A; git commit -qm "${{ github.sha }}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "patchlab-out-$BR"
+          case $J in main*|many*)
+            sudo apt-get install -y gcc-mingw-w64-i686-win32 2>&1 | tail -1
+            for n in th07 th128; do i686-w64-mingw32-gcc -O1 -s -static -DNAME="\"$n\"" -o $n.exe game.c; done
+            curl -sSL --retry 3 -o site/base.zip https://huggingface.co/datasets/AnyToho/boxedwine-base/resolve/main/TinyCore15Wine11.0-web-ja.zip
+            perl -pi -e "s#ROOT_ZIP_URL = .https[^;]*;#ROOT_ZIP_URL = 'base.zip';#" site/app.js; (cd site && python3 ../serve.py >/dev/null 2>&1 &); sleep 2
+            MODE=${J%?} SH=${J: -1} N=30 timeout 1000 python3 loop.py > pub/out.txt 2>&1 || true;;
+          killwk) sleep 2; timeout 1000 python3 t2.py killed > pub/out.txt 2>&1 || true;;
+          restcr) sleep 2; (timeout 900 python3 t2.py > pub/a.txt 2>&1 & for i in 11 13 14; do SEED=$i STEPS=100 timeout 900 python3 t3.py > pub/b$i.txt 2>&1 & done; wait) || true; cat pub/a.txt pub/b*.txt > pub/out.txt;;
+          esac
+          cd pub; git init -q; git config user.name bot; git config user.email noreply@github.com; git checkout -q -b "patchlab-out-$J"; git add -A; git commit -qm "${{ github.sha }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "patchlab-out-$J"
