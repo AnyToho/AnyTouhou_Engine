@@ -1,0 +1,14 @@
+# refuse - storage refuses the n-th write, for every n, once and from then on
+   PAGEERROR Failed to execute 'put' on 'IDBObjectStore': The transaction has finished.
+   PAGEERROR Failed to execute 'put' on 'IDBObjectStore': The transaction has finished.
+  ok    56 refused writes, scores and game intact every time
+      Install cancelled. Your previously saved game was not changed.
+      Install failed during "Finalizing the installation": The storage transaction was aborted. Your previously save
+      Install failed during "Validating its contents": The storage transaction was aborted. Your previously saved ga
+      Install failed during "Writing to storage": The storage transaction was aborted. Your previously saved game wa
+      installed
+# killed - browser killed at the n-th write, for every n, while installing another copy and while installing a new game
+   kills that hit the exact write: 25
+  ok    52 of 52 kills survived
+      Ready.
+2 ok, 0 broken
