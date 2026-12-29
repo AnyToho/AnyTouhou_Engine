@@ -1,0 +1,5 @@
+# killed - browser killed at the n-th write, for every n, while installing another copy and while installing a new game
+   kills that hit the exact write: 25
+  ok    52 of 52 kills survived
+      Ready.
+1 ok, 0 broken
