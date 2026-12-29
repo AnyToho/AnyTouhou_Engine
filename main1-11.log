@@ -1,0 +1,518 @@
+10:55:23.443 [resource] script http://localhost:8766/coi-serviceworker.js (9 ms, 0 bytes transferred)
+10:55:23.447 [resource] link http://localhost:8766/styles.css?v=20261216c (13 ms, 0 bytes transferred)
+10:55:23.447 [resource] script http://localhost:8766/anytouhou-perfprobe.js?v=2 (10 ms, 0 bytes transferred)
+10:55:23.447 [resource] script http://localhost:8766/fsfs.js?v=20261209x (11 ms, 0 bytes transferred)
+10:55:23.447 [resource] script http://localhost:8766/boxedwine-shell.js?v=20261209x (11 ms, 0 bytes transferred)
+10:55:23.447 [resource] script http://localhost:8766/archive.js?v=20261210d (16 ms, 0 bytes transferred)
+10:55:23.447 [resource] script http://localhost:8766/thcrap-bake.js?v=20261228c (16 ms, 0 bytes transferred)
+10:55:23.448 [resource] script http://localhost:8766/thcrap-repos.js?v=20261228j (17 ms, 0 bytes transferred)
+10:55:23.448 [resource] script http://localhost:8766/games.js?v=20261216c (17 ms, 0 bytes transferred)
+10:55:23.448 [resource] script http://localhost:8766/storage.js?v=20261209x (18 ms, 0 bytes transferred)
+10:55:23.448 [resource] script http://localhost:8766/installer.js?v=20261227b (18 ms, 0 bytes transferred)
+10:55:23.448 [resource] script http://localhost:8766/anytouhou-midi.js?v=20261228i (16 ms, 0 bytes transferred)
+10:55:23.448 [resource] script http://localhost:8766/app.js?v=20261229b (19 ms, 300 bytes transferred)
+10:55:23.448 [env] Build 20261229b (Boxedwine 26R2, Wine 11 image)
+10:55:23.448 [env] Browser: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15
+10:55:23.448 [env] Device: memory class normal, deviceMemory not given, pointer fine (mouse), fullscreen yes, wake lock yes, cache files for engine jitLean
+10:55:23.448 [env] URLhttp://localhost:8766/?english=0; screen 1280x720 @1x; touch points 0
+10:55:23.448 [env] crossOriginIsolated=true; SharedArrayBuffer=true; service worker active=false; cores=4
+10:55:23.448 [stall] Stall watch is on: when the page stands still for 250 ms or more there is a [stall] line, when the game shows no new picture for 250 ms or more a [freeze] line, each with the likely cause.
+10:55:23.452 [memory] Memory report: most browsers (Safari and Firefox for sure) cannot tell a page its total memory, so these numbers are added up from what is measurable. The real total is higher (browser overhead and the machine code made from the JIT are not counted). Example: on an iPad (A12, Safari 18.2) the tab used 1.65 GB while this report said 697 MB, so count on roughly 2-2.5x the added-up number. JIT code here is WebAssembly; the browser keeps it and makes machine code from it.
+10:55:23.454 [memory] added up 0.0 MB (highest 0.0 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 0.0 MB
+10:55:23.486 [page] pageshow
+10:55:23.560 [resource] css http://localhost:8766/bg.jpg?v=2 (21 ms, 0 bytes transferred)
+10:55:23.567 [storage] Saved game: 5797_g1.zip
+10:55:23.578 [storage] Storage: database "anytouhou-fulllog" v1: chunks=54
+10:55:23.583 [storage] Storage: database "anytouhou-library" v1: changes=3, chunks=2, installs=1, meta=1
+10:55:23.585 [storage] Storage: database "boxedwine-wasm-jit" v1: blocks=0
+10:55:23.586 [storage] Storage: database "/root-w11" v21: FILE_DATA=41
+10:55:23.587 [storage] Storage: database "danmaku-dock-cache" v1: files=1
+10:55:23.911 [stall] no frame drawn for 276 ms; 50 ms timer was up to 0 ms late; the page's timers kept running, so only drawing/compositing was held up; site jobs in that time: none over 15 ms
+10:55:23.929 [memory] Lean: memory tidied at page start (the page before this one): full collection done after 478 ms (13 rounds, longest pause 1 ms).
+10:55:23.931 [storage] IndexedDB danmaku-dock-cache: readonly request
+10:55:23.931 [storage] IndexedDB danmaku-dock-cache: readonly complete
+10:55:23.936 [base-image] Loaded from cache (100.9 MB, read when needed).
+10:55:24.189 [input] pointerdown mouse #1 on #launch at 140,360
+10:55:24.190 [input] pointerup mouse #1 on #launch at 140,360
+10:55:24.190 [ui] click #launch Launch
+10:55:24.200 [status] Checking Boxedwine files…
+10:55:24.200 [network] HEAD boxedwine-jit-snd.js?v=20261229b
+10:55:24.207 [network] HEAD boxedwine-jit-snd.js?v=20261229b → HTTP 200, length 326906
+10:55:24.207 [network] HEAD boxedwine-jit-snd.wasm?v=20261229b
+10:55:24.208 [resource] fetch http://localhost:8766/boxedwine-jit-snd.js?v=20261229b (3 ms, 300 bytes transferred)
+10:55:24.210 [network] HEAD boxedwine-jit-snd.wasm?v=20261229b → HTTP 200, length 4431340
+10:55:24.210 [network] HEAD reg-sound.zip
+10:55:24.210 [resource] fetch http://localhost:8766/boxedwine-jit-snd.wasm?v=20261229b (1 ms, 300 bytes transferred)
+10:55:24.214 [network] HEAD reg-sound.zip → HTTP 200, length 5507
+10:55:24.214 [network] HEAD dsound-fix.zip
+10:55:24.214 [resource] fetch http://localhost:8766/reg-sound.zip (2 ms, 300 bytes transferred)
+10:55:24.217 [network] HEAD dsound-fix.zip → HTTP 200, length 127803
+10:55:24.217 [network] HEAD d3d8wrap-radapt0.zip
+10:55:24.218 [resource] fetch http://localhost:8766/dsound-fix.zip (2 ms, 300 bytes transferred)
+10:55:24.221 [network] HEAD d3d8wrap-radapt0.zip → HTTP 200, length 113136
+10:55:24.221 [status] Waiting for the base Wine image…
+10:55:24.224 [network] HEAD http://localhost:8766/wasm-jit-grouped-jitLean.zip
+10:55:24.227 [resource] fetch http://localhost:8766/d3d8wrap-radapt0.zip (3 ms, 300 bytes transferred)
+10:55:24.233 [network] HEAD http://localhost:8766/wasm-jit-grouped-jitLean.zip → HTTP 404, length 335
+10:55:24.235 [network] HEAD http://localhost:8766/wasm-jit-modules-jitLean.zip
+10:55:24.235 [resource] fetch http://localhost:8766/wasm-jit-grouped-jitLean.zip (2 ms, 300 bytes transferred)
+10:55:24.240 [network] HEAD http://localhost:8766/wasm-jit-modules-jitLean.zip → HTTP 404, length 335
+10:55:24.241 [network] HEAD http://localhost:8766/wasm-jit-modules.zip
+10:55:24.241 [resource] fetch http://localhost:8766/wasm-jit-modules-jitLean.zip (4 ms, 300 bytes transferred)
+10:55:24.242 [network] HEAD http://localhost:8766/wasm-jit-modules.zip → HTTP 404, length 335
+10:55:24.243 [jit] JIT cache: blocks translated during play are not kept in memory or written to browser storage (?jitkeep=1 keeps them)
+10:55:24.243 [jit] JIT cache: no cache file next to the page, the game translates code itself
+10:55:24.243 [resource] fetch http://localhost:8766/wasm-jit-modules.zip (1 ms, 300 bytes transferred)
+10:55:24.245 [jit] Wine registry: no saved copies; Wine starts from reg-sound.zip (near-empty registry + sound device class)
+10:55:24.245 [env] Engine build: jitSnd (new exception format supported, older format supported); shell parameters: auto=false&resolution=640x480&sound=true&overlay=d3d8wrap-radapt0.zip;reg-sound.zip;dsound-fix.zip
+10:55:24.245 [status] Loading Boxedwine…
+10:55:24.252 [resource] script http://localhost:8766/boxedwine-jit-snd.js?v=20261229b (2 ms, 327206 bytes transferred)
+10:55:24.265 [engine-status] Preparing... (0/1)
+10:55:24.266 [network] GET boxedwine-jit-snd.wasm?v=20261229b
+10:55:24.266 [app] Engine output hooks are still in place after loading the engine.
+10:55:24.312 [network] GET boxedwine-jit-snd.wasm?v=20261229b → HTTP 200, length 4431340
+10:55:24.325 [resource] fetch http://localhost:8766/boxedwine-jit-snd.wasm?v=20261229b (18 ms, 4431640 bytes transferred)
+10:55:24.406 [console.log] running initial setup
+10:55:24.406 [console.log] setting root fs storage mode to: INDEXED_DB
+10:55:24.407 [console.log] setting auto run to: false
+10:55:24.407 [console.log] setting load Desktop to: false
+10:55:24.407 [console.log] setting root zip file to: boxedwine.zip
+10:55:24.407 [console.log] setting overlay zip file(s) to: d3d8wrap-radapt0.zip,reg-sound.zip,dsound-fix.zip
+10:55:24.407 [console.log] not setting app zip file
+10:55:24.408 [console.log] not setting cdrom ISO file
+10:55:24.408 [console.log] not setting program to execute
+10:55:24.408 [console.log] setting sound to: true
+10:55:24.409 [console.log] setting audioFreq to: 11025
+10:55:24.409 [console.log] setting BPP to: 32
+10:55:24.409 [console.log] setting skipFrameFPS to: 0
+10:55:24.410 [console.log] setting Resolution to: 640x480
+10:55:24.410 [console.log] networking disabled
+10:55:24.410 [engine-status] Preparing... (0/1)
+10:55:24.410 [engine-status] Preparing... (0/2)
+10:55:24.411 [console.log] Use Storage mode: INDEXED_DB
+10:55:24.411 [console.log] Use Root FS storage mode: INDEXED_DB
+10:55:24.413 [network] GET wasm-jit-modules-jitLean.zip (this engine's own JIT cache)
+10:55:24.417 [network] GET wasm-jit-modules-jitLean.zip → HTTP 404, length 335
+10:55:24.417 [network] GET wasm-jit-modules.zip
+10:55:24.417 [resource] fetch http://localhost:8766/wasm-jit-modules-jitLean.zip (1 ms, 635 bytes transferred)
+10:55:24.420 [network] GET wasm-jit-modules.zip → HTTP 404, length 335
+10:55:24.420 [engine-status] Preparing... (1/2)
+10:55:24.420 [resource] fetch http://localhost:8766/wasm-jit-modules.zip (1 ms, 635 bytes transferred)
+10:55:24.437 [network] GET d3d8wrap-radapt0.zip
+10:55:24.441 [network] GET d3d8wrap-radapt0.zip → HTTP 200, length 113136
+10:55:24.443 [console.log] File created://d3d8wrap-radapt0.zip
+10:55:24.443 [network] GET reg-sound.zip
+10:55:24.443 [resource] fetch http://localhost:8766/d3d8wrap-radapt0.zip (1 ms, 113436 bytes transferred)
+10:55:24.446 [network] GET reg-sound.zip → HTTP 200, length 5507
+10:55:24.449 [console.log] File created://reg-sound.zip
+10:55:24.449 [network] GET dsound-fix.zip
+10:55:24.449 [resource] fetch http://localhost:8766/reg-sound.zip (2 ms, 5807 bytes transferred)
+10:55:24.452 [network] GET dsound-fix.zip → HTTP 200, length 127803
+10:55:24.452 [console.log] File created://dsound-fix.zip
+10:55:24.453 [console.log] File created://boxedwine.zip
+10:55:24.453 [resource] fetch http://localhost:8766/dsound-fix.zip (1 ms, 128103 bytes transferred)
+10:55:25.161 [memory] Lean: memory tidied after loading the engine: full collection done after 594 ms (19 rounds, longest pause 2 ms).
+10:55:25.337 [memory] Lean: 179 pieces of the Wine image loaded in advance (45 MB of 96 MB).
+10:55:25.337 [status] Loading the game into the emulator…
+10:55:25.337 [memory] Device memory class: normal (browser does not say)
+10:55:25.337 [memory] Lazy files are on: big game files stay in browser storage and are read when the game asks for them.
+10:55:25.337 [english] English patch is off (?english=0).
+10:55:25.348 [install] Loading the game into the emulator 1/2: th07/th07.exe (43520 bytes)
+10:55:25.354 [install] Loading the game into the emulator 2/2: th07/th07.dat (60000 bytes)
+10:55:25.359 [install] Game loaded and checked in the emulator drive ({"reading":1,"loading":19} ms).
+10:55:25.360 [files] Programs found: /game/th07/th07.exe
+10:55:25.360 [status] Ready. Check the program, then press Run.
+10:55:25.809 [memory] added up 46 MB (highest 46 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB, about 0.5 MB of it used | game files 0.1 MB | other files 0.3 MB | Wine image 45 MB of 96 MB in memory, 0.0 MB of it kept for later (0 reads waited for, 0 ms, slowest 0 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time)
+10:55:25.897 [input] pointerdown mouse #1 on #run-exe at 1185,468
+10:55:25.897 [input] pointerup mouse #1 on #run-exe at 1185,468
+10:55:25.897 [ui] click #run-exe Run
+10:55:25.946 [app] Running /game/th07/th07.exe; resolution 640x480, sound true, Japanese locale true
+10:55:25.946 [ui] click #openModalExeClick 
+10:55:25.947 [console.log] Emulator params:-root,/root-w11,-zip,d3d8wrap-radapt0.zip,-zip,reg-sound.zip,-zip,dsound-fix.zip,-zip,boxedwine.zip,-mount_drive,/d_drive-game,d,-resolution,640x480,-audioFreq,44100,-disableHideCursor,-env,LC_ALL=ja_JP.UTF-8,-w,/home/username/.wine/dosdevices/d:/game/th07,/bin/wine,th07.exe
+10:55:25.947 [engine-status] Running...
+10:55:25.948 [status] Started.
+10:55:25.948 [app] Sound output started with Run: 44100 Hz, the call took 47 ms, running after 50 ms
+10:55:25.978 [engine] Starting ...
+10:55:25.983 [engine] Command line arguments: "./boxedwine" "-root" "/root-w11" "-zip" "d3d8wrap-radapt0.zip" "-zip" "reg-sound.zip" "-zip" "dsound-fix.zip" "-zip" "boxedwine.zip" "-mount_drive" "/d_drive-game" "d" "-resolution" "640x480" "-audioFreq" "44100" "-disableHideCursor" "-env" "LC_ALL=ja_JP.UTF-8" "-w" "/home/username/.wine/dosdevices/d:/game/th07" "/bin/wine" "th07.exe"
+10:55:25.986 [engine] BoxedWine build timestamp: Jan 13 2026 15:56:07
+10:55:25.986 [engine] Using root directory: /root-w11
+10:55:26.041 [engine] Using zip file system: d3d8wrap-radapt0.zip
+10:55:26.041 [engine] Using zip file system: reg-sound.zip
+10:55:26.041 [engine] Using zip file system: dsound-fix.zip
+10:55:26.041 [engine] Using zip file system: boxedwine.zip
+10:55:26.046 [engine] Resolution set to: 640x480
+10:55:26.050 [engine] Loaded d3d8wrap-radapt0.zip in 4 ms
+10:55:26.051 [engine] Loaded reg-sound.zip in 1 ms
+10:55:26.052 [engine] Loaded dsound-fix.zip in 1 ms
+10:55:26.161 [engine] Loaded boxedwine.zip in 109 ms
+10:55:26.216 [engine] Launching "/bin/wine" "th07.exe" 
+10:55:26.294 [stall] no frame drawn for 345 ms; 50 ms timer was up to 285 ms late; the page's code was blocked the whole time (engine or page work, or Safari paused the page); site jobs in that time: none over 15 ms
+10:55:26.357 [engine] [WASM JIT] first JIT block executed, tableIdx: 13599
+10:55:28.659 [console.log] [WASM JIT batching] compiledBlocks=1000 browserModules=187 functionsPerGroup=10.9 mapped=880 anonymous=120 rawBytes=6083059 mergedBytes=3571100 flushes[count=0 bytes=1 urgent=77 processCap=0] groups[live=78 created=78 released=0] cancelled=6 failed=0 tiny[deferred=12 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+10:55:30.029 [console.log] [WASM JIT batching] compiledBlocks=2000 browserModules=284 functionsPerGroup=10.3 mapped=1878 anonymous=122 rawBytes=11359328 mergedBytes=7512248 flushes[count=0 bytes=2 urgent=171 processCap=0] groups[live=173 created=173 released=0] cancelled=6 failed=0 tiny[deferred=12 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+10:55:31.296 [console.log] [WASM JIT batching] compiledBlocks=3000 browserModules=374 functionsPerGroup=10.1 mapped=2878 anonymous=122 rawBytes=15830152 mergedBytes=10447961 flushes[count=0 bytes=2 urgent=261 processCap=0] groups[live=263 created=263 released=0] cancelled=6 failed=0 tiny[deferred=12 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+10:55:32.233 [console.log] [WASM JIT batching] compiledBlocks=4000 browserModules=444 functionsPerGroup=11.1 mapped=3878 anonymous=122 rawBytes=19429872 mergedBytes=12819802 flushes[count=1 bytes=2 urgent=330 processCap=0] groups[live=333 created=333 released=0] cancelled=6 failed=0 tiny[deferred=12 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+10:55:33.292 [console.log] [WASM JIT batching] compiledBlocks=5000 browserModules=532 functionsPerGroup=11.1 mapped=4871 anonymous=129 rawBytes=24258805 mergedBytes=16356062 flushes[count=3 bytes=3 urgent=410 processCap=0] groups[live=210 created=416 released=206] cancelled=127 failed=0 tiny[deferred=14 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+10:55:34.250 [console.log] [WASM JIT batching] compiledBlocks=6000 browserModules=623 functionsPerGroup=11.1 mapped=5871 anonymous=129 rawBytes=28643093 mergedBytes=19375302 flushes[count=4 bytes=3 urgent=500 processCap=0] groups[live=301 created=507 released=206] cancelled=127 failed=0 tiny[deferred=14 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+10:55:35.209 [console.log] [WASM JIT batching] compiledBlocks=7000 browserModules=704 functionsPerGroup=11.2 mapped=6871 anonymous=129 rawBytes=33521827 mergedBytes=22984278 flushes[count=4 bytes=5 urgent=579 processCap=0] groups[live=382 created=588 released=206] cancelled=130 failed=0 tiny[deferred=14 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+10:55:35.291 [engine] [?25lD[?25h[?25lO[?25h[?25lN[?25h[?25lE[?25h[?25l[K[1C[?25h[?25lt[?25h[?25lh[?25h[?25l0[?25h[?25l7[?25h[?25l[K[1C[?25h[?25lC[?25h[?25l:[?25h[?25l\[?25h[?25lu[?25h[?25ls[?25h[?25le[?25h[?25lr[?25h[?25ls[?25h[?25l\[?25h[?25lu[?25h[?25ls[?25h[?25le[?25h[?25lr[?25h[?25ln[?25h[?25la[?25h[?25lm[?25h[?25le[?25h[?25l\[?25h[?25lA[?25h[?25lp[?25h[?25lp[?25h[?25lD[?25h[?25la[?25h[?25lt[?25h[?25la[?25h[?25l\[?25h[?25lR[?25h[?25lo[?25h[?25la[?25h[?25lm[?25h[?25li[?25h[?25ln[?25h[?25lg[?25h[?25l\[?25h[?25lS[?25h[?25lh[?25h[?25la[?25h[?25ln[?25h[?25lg[?25h[?25lh[?25h[?25la[?25h[?25li[?25h[?25lA[?25h[?25ll[?25h[?25li[?25h[?25lc[?25h[?25le[?25h[?25l\[?25h[?25lt[?25h[?25lh[?25h[?25l0[?25h[?25l7[?25h[?25l\[?25h[?25ls[?25h[?25lc[?25h[?25lo[?25h[?25lr[?25h[?25le[?25h[?25l.[?25h[?25ld[?25h[?25la[?25h[?25lt[?25h
+10:55:35.957 [memory] added up 131 MB (highest 131 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB, about 64 MB of it used | game files 0.1 MB | other files 0.3 MB | Wine image 45 MB of 96 MB in memory, 0.0 MB of it kept for later (0 reads waited for, 0 ms, slowest 0 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time) | JIT code 22 MB in 382 groups (7000 blocks)
+10:55:35.959 [storage] Game file saved: th07/replay/r1.rpy
+10:55:35.960 [storage] Game file saved: th07/score.dat
+10:55:36.115 [engine] [MIPS] count=10 raw=28 avg=26 min=1 max=56 warmAvg=26 warmSamples=0
+10:55:36.306 [ui] click #stop Stop and reload
+10:55:36.306 [status] Saving…
+10:55:36.328 [page] pagehide
+──────── page loaded again ────────
+10:55:36.358 [resource] script http://localhost:8766/coi-serviceworker.js (2 ms, 300 bytes transferred)
+10:55:36.358 [resource] script http://localhost:8766/boxedwine-shell.js?v=20261209x (8 ms, 300 bytes transferred)
+10:55:36.358 [resource] script http://localhost:8766/anytouhou-perfprobe.js?v=2 (8 ms, 300 bytes transferred)
+10:55:36.358 [resource] script http://localhost:8766/fsfs.js?v=20261209x (8 ms, 300 bytes transferred)
+10:55:36.358 [resource] link http://localhost:8766/styles.css?v=20261216c (8 ms, 300 bytes transferred)
+10:55:36.358 [resource] script http://localhost:8766/archive.js?v=20261210d (8 ms, 300 bytes transferred)
+10:55:36.358 [resource] script http://localhost:8766/thcrap-bake.js?v=20261228c (9 ms, 300 bytes transferred)
+10:55:36.358 [resource] script http://localhost:8766/thcrap-repos.js?v=20261228j (9 ms, 300 bytes transferred)
+10:55:36.358 [resource] script http://localhost:8766/games.js?v=20261216c (10 ms, 300 bytes transferred)
+10:55:36.358 [resource] script http://localhost:8766/storage.js?v=20261209x (12 ms, 300 bytes transferred)
+10:55:36.358 [resource] script http://localhost:8766/installer.js?v=20261227b (8 ms, 300 bytes transferred)
+10:55:36.358 [resource] script http://localhost:8766/fsfs.js?v=20261209x (0 ms, 0 bytes transferred)
+10:55:36.358 [resource] script http://localhost:8766/boxedwine-shell.js?v=20261209x (0 ms, 0 bytes transferred)
+10:55:36.358 [resource] script http://localhost:8766/archive.js?v=20261210d (0 ms, 0 bytes transferred)
+10:55:36.358 [resource] script http://localhost:8766/thcrap-bake.js?v=20261228c (0 ms, 0 bytes transferred)
+10:55:36.358 [env] Build 20261229b (Boxedwine 26R2, Wine 11 image)
+10:55:36.358 [env] Browser: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15
+10:55:36.358 [env] Device: memory class normal, deviceMemory not given, pointer fine (mouse), fullscreen yes, wake lock yes, cache files for engine jitLean
+10:55:36.358 [env] URLhttp://localhost:8766/?english=0; screen 1280x720 @1x; touch points 0
+10:55:36.358 [env] crossOriginIsolated=true; SharedArrayBuffer=true; service worker active=false; cores=4
+10:55:36.358 [stall] Stall watch is on: when the page stands still for 250 ms or more there is a [stall] line, when the game shows no new picture for 250 ms or more a [freeze] line, each with the likely cause.
+10:55:36.359 [memory] Memory report: most browsers (Safari and Firefox for sure) cannot tell a page its total memory, so these numbers are added up from what is measurable. The real total is higher (browser overhead and the machine code made from the JIT are not counted). Example: on an iPad (A12, Safari 18.2) the tab used 1.65 GB while this report said 697 MB, so count on roughly 2-2.5x the added-up number. JIT code here is WebAssembly; the browser keeps it and makes machine code from it.
+10:55:36.360 [memory] added up 0.0 MB (highest 0.0 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 0.0 MB
+10:55:36.374 [page] pageshow
+10:55:36.375 [resource] script http://localhost:8766/anytouhou-midi.js?v=20261228i (9 ms, 300 bytes transferred)
+10:55:36.375 [resource] script http://localhost:8766/app.js?v=20261229b (9 ms, 300 bytes transferred)
+10:55:36.375 [resource] css http://localhost:8766/bg.jpg?v=2 (2 ms, 300 bytes transferred)
+10:55:36.383 [storage] Saved game: 5797_g1.zip
+10:55:36.431 [storage] Storage: database "anytouhou-fulllog" v1: chunks=63
+10:55:36.484 [storage] Storage: database "anytouhou-library" v1: changes=3, chunks=2, installs=1, meta=1
+10:55:36.485 [storage] Storage: database "/root-w11" v21: FILE_DATA=41
+10:55:36.486 [storage] Storage: database "boxedwine-wasm-jit" v1: blocks=0
+10:55:36.487 [storage] Storage: database "danmaku-dock-cache" v1: files=1
+10:55:36.674 [memory] Lean: memory tidied at page start (the page before this one): full collection done after 315 ms (9 rounds, longest pause 23 ms).
+10:55:36.675 [storage] IndexedDB danmaku-dock-cache: readonly request
+10:55:36.680 [storage] IndexedDB danmaku-dock-cache: readonly complete
+10:55:36.700 [base-image] Loaded from cache (100.9 MB, read when needed).
+10:55:37.066 [input] pointerdown mouse #1 on #launch at 140,529
+10:55:37.067 [input] pointerup mouse #1 on #launch at 140,529
+10:55:37.067 [ui] click #launch Launch
+10:55:37.071 [status] Checking Boxedwine files…
+10:55:37.071 [network] HEAD boxedwine-jit-snd.js?v=20261229b
+10:55:37.073 [network] HEAD boxedwine-jit-snd.js?v=20261229b → HTTP 200, length 326906
+10:55:37.073 [network] HEAD boxedwine-jit-snd.wasm?v=20261229b
+10:55:37.074 [resource] fetch http://localhost:8766/boxedwine-jit-snd.js?v=20261229b (1 ms, 300 bytes transferred)
+10:55:37.075 [network] HEAD boxedwine-jit-snd.wasm?v=20261229b → HTTP 200, length 4431340
+10:55:37.075 [network] HEAD reg-sound.zip
+10:55:37.075 [resource] fetch http://localhost:8766/boxedwine-jit-snd.wasm?v=20261229b (1 ms, 300 bytes transferred)
+10:55:37.077 [network] HEAD reg-sound.zip → HTTP 200, length 5507
+10:55:37.077 [network] HEAD dsound-fix.zip
+10:55:37.077 [resource] fetch http://localhost:8766/reg-sound.zip (1 ms, 300 bytes transferred)
+10:55:37.078 [network] HEAD dsound-fix.zip → HTTP 200, length 127803
+10:55:37.078 [network] HEAD d3d8wrap-radapt0.zip
+10:55:37.078 [resource] fetch http://localhost:8766/dsound-fix.zip (1 ms, 300 bytes transferred)
+10:55:37.083 [network] HEAD d3d8wrap-radapt0.zip → HTTP 200, length 113136
+10:55:37.083 [status] Waiting for the base Wine image…
+10:55:37.083 [network] HEAD http://localhost:8766/wasm-jit-grouped-jitLean.zip
+10:55:37.084 [resource] fetch http://localhost:8766/d3d8wrap-radapt0.zip (1 ms, 300 bytes transferred)
+10:55:37.089 [network] HEAD http://localhost:8766/wasm-jit-grouped-jitLean.zip → HTTP 404, length 335
+10:55:37.090 [network] HEAD http://localhost:8766/wasm-jit-modules-jitLean.zip
+10:55:37.090 [resource] fetch http://localhost:8766/wasm-jit-grouped-jitLean.zip (4 ms, 300 bytes transferred)
+10:55:37.091 [network] HEAD http://localhost:8766/wasm-jit-modules-jitLean.zip → HTTP 404, length 335
+10:55:37.091 [network] HEAD http://localhost:8766/wasm-jit-modules.zip
+10:55:37.092 [resource] fetch http://localhost:8766/wasm-jit-modules-jitLean.zip (1 ms, 300 bytes transferred)
+10:55:37.093 [network] HEAD http://localhost:8766/wasm-jit-modules.zip → HTTP 404, length 335
+10:55:37.094 [jit] JIT cache: blocks translated during play are not kept in memory or written to browser storage (?jitkeep=1 keeps them)
+10:55:37.094 [jit] JIT cache: no cache file next to the page, the game translates code itself
+10:55:37.094 [resource] fetch http://localhost:8766/wasm-jit-modules.zip (1 ms, 300 bytes transferred)
+10:55:37.097 [jit] Wine registry: no saved copies; Wine starts from reg-sound.zip (near-empty registry + sound device class)
+10:55:37.098 [env] Engine build: jitSnd (new exception format supported, older format supported); shell parameters: auto=false&resolution=640x480&sound=true&overlay=d3d8wrap-radapt0.zip;reg-sound.zip;dsound-fix.zip
+10:55:37.098 [status] Loading Boxedwine…
+10:55:37.106 [resource] script http://localhost:8766/boxedwine-jit-snd.js?v=20261229b (2 ms, 327206 bytes transferred)
+10:55:37.108 [engine-status] Preparing... (0/1)
+10:55:37.108 [network] GET boxedwine-jit-snd.wasm?v=20261229b
+10:55:37.109 [app] Engine output hooks are still in place after loading the engine.
+10:55:37.165 [network] GET boxedwine-jit-snd.wasm?v=20261229b → HTTP 200, length 4431340
+10:55:37.174 [resource] fetch http://localhost:8766/boxedwine-jit-snd.wasm?v=20261229b (18 ms, 4431640 bytes transferred)
+10:55:37.259 [console.log] running initial setup
+10:55:37.259 [console.log] setting root fs storage mode to: INDEXED_DB
+10:55:37.259 [console.log] setting auto run to: false
+10:55:37.259 [console.log] setting load Desktop to: false
+10:55:37.259 [console.log] setting root zip file to: boxedwine.zip
+10:55:37.259 [console.log] setting overlay zip file(s) to: d3d8wrap-radapt0.zip,reg-sound.zip,dsound-fix.zip
+10:55:37.259 [console.log] not setting app zip file
+10:55:37.260 [console.log] not setting cdrom ISO file
+10:55:37.260 [console.log] not setting program to execute
+10:55:37.260 [console.log] setting sound to: true
+10:55:37.260 [console.log] setting audioFreq to: 11025
+10:55:37.260 [console.log] setting BPP to: 32
+10:55:37.260 [console.log] setting skipFrameFPS to: 0
+10:55:37.260 [console.log] setting Resolution to: 640x480
+10:55:37.260 [console.log] networking disabled
+10:55:37.260 [engine-status] Preparing... (0/1)
+10:55:37.261 [engine-status] Preparing... (0/2)
+10:55:37.261 [console.log] Use Storage mode: INDEXED_DB
+10:55:37.261 [console.log] Use Root FS storage mode: INDEXED_DB
+10:55:37.262 [network] GET wasm-jit-modules-jitLean.zip (this engine's own JIT cache)
+10:55:37.265 [network] GET wasm-jit-modules-jitLean.zip → HTTP 404, length 335
+10:55:37.265 [network] GET wasm-jit-modules.zip
+10:55:37.265 [resource] fetch http://localhost:8766/wasm-jit-modules-jitLean.zip (1 ms, 635 bytes transferred)
+10:55:37.267 [network] GET wasm-jit-modules.zip → HTTP 404, length 335
+10:55:37.267 [engine-status] Preparing... (1/2)
+10:55:37.267 [resource] fetch http://localhost:8766/wasm-jit-modules.zip (1 ms, 635 bytes transferred)
+10:55:37.273 [network] GET d3d8wrap-radapt0.zip
+10:55:37.276 [network] GET d3d8wrap-radapt0.zip → HTTP 200, length 113136
+10:55:37.278 [console.log] File created://d3d8wrap-radapt0.zip
+10:55:37.278 [network] GET reg-sound.zip
+10:55:37.278 [resource] fetch http://localhost:8766/d3d8wrap-radapt0.zip (1 ms, 113436 bytes transferred)
+10:55:37.280 [network] GET reg-sound.zip → HTTP 200, length 5507
+10:55:37.282 [console.log] File created://reg-sound.zip
+10:55:37.282 [network] GET dsound-fix.zip
+10:55:37.283 [resource] fetch http://localhost:8766/reg-sound.zip (1 ms, 5807 bytes transferred)
+10:55:37.286 [network] GET dsound-fix.zip → HTTP 200, length 127803
+10:55:37.286 [console.log] File created://dsound-fix.zip
+10:55:37.287 [console.log] File created://boxedwine.zip
+10:55:37.287 [resource] fetch http://localhost:8766/dsound-fix.zip (1 ms, 128103 bytes transferred)
+10:55:37.656 [memory] Lean: memory tidied after loading the engine: full collection done after 247 ms (8 rounds, longest pause 1 ms).
+10:55:37.858 [memory] Lean: 179 pieces of the Wine image loaded in advance (45 MB of 96 MB).
+10:55:37.858 [status] Loading the game into the emulator…
+10:55:37.858 [memory] Device memory class: normal (browser does not say)
+10:55:37.858 [memory] Lazy files are on: big game files stay in browser storage and are read when the game asks for them.
+10:55:37.858 [english] English patch is off (?english=0).
+10:55:37.870 [install] Loading the game into the emulator 1/2: th07/th07.exe (43520 bytes)
+10:55:37.873 [install] Loading the game into the emulator 2/2: th07/th07.dat (60000 bytes)
+10:55:37.875 [install] Game loaded and checked in the emulator drive ({"reading":1,"loading":16} ms).
+10:55:37.876 [files] Programs found: /game/th07/th07.exe
+10:55:37.876 [status] Ready. Check the program, then press Run.
+10:55:38.198 [input] pointerdown mouse #1 on #run-exe at 1185,696
+10:55:38.199 [input] pointerup mouse #1 on #run-exe at 1185,696
+10:55:38.199 [ui] click #run-exe Run
+10:55:38.226 [app] Running /game/th07/th07.exe; resolution 640x480, sound true, Japanese locale true
+10:55:38.227 [ui] click #openModalExeClick 
+10:55:38.227 [console.log] Emulator params:-root,/root-w11,-zip,d3d8wrap-radapt0.zip,-zip,reg-sound.zip,-zip,dsound-fix.zip,-zip,boxedwine.zip,-mount_drive,/d_drive-game,d,-resolution,640x480,-audioFreq,44100,-disableHideCursor,-env,LC_ALL=ja_JP.UTF-8,-w,/home/username/.wine/dosdevices/d:/game/th07,/bin/wine,th07.exe
+10:55:38.227 [engine-status] Running...
+10:55:38.228 [status] Started.
+10:55:38.228 [app] Sound output started with Run: 44100 Hz, the call took 27 ms, running after 29 ms
+10:55:38.255 [engine] Starting ...
+10:55:38.262 [engine] Command line arguments: "./boxedwine" "-root" "/root-w11" "-zip" "d3d8wrap-radapt0.zip" "-zip" "reg-sound.zip" "-zip" "dsound-fix.zip" "-zip" "boxedwine.zip" "-mount_drive" "/d_drive-game" "d" "-resolution" "640x480" "-audioFreq" "44100" "-disableHideCursor" "-env" "LC_ALL=ja_JP.UTF-8" "-w" "/home/username/.wine/dosdevices/d:/game/th07" "/bin/wine" "th07.exe"
+10:55:38.265 [engine] BoxedWine build timestamp: Jan 13 2026 15:56:07
+10:55:38.265 [engine] Using root directory: /root-w11
+10:55:38.320 [engine] Using zip file system: d3d8wrap-radapt0.zip
+10:55:38.320 [engine] Using zip file system: reg-sound.zip
+10:55:38.320 [engine] Using zip file system: dsound-fix.zip
+10:55:38.320 [engine] Using zip file system: boxedwine.zip
+10:55:38.327 [engine] Resolution set to: 640x480
+10:55:38.331 [engine] Loaded d3d8wrap-radapt0.zip in 4 ms
+10:55:38.332 [engine] Loaded reg-sound.zip in 1 ms
+10:55:38.333 [engine] Loaded dsound-fix.zip in 1 ms
+10:55:38.439 [engine] Loaded boxedwine.zip in 106 ms
+10:55:38.520 [engine] Launching "/bin/wine" "th07.exe" 
+10:55:38.582 [stall] no frame drawn for 353 ms; 50 ms timer was up to 351 ms late; the page's code was blocked the whole time (engine or page work, or Safari paused the page); site jobs in that time: none over 15 ms
+10:55:38.669 [engine] [WASM JIT] first JIT block executed, tableIdx: 13599
+10:55:41.058 [console.log] [WASM JIT batching] compiledBlocks=1000 browserModules=187 functionsPerGroup=10.9 mapped=880 anonymous=120 rawBytes=6083059 mergedBytes=3571100 flushes[count=0 bytes=1 urgent=77 processCap=0] groups[live=78 created=78 released=0] cancelled=6 failed=0 tiny[deferred=12 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+10:55:42.495 [console.log] [WASM JIT batching] compiledBlocks=2000 browserModules=284 functionsPerGroup=10.3 mapped=1878 anonymous=122 rawBytes=11359328 mergedBytes=7512248 flushes[count=0 bytes=2 urgent=171 processCap=0] groups[live=173 created=173 released=0] cancelled=6 failed=0 tiny[deferred=12 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+10:55:43.815 [console.log] [WASM JIT batching] compiledBlocks=3000 browserModules=374 functionsPerGroup=10.1 mapped=2878 anonymous=122 rawBytes=15830152 mergedBytes=10447961 flushes[count=0 bytes=2 urgent=261 processCap=0] groups[live=263 created=263 released=0] cancelled=6 failed=0 tiny[deferred=12 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+10:55:44.806 [console.log] [WASM JIT batching] compiledBlocks=4000 browserModules=444 functionsPerGroup=11.1 mapped=3878 anonymous=122 rawBytes=19429872 mergedBytes=12819807 flushes[count=1 bytes=2 urgent=330 processCap=0] groups[live=333 created=333 released=0] cancelled=6 failed=0 tiny[deferred=12 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+10:55:45.935 [console.log] [WASM JIT batching] compiledBlocks=5000 browserModules=532 functionsPerGroup=11.1 mapped=4871 anonymous=129 rawBytes=24258805 mergedBytes=16356067 flushes[count=3 bytes=3 urgent=410 processCap=0] groups[live=210 created=416 released=206] cancelled=127 failed=0 tiny[deferred=14 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+10:55:46.942 [console.log] [WASM JIT batching] compiledBlocks=6000 browserModules=623 functionsPerGroup=11.1 mapped=5871 anonymous=129 rawBytes=28643093 mergedBytes=19375307 flushes[count=4 bytes=3 urgent=500 processCap=0] groups[live=301 created=507 released=206] cancelled=127 failed=0 tiny[deferred=14 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+10:55:47.958 [console.log] [WASM JIT batching] compiledBlocks=7000 browserModules=705 functionsPerGroup=11.2 mapped=6871 anonymous=129 rawBytes=33522847 mergedBytes=22989620 flushes[count=4 bytes=5 urgent=580 processCap=0] groups[live=383 created=589 released=206] cancelled=130 failed=0 tiny[deferred=14 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+10:55:48.053 [engine] [?25lD[?25h[?25lO[?25h[?25lN[?25h[?25lE[?25h[?25l[K[1C[?25h[?25lt[?25h[?25lh[?25h[?25l0[?25h[?25l7[?25h[?25l[K[1C[?25h[?25lC[?25h[?25l:[?25h[?25l\[?25h[?25lu[?25h[?25ls[?25h[?25le[?25h[?25lr[?25h[?25ls[?25h[?25l\[?25h[?25lu[?25h[?25ls[?25h[?25le[?25h[?25lr[?25h[?25ln[?25h[?25la[?25h[?25lm[?25h[?25le[?25h[?25l\[?25h[?25lA[?25h[?25lp[?25h[?25lp[?25h[?25lD[?25h[?25la[?25h[?25lt[?25h[?25la[?25h[?25l\[?25h[?25lR[?25h[?25lo[?25h[?25la[?25h[?25lm[?25h[?25li[?25h[?25ln[?25h[?25lg[?25h[?25l\[?25h[?25lS[?25h[?25lh[?25h[?25la[?25h[?25ln[?25h[?25lg[?25h[?25lh[?25h[?25la[?25h[?25li[?25h[?25lA[?25h[?25ll[?25h[?25li[?25h[?25lc[?25h[?25le[?25h[?25l\[?25h[?25lt[?25h[?25lh[?25h[?25l0[?25h[?25l7[?25h[?25l\[?25h[?25ls[?25h[?25lc[?25h[?25lo[?25h[?25lr[?25h[?25le[?25h[?25l.[?25h[?25ld[?25h[?25la[?25h[?25lt[?25h
+10:55:48.321 [engine] [MIPS] count=10 raw=26 avg=25 min=1 max=57 warmAvg=25 warmSamples=0
+10:55:48.454 [storage] Game file saved: th07/replay/r1.rpy
+10:55:48.456 [storage] Game file saved: th07/score.dat
+10:55:49.064 [ui] click #stop Stop and reload
+10:55:49.064 [status] Saving…
+10:55:49.084 [page] pagehide
+──────── page loaded again ────────
+10:55:49.114 [resource] script http://localhost:8766/coi-serviceworker.js (5 ms, 300 bytes transferred)
+10:55:49.114 [resource] link http://localhost:8766/styles.css?v=20261216c (4 ms, 300 bytes transferred)
+10:55:49.114 [resource] script http://localhost:8766/anytouhou-perfprobe.js?v=2 (5 ms, 300 bytes transferred)
+10:55:49.114 [resource] script http://localhost:8766/boxedwine-shell.js?v=20261209x (5 ms, 300 bytes transferred)
+10:55:49.114 [resource] script http://localhost:8766/fsfs.js?v=20261209x (4 ms, 300 bytes transferred)
+10:55:49.114 [resource] script http://localhost:8766/thcrap-bake.js?v=20261228c (6 ms, 300 bytes transferred)
+10:55:49.114 [resource] script http://localhost:8766/thcrap-repos.js?v=20261228j (7 ms, 300 bytes transferred)
+10:55:49.114 [resource] script http://localhost:8766/archive.js?v=20261210d (7 ms, 300 bytes transferred)
+10:55:49.114 [resource] script http://localhost:8766/games.js?v=20261216c (7 ms, 300 bytes transferred)
+10:55:49.114 [resource] script http://localhost:8766/storage.js?v=20261209x (8 ms, 300 bytes transferred)
+10:55:49.114 [resource] script http://localhost:8766/installer.js?v=20261227b (6 ms, 300 bytes transferred)
+10:55:49.114 [env] Build 20261229b (Boxedwine 26R2, Wine 11 image)
+10:55:49.114 [env] Browser: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15
+10:55:49.114 [env] Device: memory class normal, deviceMemory not given, pointer fine (mouse), fullscreen yes, wake lock yes, cache files for engine jitLean
+10:55:49.114 [env] URLhttp://localhost:8766/?english=0; screen 1280x720 @1x; touch points 0
+10:55:49.114 [env] crossOriginIsolated=true; SharedArrayBuffer=true; service worker active=false; cores=4
+10:55:49.114 [stall] Stall watch is on: when the page stands still for 250 ms or more there is a [stall] line, when the game shows no new picture for 250 ms or more a [freeze] line, each with the likely cause.
+10:55:49.116 [memory] Memory report: most browsers (Safari and Firefox for sure) cannot tell a page its total memory, so these numbers are added up from what is measurable. The real total is higher (browser overhead and the machine code made from the JIT are not counted). Example: on an iPad (A12, Safari 18.2) the tab used 1.65 GB while this report said 697 MB, so count on roughly 2-2.5x the added-up number. JIT code here is WebAssembly; the browser keeps it and makes machine code from it.
+10:55:49.116 [memory] added up 0.0 MB (highest 0.0 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 0.0 MB
+10:55:49.122 [page] pageshow
+10:55:49.123 [resource] script http://localhost:8766/anytouhou-midi.js?v=20261228i (8 ms, 300 bytes transferred)
+10:55:49.123 [resource] script http://localhost:8766/app.js?v=20261229b (8 ms, 300 bytes transferred)
+10:55:49.123 [resource] css http://localhost:8766/bg.jpg?v=2 (1 ms, 300 bytes transferred)
+10:55:49.129 [storage] Saved game: 5797_g1.zip
+10:55:49.144 [storage] Storage: database "anytouhou-fulllog" v1: chunks=71
+10:55:49.163 [storage] Storage: database "anytouhou-library" v1: changes=3, chunks=2, installs=1, meta=1
+10:55:49.167 [storage] Storage: database "/root-w11" v21: FILE_DATA=41
+10:55:49.168 [storage] Storage: database "boxedwine-wasm-jit" v1: blocks=0
+10:55:49.169 [storage] Storage: database "danmaku-dock-cache" v1: files=1
+10:55:49.511 [memory] Lean: memory tidied at page start (the page before this one): full collection done after 396 ms (12 rounds, longest pause 13 ms).
+10:55:49.513 [storage] IndexedDB danmaku-dock-cache: readonly request
+10:55:49.513 [storage] IndexedDB danmaku-dock-cache: readonly complete
+10:55:49.518 [base-image] Loaded from cache (100.9 MB, read when needed).
+10:55:49.860 [input] pointerdown mouse #1 on #launch at 140,529
+10:55:49.860 [input] pointerup mouse #1 on #launch at 140,529
+10:55:49.860 [ui] click #launch Launch
+10:55:49.868 [status] Checking Boxedwine files…
+10:55:49.868 [network] HEAD boxedwine-jit-snd.js?v=20261229b
+10:55:49.874 [network] HEAD boxedwine-jit-snd.js?v=20261229b → HTTP 200, length 326906
+10:55:49.874 [network] HEAD boxedwine-jit-snd.wasm?v=20261229b
+10:55:49.874 [resource] fetch http://localhost:8766/boxedwine-jit-snd.js?v=20261229b (4 ms, 300 bytes transferred)
+10:55:49.876 [network] HEAD boxedwine-jit-snd.wasm?v=20261229b → HTTP 200, length 4431340
+10:55:49.876 [network] HEAD reg-sound.zip
+10:55:49.876 [resource] fetch http://localhost:8766/boxedwine-jit-snd.wasm?v=20261229b (1 ms, 300 bytes transferred)
+10:55:49.877 [network] HEAD reg-sound.zip → HTTP 200, length 5507
+10:55:49.877 [network] HEAD dsound-fix.zip
+10:55:49.878 [resource] fetch http://localhost:8766/reg-sound.zip (1 ms, 300 bytes transferred)
+10:55:49.883 [network] HEAD dsound-fix.zip → HTTP 200, length 127803
+10:55:49.883 [network] HEAD d3d8wrap-radapt0.zip
+10:55:49.883 [resource] fetch http://localhost:8766/dsound-fix.zip (1 ms, 300 bytes transferred)
+10:55:49.886 [network] HEAD d3d8wrap-radapt0.zip → HTTP 200, length 113136
+10:55:49.886 [status] Waiting for the base Wine image…
+10:55:49.886 [network] HEAD http://localhost:8766/wasm-jit-grouped-jitLean.zip
+10:55:49.886 [resource] fetch http://localhost:8766/d3d8wrap-radapt0.zip (1 ms, 300 bytes transferred)
+10:55:49.890 [network] HEAD http://localhost:8766/wasm-jit-grouped-jitLean.zip → HTTP 404, length 335
+10:55:49.892 [network] HEAD http://localhost:8766/wasm-jit-modules-jitLean.zip
+10:55:49.892 [resource] fetch http://localhost:8766/wasm-jit-grouped-jitLean.zip (3 ms, 300 bytes transferred)
+10:55:49.893 [network] HEAD http://localhost:8766/wasm-jit-modules-jitLean.zip → HTTP 404, length 335
+10:55:49.893 [network] HEAD http://localhost:8766/wasm-jit-modules.zip
+10:55:49.894 [resource] fetch http://localhost:8766/wasm-jit-modules-jitLean.zip (1 ms, 300 bytes transferred)
+10:55:49.899 [network] HEAD http://localhost:8766/wasm-jit-modules.zip → HTTP 404, length 335
+10:55:49.899 [jit] JIT cache: blocks translated during play are not kept in memory or written to browser storage (?jitkeep=1 keeps them)
+10:55:49.899 [jit] JIT cache: no cache file next to the page, the game translates code itself
+10:55:49.899 [resource] fetch http://localhost:8766/wasm-jit-modules.zip (1 ms, 300 bytes transferred)
+10:55:49.905 [jit] Wine registry: no saved copies; Wine starts from reg-sound.zip (near-empty registry + sound device class)
+10:55:49.905 [env] Engine build: jitSnd (new exception format supported, older format supported); shell parameters: auto=false&resolution=640x480&sound=true&overlay=d3d8wrap-radapt0.zip;reg-sound.zip;dsound-fix.zip
+10:55:49.905 [status] Loading Boxedwine…
+10:55:49.910 [resource] script http://localhost:8766/boxedwine-jit-snd.js?v=20261229b (2 ms, 327206 bytes transferred)
+10:55:49.912 [engine-status] Preparing... (0/1)
+10:55:49.912 [network] GET boxedwine-jit-snd.wasm?v=20261229b
+10:55:49.913 [app] Engine output hooks are still in place after loading the engine.
+10:55:49.965 [network] GET boxedwine-jit-snd.wasm?v=20261229b → HTTP 200, length 4431340
+10:55:49.973 [resource] fetch http://localhost:8766/boxedwine-jit-snd.wasm?v=20261229b (23 ms, 4431640 bytes transferred)
+10:55:50.059 [console.log] running initial setup
+10:55:50.059 [console.log] setting root fs storage mode to: INDEXED_DB
+10:55:50.060 [console.log] setting auto run to: false
+10:55:50.060 [console.log] setting load Desktop to: false
+10:55:50.060 [console.log] setting root zip file to: boxedwine.zip
+10:55:50.060 [console.log] setting overlay zip file(s) to: d3d8wrap-radapt0.zip,reg-sound.zip,dsound-fix.zip
+10:55:50.060 [console.log] not setting app zip file
+10:55:50.060 [console.log] not setting cdrom ISO file
+10:55:50.060 [console.log] not setting program to execute
+10:55:50.060 [console.log] setting sound to: true
+10:55:50.060 [console.log] setting audioFreq to: 11025
+10:55:50.060 [console.log] setting BPP to: 32
+10:55:50.060 [console.log] setting skipFrameFPS to: 0
+10:55:50.061 [console.log] setting Resolution to: 640x480
+10:55:50.061 [console.log] networking disabled
+10:55:50.061 [engine-status] Preparing... (0/1)
+10:55:50.061 [engine-status] Preparing... (0/2)
+10:55:50.061 [console.log] Use Storage mode: INDEXED_DB
+10:55:50.061 [console.log] Use Root FS storage mode: INDEXED_DB
+10:55:50.063 [network] GET wasm-jit-modules-jitLean.zip (this engine's own JIT cache)
+10:55:50.065 [network] GET wasm-jit-modules-jitLean.zip → HTTP 404, length 335
+10:55:50.065 [network] GET wasm-jit-modules.zip
+10:55:50.065 [resource] fetch http://localhost:8766/wasm-jit-modules-jitLean.zip (1 ms, 635 bytes transferred)
+10:55:50.067 [network] GET wasm-jit-modules.zip → HTTP 404, length 335
+10:55:50.067 [engine-status] Preparing... (1/2)
+10:55:50.067 [resource] fetch http://localhost:8766/wasm-jit-modules.zip (1 ms, 635 bytes transferred)
+10:55:50.075 [network] GET d3d8wrap-radapt0.zip
+10:55:50.078 [network] GET d3d8wrap-radapt0.zip → HTTP 200, length 113136
+10:55:50.080 [console.log] File created://d3d8wrap-radapt0.zip
+10:55:50.080 [network] GET reg-sound.zip
+10:55:50.081 [resource] fetch http://localhost:8766/d3d8wrap-radapt0.zip (1 ms, 113436 bytes transferred)
+10:55:50.083 [network] GET reg-sound.zip → HTTP 200, length 5507
+10:55:50.086 [console.log] File created://reg-sound.zip
+10:55:50.086 [network] GET dsound-fix.zip
+10:55:50.086 [resource] fetch http://localhost:8766/reg-sound.zip (1 ms, 5807 bytes transferred)
+10:55:50.089 [network] GET dsound-fix.zip → HTTP 200, length 127803
+10:55:50.090 [console.log] File created://dsound-fix.zip
+10:55:50.090 [console.log] File created://boxedwine.zip
+10:55:50.090 [resource] fetch http://localhost:8766/dsound-fix.zip (1 ms, 128103 bytes transferred)
+10:55:50.519 [memory] Lean: memory tidied after loading the engine: full collection done after 305 ms (9 rounds, longest pause 26 ms).
+10:55:50.695 [memory] Lean: 179 pieces of the Wine image loaded in advance (45 MB of 96 MB).
+10:55:50.695 [status] Loading the game into the emulator…
+10:55:50.695 [memory] Device memory class: normal (browser does not say)
+10:55:50.695 [memory] Lazy files are on: big game files stay in browser storage and are read when the game asks for them.
+10:55:50.695 [english] English patch is off (?english=0).
+10:55:50.708 [install] Loading the game into the emulator 1/2: th07/th07.exe (43520 bytes)
+10:55:50.711 [install] Loading the game into the emulator 2/2: th07/th07.dat (60000 bytes)
+10:55:50.714 [install] Game loaded and checked in the emulator drive ({"reading":1,"loading":17} ms).
+10:55:50.714 [files] Programs found: /game/th07/th07.exe
+10:55:50.714 [status] Ready. Check the program, then press Run.
+10:55:51.029 [input] pointerdown mouse #1 on #run-exe at 1185,696
+10:55:51.030 [input] pointerup mouse #1 on #run-exe at 1185,696
+10:55:51.030 [ui] click #run-exe Run
+10:55:51.057 [app] Running /game/th07/th07.exe; resolution 640x480, sound true, Japanese locale true
+10:55:51.057 [ui] click #openModalExeClick 
+10:55:51.057 [console.log] Emulator params:-root,/root-w11,-zip,d3d8wrap-radapt0.zip,-zip,reg-sound.zip,-zip,dsound-fix.zip,-zip,boxedwine.zip,-mount_drive,/d_drive-game,d,-resolution,640x480,-audioFreq,44100,-disableHideCursor,-env,LC_ALL=ja_JP.UTF-8,-w,/home/username/.wine/dosdevices/d:/game/th07,/bin/wine,th07.exe
+10:55:51.057 [engine-status] Running...
+10:55:51.058 [status] Started.
+10:55:51.058 [app] Sound output started with Run: 44100 Hz, the call took 27 ms, running after 28 ms
+10:55:51.087 [engine] Starting ...
+10:55:51.095 [engine] Command line arguments: "./boxedwine" "-root" "/root-w11" "-zip" "d3d8wrap-radapt0.zip" "-zip" "reg-sound.zip" "-zip" "dsound-fix.zip" "-zip" "boxedwine.zip" "-mount_drive" "/d_drive-game" "d" "-resolution" "640x480" "-audioFreq" "44100" "-disableHideCursor" "-env" "LC_ALL=ja_JP.UTF-8" "-w" "/home/username/.wine/dosdevices/d:/game/th07" "/bin/wine" "th07.exe"
+10:55:51.098 [engine] BoxedWine build timestamp: Jan 13 2026 15:56:07
+10:55:51.098 [engine] Using root directory: /root-w11
+10:55:51.153 [engine] Using zip file system: d3d8wrap-radapt0.zip
+10:55:51.154 [engine] Using zip file system: reg-sound.zip
+10:55:51.154 [engine] Using zip file system: dsound-fix.zip
+10:55:51.154 [engine] Using zip file system: boxedwine.zip
+10:55:51.160 [engine] Resolution set to: 640x480
+10:55:51.167 [engine] Loaded d3d8wrap-radapt0.zip in 7 ms
+10:55:51.168 [engine] Loaded reg-sound.zip in 1 ms
+10:55:51.169 [engine] Loaded dsound-fix.zip in 1 ms
+10:55:51.274 [engine] Loaded boxedwine.zip in 105 ms
+10:55:51.316 [engine] Launching "/bin/wine" "th07.exe" 
+10:55:51.379 [stall] no frame drawn for 320 ms; 50 ms timer was up to 261 ms late; the page's code was blocked the whole time (engine or page work, or Safari paused the page); site jobs in that time: none over 15 ms
+10:55:51.515 [engine] [WASM JIT] first JIT block executed, tableIdx: 13599
+10:55:51.669 [error] RuntimeError: Out of bounds memory access (evaluating 'func()') at http://localhost:8766/boxedwine-jit-snd.js?v=20261229b:1:339 <?>.wasm-function[1265]@[wasm code]
+<?>.wasm-function[4044]@[wasm code]
+<?>.wasm-function[5214]@[wasm code]
+<?>.wasm-function[1310]@[wasm code]
+<?>.wasm-function[4037]@[wasm code]
+<?>.wasm-function[1320]@[wasm code]
+<?>.wasm-function[1320]@[wasm code]
+<?>.wasm-function[1320]@[wasm code]
+<?>.wasm-function[4043]@[wasm code]
+<?>.wasm-function[3293]@[wasm code]
+<?>.wasm-function[512]@[wasm code]
+callUserCallback@http://localhost:8766/boxedwine-jit-snd.js:1:109477
+runIter@http://localhost:8766/boxedwine-jit-snd.js:1:140741
+MainLoop_runner@http://localhost:8766/boxedwine-jit-snd.js:1:139363
+MainLoop_setImmediate_messageHandler@http://localhost:8766/boxedwine-jit-snd.js:1:142038
+10:55:51.669 [engine-err] RuntimeError: Out of bounds memory access (evaluating 'func()') at http://localhost:8766/boxedwine-jit-snd.js?v=20261229b:1:339
+<?>.wasm-function[1265]@[wasm code]
+<?>.wasm-function[4044]@[wasm code]
+<?>.wasm-function[5214]@[wasm code]
+<?>.wasm-function[1310]@[wasm code]
+<?>.wasm-function[4037]@[wasm code]
+<?>.wasm-function[1320]@[wasm code]
+<?>.wasm-function[1320]@[wasm code]
+<?>.wasm-function[1320]@[wasm code]
+<?>.wasm-function[4043]@[wasm code]
+<?>.wasm-function[3293]@[wasm code]
+<?>.wasm-function[512]@[wasm code]
+callUserCallback@http://localhost:8766/boxedwine-jit-snd.js:1:109477
+runIter@http://localhost:8766/boxedwine-jit-snd.js:1:140741
+MainLoop_runner@http://localhost:8766/boxedwine-jit-snd.js:1:139363
+MainLoop_setImmediate_messageHandler@http://localhost:8766/boxedwine-jit-snd.js:1:142038
+10:55:51.669 [engine-status] Exception thrown, see JavaScript console
+10:56:03.273 [memory] Lean: memory tidied while Wine starts: full collection done after 215 ms (7 rounds, longest pause 0 ms).
+10:56:12.229 [memory] added up 20 MB (highest 20 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB, about 5.9 MB of it used | game files 0.1 MB | other files 0.3 MB | Wine image 14 MB of 96 MB in memory, 0.0 MB of it kept for later (0 reads waited for, 0 ms, slowest 0 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time)
+10:56:13.933 [memory] added up 20 MB (highest 20 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB, about 5.9 MB of it used | game files 0.1 MB | other files 0.3 MB | Wine image 14 MB of 96 MB in memory, 0.0 MB of it kept for later (0 reads waited for, 0 ms, slowest 0 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time)
+10:56:21.275 [memory] Lean: memory tidied while the game starts: full collection done after 216 ms (7 rounds, longest pause 0 ms).
+10:56:23.985 [memory] added up 6.3 MB (highest 20 MB; the browser's real use is higher, see the start of the report) | emulator memory reserved 512 MB, about 5.9 MB of it used | game files 0.1 MB | other files 0.3 MB | Wine image 0.0 MB of 96 MB in memory, 0.0 MB of it kept for later (0 reads waited for, 0 ms, slowest 0 ms) | lazy files: 0 files, 0.0 MB kept in storage, 0.0 MB cached (0 reads, 0 blocks fetched on demand in 0 ms, slowest 0 ms, 0 read ahead, 0 next files guessed, 0 starts ready in time)
