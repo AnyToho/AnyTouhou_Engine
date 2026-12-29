@@ -5,7 +5,7 @@ jobs:
   lab:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
-    strategy: {fail-fast: false, matrix: {job: [wineC, wineW, t4W, t1C, t1W, t2C, t3C, t3W]}}
+    strategy: {fail-fast: false, matrix: {job: [wineC, wineW, t4W, badoldW, badnewW]}}
     env: {J: "${{ matrix.job }}"}
     steps:
       - uses: actions/checkout@v4
@@ -15,18 +15,20 @@ jobs:
           export BR=chromium; case $J in *W) export BR=webkit;; esac
           python3 -m pip install --break-system-packages playwright==1.49.1 2>&1 | tail -1
           python3 -m playwright install --with-deps $BR 2>&1 | tail -2
-          mkdir pub; cp -R site live; cp -R overlay/. site/; cp -R site plain
+          mkdir pub; cp -R site live; cp -R overlay/. site/; cp -R site plain; [ $J = badoldW ] && cp -R before/. plain/
+          case $J in t4*) python3 t4.py extra >> plain/game-versions.js;; esac
           (cd plain && python3 -m http.server 8790 >/dev/null 2>&1 &); (cd live && python3 -m http.server 8791 >/dev/null 2>&1 &)
           case $J in
           wine*)
             sudo apt-get install -y gcc-mingw-w64-i686-win32 2>&1 | tail -1
-            i686-w64-mingw32-gcc -shared -s -Wl,--kill-at -o version.dll mod.c
-            for n in ORIG MOD; do i686-w64-mingw32-gcc -O1 -s -static -DNAME="\"$n\"" -o $n.exe pick.c -lversion; done
+            i686-w64-mingw32-gcc -shared -s -Wl,--kill-at -o version.dll mod3.c
+            for n in ORIG MOD; do i686-w64-mingw32-gcc -O1 -s -static -DNAME="\"$n\"" -o $n.exe pick3.c; done
             (cat ORIG.exe; head -c 90000 /dev/zero) > orig.exe; (cat MOD.exe; head -c 90000 /dev/zero) > mod.exe
             echo "Dock.gameVersions.th07['$(sha256sum orig.exe | cut -c1-64)']=['v1.00b','(original)'];" >> site/game-versions.js
             curl -sSL --retry 3 -o site/base.zip https://huggingface.co/datasets/AnyToho/boxedwine-base/resolve/main/TinyCore15Wine11.0-web-ja.zip
             perl -pi -e "s#ROOT_ZIP_URL = .https[^;]*;#ROOT_ZIP_URL = 'base.zip';#" site/app.js; (cd site && python3 ../serve.py >/dev/null 2>&1 &); sleep 2
-            timeout 1500 python3 wine2.py > pub/out.txt 2>&1 || true;;
+            timeout 1500 python3 wine3.py > pub/out.txt 2>&1 || true;;
+          bad*) sleep 2; for i in 1 2 3 4 5 6 7 8 9 10; do timeout 200 python3 t1.py bad 2>&1 | tail -1; done > pub/out.txt || true;;
           t3*) sleep 2; for i in 51 52 53; do (SEED=$i STEPS=120 timeout 1500 python3 t3.py > pub/b$i.txt 2>&1 || true) & done; wait; cat pub/b*.txt > pub/out.txt;;
           *) sleep 2; timeout 1500 python3 ${J%?}.py > pub/out.txt 2>&1 || true;;
           esac
