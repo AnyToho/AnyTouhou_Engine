@@ -40,7 +40,7 @@ async def killed(s):
                 await asyncio.sleep(.05)
                 if hit: break
             hits+=bool(hit); await asyncio.sleep(.1)
-            subprocess.run(['pkill','-9','-f',s.dir]); await asyncio.sleep(.4)
+            subprocess.run(['pkill','-9','-f',s.dir if s.b=='chromium' else 'ms-playwright/webkit']); await asyncio.sleep(.4)
             await s.close(); await s.start(FAULT); await s.go(); l=await s.libs(); tot+=1; st=await s.status(); seen.add(re_(st))
             if intact(l) and (not l.get(H+'-th08') or len(l[H+'-th08']['files'])==3): good+=1
             else: ok(f'{name}, killed at write {n}',False,(st,l))

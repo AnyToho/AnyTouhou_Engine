@@ -1,11 +1,12 @@
 import os,sys; os.environ['URL']='http://localhost:8766/'
 from lib import *
+import lib
 MODE=os.environ['MODE']; BR=os.environ['BR']; Q='?games=many&english=0' if MODE=='many' else '?english=0'; N=int(os.environ.get('N','30')); sys.argv=sys.argv[:1]
 e=lambda n:open(n+'.exe','rb').read()
 def G(n): f=gN(n); f[f'{n}/{n}.exe']=e(n); return f
 READY="(()=>{try{return !!window.FS.lookupPath('/boxedwine.zip').node&&!document.getElementById('run-exe').disabled}catch{return false}})()"
 BASE="/cached|ready|Downloaded|loaded/i.test(document.getElementById('base-status').textContent)"
-if MODE!='many': import lib; lib.JS=lib.JS.replace("Dock.games.identify(m.files).id","m.files[0].path.slice(0,4)")
+if MODE!='many': lib.JS=lib.JS.replace("Dock.games.identify(m.files).id","m.files[0].path.slice(0,4)")
 async def loop(s):
     "many launches in a row"
     s.dir=tempfile.mkdtemp(); kw={'args':['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']} if s.b=='chromium' else {}; errs=[]
