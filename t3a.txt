@@ -1,0 +1,19 @@
+# session - random long session compared with a simple model
+   PAGEERROR /localhost:8790/wasm-jit-modules.zip due to access control checks.
+   PAGEERROR /localhost:8790/d3d8wrap-radapt0.zip due to access control checks.
+   PAGEERROR /localhost:8790/boxedwine-jit-snd.wasm?v=20261229c due to access control checks.
+   PAGEERROR RuntimeError: Aborted(both async and sync fetching of the wasm failed). Build with -sASSERTIONS for more info.
+   PAGEERROR /localhost:8790/wasm-jit-modules-jitLean.zip due to access control checks.
+   PAGEERROR /localhost:8790/wasm-jit-modules.zip due to access control checks.
+   PAGEERROR /localhost:8790/wasm-jit-modules.zip due to access control checks.
+   PAGEERROR /localhost:8790/wasm-jit-grouped-jitLean.zip due to access control checks.
+   PAGEERROR /localhost:8790/wasm-jit-modules-jitLean.zip due to access control checks.
+   PAGEERROR /localhost:8790/wasm-jit-modules.zip due to access control checks.
+   PAGEERROR /localhost:8790/boxedwine-jit-snd.wasm?v=20261229c due to access control checks.
+   PAGEERROR RuntimeError: Aborted(both async and sync fetching of the wasm failed). Build with -sASSERTIONS for more info.
+   PAGEERROR /localhost:8790/wasm-jit-modules-jitLean.zip due to access control checks.
+   PAGEERROR /localhost:8790/wasm-jit-modules.zip due to access control checks.
+   PAGEERROR /localhost:8790/boxedwine-jit-snd.wasm?v=20261229c due to access control checks.
+   PAGEERROR RuntimeError: Aborted(both async and sync fetching of the wasm failed). Build with -sASSERTIONS for more info.
+  ok    seed 11: 80 random steps match the model (started on the normal address: True)
+1 ok, 0 broken

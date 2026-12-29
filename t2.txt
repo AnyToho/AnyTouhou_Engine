@@ -1,0 +1,15 @@
+# refuse - storage refuses the n-th write, for every n, once and from then on
+   PAGEERROR ttp://localhost:8790/d3bd2dc9-58ea-4076-b5a6-90caa8a6fbff due to access control checks.
+   PAGEERROR /huggingface.co/datasets/AnyToho/boxedwine-base/resolve/main/TinyCore15Wine11.0-web-ja.zip due to access control checks.
+   PAGEERROR Failed to store record in an IDBObjectStore: The transaction is inactive or finished.
+   PAGEERROR Failed to store record in an IDBObjectStore: The transaction is inactive or finished.
+   PAGEERROR ttp://localhost:8790/a9b1154b-24cb-42b8-a1d0-a922a954152e due to access control checks.
+   PAGEERROR /huggingface.co/datasets/AnyToho/boxedwine-base/resolve/main/TinyCore15Wine11.0-web-ja.zip due to access control checks.
+   PAGEERROR ttp://localhost:8790/83eca3ae-02d7-46a5-8463-db8ea5b2a7d8 due to access control checks.
+   PAGEERROR /huggingface.co/datasets/AnyToho/boxedwine-base/resolve/main/TinyCore15Wine11.0-web-ja.zip due to access control checks.
+  ok    56 refused writes, scores and game intact every time
+      Install failed during "Finalizing the installation": The storage transaction was aborted. Your previously save
+      Install failed during "Validating its contents": The storage transaction was aborted. Your previously saved ga
+      Install failed during "Writing to storage": The storage transaction was aborted. Your previously saved game wa
+      installed
+# killed - browser killed at the n-th write, for every n, while installing another copy and while installing a new game

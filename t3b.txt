@@ -1,0 +1,8 @@
+# session - random long session compared with a simple model
+   PAGEERROR /localhost:8790/wasm-jit-modules.zip due to access control checks.
+   PAGEERROR /localhost:8790/wasm-jit-modules.zip due to access control checks.
+   PAGEERROR /localhost:8790/wasm-jit-modules-jitLean.zip due to access control checks.
+   PAGEERROR /localhost:8790/wasm-jit-modules.zip due to access control checks.
+   PAGEERROR /localhost:8790/dsound-fix.zip due to access control checks.
+  ok    seed 12: 80 random steps match the model (started on the normal address: True)
+1 ok, 0 broken
