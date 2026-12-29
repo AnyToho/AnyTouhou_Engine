@@ -1,0 +1,3 @@
+# session - random long session compared with a simple model
+  ok    seed 73: 120 random steps match the model (started on the normal address: True)
+1 ok, 0 broken
