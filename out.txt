@@ -1,0 +1,8 @@
+webkit '?games=many&lazy=1'  {"status": "th07.exe is not a version this site knows. It may have been changed by a patch. Press Run.", "patchCalls": 59, "inMemory": {"dat": 5057430, "bgm": 0, "e": 4053013}, "entries": 34, "english": 222, "ending": 190, "bgmcrc": [62914564, 226455350], "ecrc": 3196378278, "bgm ok": true, "th07e untouched": true}
+
+webkit '?games=many&lazy=1' servers away {"status": "th07.exe is not a version this site knows. It may have been changed by a patch. Press Run.", "patchCalls": 3, "inMemory": {"dat": 5057430, "bgm": 0, "e": 4053013}, "entries": 34, "english": 222, "ending": 190, "bgmcrc": [62914564, 226455350], "ecrc": 3196378278, "bgm ok": true, "th07e untouched": true}
+
+webkit ''  {"status": "Ready. Check the program, then press Run.", "patchCalls": 10, "inMemory": {"dat": 5057430, "bgm": 0, "e": 4053013}, "entries": 34, "english": 222, "ending": 190, "bgmcrc": [62914564, 226455350], "ecrc": 3196378278, "bgm ok": true, "th07e untouched": true}
+
+webkit '?english=0'  {"status": "Ready. Check the program, then press Run.", "patchCalls": 0, "inMemory": {"dat": 4053013, "bgm": 0, "e": 4053013}, "entries": 34, "english": 0, "ending": 0, "bgmcrc": [62914564, 226455350], "ecrc": 3196378278, "bgm ok": true, "th07e untouched": true}
+
