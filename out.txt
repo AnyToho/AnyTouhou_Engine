@@ -1,0 +1,41 @@
+# bloated - a full folder: original, loaders, mods, thcrap
+  BREAK told before installing   -> Touhou 7: Perfect Cherry Blossom: new on this device. Press Launch to install it. th07.exe is not a version this site knows. It may have been changed by a patch. It comes with d3d8.dll, which replaces this site's own graphics part, so it may be slow or not start.
+  ok    installed
+  ok    everything is stored
+  BREAK mods stay out of the drive, nothing else does   -> dict_keys(['PCB/th07.exe', 'PCB/th07.dat', 'PCB/custom.exe', 'PCB/vpatch.exe', 'PCB/d3d8.dll', 'PCB/DINPUT8.dll', 'PCB/thcrap/bin/th07.exe', 'PCB/thcrap/bin/d3d8.dll', 'PCB/th07e.exe'])
+  ok    the original runs
+  ok    no questions asked
+   PAGEERROR /localhost:8790/wasm-jit-modules-jitLean.zip due to access control checks.
+   PAGEERROR /localhost:8790/wasm-jit-modules.zip due to access control checks.
+  ok    same zip again just plays
+# copies - English and Japanese copy; the original as .bak; the original in a backup folder
+  ok    jp is played
+  BREAK .bak put in place, stored files unchanged   -> [{'profileId': 'th07', 'title': 'Touhou 7: Perfect Cherry Blossom', 'root': 'P', 'source': 'P/th07.exe', 'run': 'P/th07.exe', 'kind': 'unknown', 'version': None, 'variety': None, 'variant': 'th07.dat', 'translatedData': False, 'hide': [], 'graphics': []}]
+  ok    score came along
+  BREAK backup folder, capital letters: one program, the original   -> (['Q/TH07.EXE'], [{'profileId': 'th07', 'title': 'Touhou 7: Perfect Cherry Blossom', 'root': 'Q', 'source': 'Q/TH07.EXE', 'run': 'Q/TH07.EXE', 'kind': 'unknown', 'version': None, 'variety': None, 'variant': 'th07.dat', 'translatedData': False, 'hide': [], 'graphics': []}])
+  ok    score again
+# older - installed before this existed (English folder, with scores), then the same zip and a clean one
+  ok    same zip: stays in the folder with the scores
+  BREAK ... but runs the original there   -> [{'profileId': 'th07', 'title': 'Touhou 7: Perfect Cherry Blossom', 'root': 'en', 'source': 'en/th07.exe', 'run': 'en/th07.exe', 'kind': 'unknown', 'version': None, 'variety': None, 'variant': 'th07.dat', 'translatedData': False, 'hide': [], 'graphics': []}]
+  ok    clean copy: scores move
+# worse - the original is installed, then a patched copy is dropped in
+  BREAK asked, answered no: original kept   -> ('installed', [])
+   PAGEERROR /localhost:8790/wasm-jit-modules-jitLean.zip due to access control checks.
+   PAGEERROR /localhost:8790/wasm-jit-modules.zip due to access control checks.
+  BREAK told about its graphics DLL   -> ['']
+  ok    answered yes: patched copy with its DLL, scores kept
+# six - Touhou 6: Japanese names, English edition beside it
+  BREAK Japanese original chosen   -> [{'profileId': 'th06', 'title': 'Touhou 6: Embodiment of Scarlet Devil', 'root': 'k', 'source': 'k/東方紅魔郷.exe', 'run': 'k/東方紅魔郷.exe', 'kind': 'unknown', 'version': None, 'variety': None, 'variant': 'Japanese data files (original, also used by thcrap)', 'translatedData': False, 'hide': [], 'graphics': ['k/d3d9.dll']}]
+  BREAK original from the subfolder takes the name in use   -> [{'profileId': 'th06', 'title': 'Touhou 6: Embodiment of Scarlet Devil', 'root': 'k', 'source': 'k/th06.exe', 'run': 'k/th06.exe', 'kind': 'unknown', 'version': None, 'variety': None, 'variant': 'Japanese data files (original, also used by thcrap)', 'translatedData': False, 'hide': [], 'graphics': []}]
+# trouble - damaged program, list of versions not loading, 150 programs, steam copy, two games in one zip
+  ok    damaged program refused, nothing saved
+    Install failed during "Validating its contents": P/th07.exe: CRC-32 check failed. The file is corrupted. Your previously saved game was not 
+  ok    150 other programs
+  ok    ... installed
+   seconds 2.5
+  BREAK two games: both originals ready   -> (['anytouhou-library-th06+th07'], [{'profileId': 'th07', 'title': 'Touhou 7: Perfect Cherry Blossom', 'root': 'a/7', 'source': 'a/7/th07.exe', 'run': 'a/7/th07.exe', 'kind': 'unknown', 'version': None, 'variety': None, 'variant': 'th07.dat', 'translatedData': False, 'hide': [], 'graphics': []}, {'profileId': 'th06', 'title': 'Touhou 6: Embodiment of Scarlet Devil', 'root': 'a/six', 'source': 'a/six/東方紅魔郷.exe', 'run': 'a/six/東方紅魔郷.exe', 'kind': 'unknown', 'version': None, 'variety': None, 'variant': 'Japanese data files (original, also used by thcrap)', 'translatedData': False, 'hide': [], 'graphics': []}])
+  BREAK Steam copy: warned   -> Touhou 7: Perfect Cherry Blossom: new on this device. Press Launch to install it. th07.exe is not a version this site knows. It may have been changed by a patch.
+  ok    version list missing: still installs
+# normal - the normal address next to today's live site
+  ok    same texts, same questions, same stored data, version list not loaded
+16 ok, 11 broken
