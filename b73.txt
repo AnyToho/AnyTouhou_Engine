@@ -1,0 +1,5 @@
+# session - random long session compared with a simple model
+   PAGEERROR /localhost:8790/dsound-fix.zip due to access control checks.
+   PAGEERROR /localhost:8790/boxedwine-jit-snd.wasm?v=20261230c due to access control checks.
+  ok    seed 73: 120 random steps match the model (started on the normal address: True)
+1 ok, 0 broken

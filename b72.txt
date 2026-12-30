@@ -1,0 +1,4 @@
+# session - random long session compared with a simple model
+   PAGEERROR /huggingface.co/datasets/AnyToho/boxedwine-base/resolve/main/TinyCore15Wine11.0-web-ja.zip due to access control checks.
+  ok    seed 72: 120 random steps match the model (started on the normal address: True)
+1 ok, 0 broken
