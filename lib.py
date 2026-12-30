@@ -30,7 +30,7 @@ def zp(files,name=None):
 JS="""window.T={
  async libs(){const d=(await indexedDB.databases()).map(x=>x.name).filter(n=>n.startsWith('anytouhou-library'));const o={};
   for(const n of d.sort()){const L=Dock.storage.createLibrary(n);const m=await L.current();const ch={};if(m)for(const p of await L.changePaths(m.id)){const r=await L.getChange(m.id,p);ch[p]=r.deleted?'<deleted>':r.dir?'<dir>':new TextDecoder().decode(r.data).slice(0,60)}
-   o[n]=m?{game:Dock.games.identify(m.files).id,name:m.name,id:m.id,files:m.files.map(f=>f.path),ch}:null;}return o},
+   o[n]=m?{game:Dock.games.identify(m.files).id,name:m.name,id:m.id,files:m.files.map(f=>f.path),full:!m.savesOnly,pieces:await L.countChunks(m.id),ch}:null;}return o},
  async put(n,p,t){const L=Dock.storage.createLibrary(n);const m=await L.current();await L.saveChanges(m.id,[[p,t===null?{deleted:true}:{data:new TextEncoder().encode(t).buffer}]])},
 };"""
 class S:

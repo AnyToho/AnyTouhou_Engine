@@ -5,7 +5,7 @@ jobs:
   lab:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
-    strategy: {fail-fast: false, matrix: {job: [raceW, raceC, t4W]}}
+    strategy: {fail-fast: false, matrix: {job: [p7W, p7C]}}
     env: {J: "${{ matrix.job }}"}
     steps:
       - uses: actions/checkout@v4
@@ -15,20 +15,11 @@ jobs:
           export BR=chromium; case $J in *W) export BR=webkit;; esac
           python3 -m pip install --break-system-packages playwright==1.49.1 2>&1 | tail -1
           python3 -m playwright install --with-deps $BR 2>&1 | tail -2
-          mkdir pub; cp -R site live; cp -R overlay/. site/; cp -R site plain; [ $J = badoldW ] && cp -R before/. plain/
-          case $J in t4W) python3 t4.py extra >> plain/game-versions.js;; esac
-          (cd plain && python3 -m http.server 8790 >/dev/null 2>&1 &); (cd live && python3 -m http.server 8791 >/dev/null 2>&1 &)
-          case $J in
-          race*)
-            sudo apt-get install -y gcc-mingw-w64-i686-win32 2>&1 | tail -1
-            i686-w64-mingw32-gcc -O1 -s -static -o p.exe pick7.c; (cat p.exe; head -c 90000 /dev/zero) > orig.exe
-            curl -sSL --retry 3 -o site/base.zip https://huggingface.co/datasets/AnyToho/boxedwine-base/resolve/main/TinyCore15Wine11.0-web-ja.zip; ln site/base.zip live/base.zip
-            perl -pi -e "s#ROOT_ZIP_URL = .https[^;]*;#ROOT_ZIP_URL = 'base.zip';#" site/app.js live/app.js
-            sed 's/8766/8767/' serve.py > serve2.py; (cd site && python3 ../serve.py >/dev/null 2>&1 &); (cd live && python3 ../serve2.py >/dev/null 2>&1 &); sleep 2
-            timeout 1500 python3 t7.py > pub/out.txt 2>&1 || true;;
-          t1*) sleep 2; XQ='&lazy=1&lazymin=30' timeout 1500 python3 t1.py > pub/out.txt 2>&1 || true;;
-          t3*) sleep 2; for i in 71 72 73; do (SEED=$i STEPS=120 timeout 1500 python3 t3.py > pub/b$i.txt 2>&1 || true) & done; wait; cat pub/b*.txt > pub/out.txt;;
-          *) sleep 2; timeout 1500 python3 ${J%?}.py > pub/out.txt 2>&1 || true;;
-          esac
+          mkdir pub; cp -R overlay/. site/
+          node live7.js > pub/live.txt 2>&1 || true
+          curl -sSL --retry 3 -o site/base.zip https://huggingface.co/datasets/AnyToho/boxedwine-base/resolve/main/TinyCore15Wine11.0-web-ja.zip
+          perl -pi -e "s#ROOT_ZIP_URL = .https[^;]*;#ROOT_ZIP_URL = 'base.zip';#" site/app.js
+          (cd site && python3 ../serve.py >/dev/null 2>&1 &); sleep 2
+          timeout 1200 python3 page7.py > pub/out.txt 2>&1 || true
           cd pub; git init -q; git config user.name bot; git config user.email noreply@github.com; git checkout -q -b "patchlab-out-$J"; git add -A; git commit -qm "${{ github.sha }}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "patchlab-out-$J"

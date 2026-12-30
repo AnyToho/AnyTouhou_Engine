@@ -35,15 +35,15 @@
   //   lean=1          test switch: use less memory (see LEAN below); added 2026-12-25
   //   jitshare=1      engines jit and jitLegacy also use the merged JIT cache recorded on jitLegacyNoTail (default before 20261216d; off now because it gave rougher frame pacing on Android)
   //   track=1         full tracker: measures every part of every picture and makes one file at Stop (anytouhou-tracker.js); track=times: only picture lengths
-  //   games=many      keep several games at once, each with its own scores and replays (see MANY_GAMES below)
+  //   games=many      play any number of games in turn: only the last one is kept whole, the scores and replays of every game stay (see MANY_GAMES below)
   //   original=0      with games=many: do not look for the original program and do not leave out DLLs of mods
   //   watch=off       switch off the page's own diagnostics (stall watch, [jit] lines, memory report), to see whether they cost any speed
   //   glthread=0      draw Direct3D on the main thread instead of the engine's GL thread
   //   autopilot=1     hide the picture and play by itself (menus, then shooting and moving about) for autominutes=N minutes (default 4) after autowait=N seconds (default 45); for recording the JIT cache without watching
   //   record=1        record the JIT cache; a button then saves a Wine-only copy (see saveJitCache)
   //   lazy=1          keep the game's big files (music and so on) in browser storage and read them when the game asks, not in memory (see createLazyFiles); lazybgm=1 means the same
-  //   english=0       turn the install-time English text patch (TH06 dialogue and endings) off
-  //   patch=stream    test switch: get the English patch from the Touhou Patch Center's servers (thcrap-stream.js). Added 2026-12-28
+  //   english=0       turn the English patch (dialogue, endings, pictures; TH06 and TH07) off. It always comes from the
+  //                   Touhou Patch Center's servers (thcrap-stream.js); ?patch=stream was the switch for that until 2026-12-30
   //   images=0        keep the English text patch but leave the menu and picture translations off (TH06)
   //   hold=N          touch controls: a key stays down at least N ms (default 30; 110 was the old value)
   //   lazycache=N     with lazy: MB of recently read blocks kept in memory (default 16)
@@ -148,69 +148,39 @@
   // adaptive: a test layer above the merge wrapper that also reorders draws where the picture cannot change (d3d8adaptive/).
   // breaks=1: record what stops the merge wrapper from bundling draws, and keep every log line.
   const BREAKS = PAGE_PARAMS.get('breaks') === '1' && D3D8WRAP === 'merge';
-  const ENGLISH = PAGE_PARAMS.get('english') !== '0'; // install-time English text patch for TH06 (thcrap-bake.js); ?english=0 turns it off
+  const ENGLISH = PAGE_PARAMS.get('english') !== '0'; // English patch (thcrap-stream.js, thcrap-repos.js, thcrap-bake.js); ?english=0 turns it off
   const ENGLISH_IMAGES = PAGE_PARAMS.get('images') !== '0'; // menu, HUD and title picture translations; ?images=0 turns them off
-  const STREAM = ENGLISH && PAGE_PARAMS.get('patch') === 'stream'; // see thcrap-stream.js
-  // Games that have a text and picture handler in thcrap-bake.js. Other games start as they are.
-  const ENGLISH_GAMES = new Set(['th06']);
-  // Old flat layout, used only when thcrap/repos/ is not on the site: these picture and layout files are looked
-  // for in patches/th06-en-img/ first and next to index.html second; a missing file is skipped.
-  const LEGACY_ENGLISH_IMAGE_FILES = [
-    'ascii.png', 'front.png', 'music00.png', 'replay00.png', 'result00.png', 'result02.png', 'result03.png',
-    'select01.png', 'select02.png', 'select03.png', 'select04.png', 'select05.png', 'slpl00b.png', 'slpl01b.png',
-    'staff01.png', 'staff02.png', 'staff03.png', 'ti_bgm.png', 'ti_bossname.png', 'ti_bosstitle.png', 'ti_sttitle.png',
-    'title02.png', 'title03.png', 'title04.png', 'title04s.png', 'th06logo.jpg',
-    'front.anm', 'music01.anm', 'music02.anm', 'replay00.anm', 'result01.anm', 'text.anm',
-    'title01.anm', 'title01s.anm', 'title04.anm', 'title04s.anm',
-  ];
-  const BUILD_ID = '20261230b';
+  // Games thcrap-bake.js can put the patch into. Other games start as they are.
+  const ENGLISH_GAMES = new Set(['th06', 'th07']);
+  const BUILD_ID = '20261230e';
 
-  // Fetches one file of the site as bytes; null when it is not there.
-  async function fetchSiteBytes(url) {
-    try {
-      const reply = await fetch(`${url}${url.includes('?') ? '&' : '?'}v=${BUILD_ID}`);
-      return reply.ok ? new Uint8Array(await reply.arrayBuffer()) : null;
-    } catch { return null; }
+  // The English patch data for one game, from the Touhou Patch Center's servers or, when they do not answer, as kept
+  // in this browser from an earlier start. Throws when there is neither.
+  async function loadEnglishData(game) {
+    const english = { game, patches: {}, log: (text) => log(text, 'english') };
+    const stream = await Dock.thcrapStream.create({ game, crc32: Dock.thcrapRepos.crc32, log: english.log });
+    const found = await Dock.thcrapRepos.load({ fetchBytes: stream.fetchBytes, game, log: english.log });
+    if (!found || !Object.keys(found.patches).length) throw new Error('the Touhou Patch Center cannot be reached');
+    await stream.finish();
+    english.patches = found.patches;
+    if (ENGLISH_IMAGES && Object.keys(found.images).length) english.images = found.images;
+    else if (!ENGLISH_IMAGES) log('English pictures are off (?images=0).', 'english');
+    return english;
   }
 
-  // The English patch data for one game: thcrap's own folder layout first (thcrap/repos/...), the old flat
-  // files (patches/th06-en.json plus loose pictures) only when that folder is not on the site.
-  async function loadEnglishData(game) {
-    const english = { patches: {}, log: (text) => log(text, 'english') };
-    let found = null;
-    if (STREAM && Dock.thcrapStream) {
-      const stream = await Dock.thcrapStream.create({ game, crc32: Dock.thcrapRepos.crc32, fetchLocal: fetchSiteBytes, log: english.log });
-      found = await Dock.thcrapRepos.load({ fetchBytes: stream.fetchBytes, game, log: english.log });
-      await stream.finish();
-    } else if (Dock.thcrapRepos) found = await Dock.thcrapRepos.load({ fetchBytes: fetchSiteBytes, game, log: english.log });
-    if (found && Object.keys(found.patches).length) {
-      english.patches = found.patches;
-      if (ENGLISH_IMAGES && Object.keys(found.images).length) english.images = found.images;
-      else if (!ENGLISH_IMAGES) log('English pictures are off (?images=0).', 'english');
-      english.source = STREAM ? 'Touhou Patch Center' : 'thcrap/repos';
-      return english;
+  // Starts fetching the patch while the emulator loads. Resolves with the data, or null (logged; the game then stays as it is).
+  let englishProblem = ''; // said next to "Press Run"
+  async function fetchEnglish(game) {
+    if (!ENGLISH) { log('English patch is off (?english=0).', 'english'); return null; }
+    if (!game) return null; // not a game this site knows
+    if (!ENGLISH_GAMES.has(game)) { log(`English patch: not made for ${game} yet, so the game stays as it is.`, 'english'); return null; }
+    try {
+      return await loadEnglishData(game);
+    } catch (error) {
+      log(`English patch data could not be loaded (${error.message || error}); the game stays as it is.`, 'english');
+      englishProblem = ' The English patch could not be loaded this time (no connection to the Touhou Patch Center), so the game is in Japanese.';
+      return null;
     }
-    log('thcrap/repos/ is not on the site; using the older flat patch files.', 'english');
-    let response = await fetch(`patches/th06-en.json?v=${BUILD_ID}`);
-    if (!response.ok) response = await fetch(`th06-en.json?v=${BUILD_ID}`);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    english.patches = await response.json();
-    english.source = 'flat files';
-    if (ENGLISH_IMAGES) {
-      const images = {};
-      await Promise.all(LEGACY_ENGLISH_IMAGE_FILES.map(async (name) => {
-        for (const where of ['patches/th06-en-img/', '']) {
-          const bytes = await fetchSiteBytes(`${where}${name}`);
-          if (bytes) { images[name] = bytes; return; }
-        }
-      }));
-      const have = Object.keys(images).length;
-      if (have) english.images = images;
-      log(have ? `English picture files loaded: ${have} of ${LEGACY_ENGLISH_IMAGE_FILES.length}.` : 'No English picture files were found on the site, so menu pictures stay Japanese.', 'english');
-    } else {
-      log('English pictures are off (?images=0).', 'english');
-    }
-    return english;
   }
   const D3D8WRAP_ZIP = D3D8WRAP ? `d3d8wrap-${BREAKS ? 'breaks' : D3D8WRAP}.zip` : ''; // overlay: C:/webgl/d3d8.dll (the wrapper), d3d8_real.dll (the original) and C:/d3d8wrap.cfg
   if (AUTOPILOT) document.documentElement.classList.add('blind');
@@ -244,7 +214,6 @@
   // library. The Wine drive is still an IDBFS database with this name.
   const GAME_DRIVE = '/d_drive-game';
   const WINE_ROOT = '/root-w11'; // new name: the Wine 6.0 prefix in '/root-game' must not be reused
-  const OLD_DATABASES = /^\/(d_drive|root)-(game|other|th\d\d)$/; // made by earlier versions
   const OLD_RECORD_KEY = 'saved-game';
   const GAME_DIR = 'game';
   const MAIN_EXE = /^(th\d{2,3}e?|東方紅魔郷)\.exe$/i;
@@ -254,6 +223,9 @@
   // With ?games=many every game has a database of its own: anytouhou-library-th07 and so on. The game
   // installed before this existed stays in HOME_LIBRARY, unmoved. A page without the switch only knows
   // HOME_LIBRARY, and its clean-up deletes every install there but the current one, so games must not share it.
+  // ONE GAME: only the game played last is kept whole. When another one is installed or started, the files of the
+  // others are removed and only their saves stay, each in its game's own database (manifest.savesOnly, see
+  // freeGame in installer.js). The player's .zip brings such a game back, with its saves.
   const MANY_GAMES = PAGE_PARAMS.get('games') === 'many';
   const FIND_ORIGINAL = MANY_GAMES && PAGE_PARAMS.get('original') !== '0'; // see choose in games.js
   const HOME_LIBRARY = 'anytouhou-library';
@@ -280,7 +252,6 @@
   let savedGame;          // { name, legacy? }; null = none, undefined = unknown
   let playViews = [];     // ?games=many: which program each game in the install is played with
   let savedGames = [];    // ?games=many: [{ library, id, title, name, manifest }]
-  let leftovers = false;  // data from earlier versions that Clear Saved Game removes
   let manifest = null;    // the install loaded into the emulator
   let saveSync = null;
   let saveTimer = null;
@@ -1665,13 +1636,6 @@
     navigator.serviceWorker?.addEventListener('controllerchange', () => log('Service worker changed', 'page'));
 
     log(`Build ${BUILD_ID} (Boxedwine 26R2, Wine 11 image)`, 'env');
-    if (STREAM) {
-      const credit = document.createElement('p');
-      credit.id = 'patch-credit';
-      credit.innerHTML = 'English translation by the <a href="https://www.thpatch.net/" target="_blank" rel="noopener">Touhou Patch Center</a> community, loaded from their servers. All credit for it goes to them.';
-      document.querySelector('footer').append(credit);
-    }
-    else if (PAGE_PARAMS.has('patch')) log(ENGLISH ? `?patch=${PAGE_PARAMS.get('patch')} is not known in this build (known: stream); the English patch comes from this site.` : 'English is off (?english=0), so ?patch= does nothing.', 'english');
     if (PAGE_PARAMS.get('sound') && !['new', 'dll', 'old'].includes(PAGE_PARAMS.get('sound'))) log(`?sound=${PAGE_PARAMS.get('sound')} is not known in this build (known: new, dll, old); the normal sound is used instead.`, 'env');
     if (D3D8WRAP_IGNORED) log(`?d3d8wrap=${D3D8WRAP_IGNORED} is not known in this build (known: merge, adaptive, drop, skip4, rprof, rhold, rprof2, rlog, rstats, rsplit, radapt, radapt0, rfuse, off); the default wrapper (${D3D8WRAP}) is used instead.`, 'env');
     log(`Browser: ${navigator.userAgent}`, 'env');
@@ -1743,7 +1707,7 @@
     for (const el of $('setup').elements) el.disabled = false;
     $('stop').disabled = true;
     $('base-reload').disabled = baseLoading;
-    showSaved(); // sets the Clear Saved Game button
+    showSaved();
   }
 
   // ---------- Settings (storage can be unavailable, so never depend on it) ----------
@@ -1777,17 +1741,22 @@
       text = `Saved game: ${savedGame.name}`
         + (savedGame.legacy ? ' (older format; Launch converts it)' : '');
     } else if (savedGame === null) {
-      text = leftovers ? 'No saved game. Data from an earlier version is still stored.' : 'No saved game.';
+      text = 'No saved game.';
     }
     $('saved-name').textContent = text;
     if (MANY_GAMES) {
       const playing = savedGames.find((saved) => saved.library === library);
-      if (playing) $('saved-name').textContent = `Last played: ${playing.title}`;
+      const others = savedGames.filter((saved) => saved !== playing);
+      if (playing) {
+        $('saved-name').textContent = playing.savesOnly
+          ? `${playing.title}: your scores and replays are kept. Choose its .zip to play.`
+          : `Last played: ${playing.title}${others.length ? `. Scores and replays also kept for: ${[...new Set(others.map((saved) => saved.title))].join(', ')}` : ''}`;
+      }
       $('saved-games').hidden = savedGames.length < 2;
-      $('saved-game').replaceChildren(...savedGames.map((saved) => new Option(saved.label || saved.title, saved.library.name)));
+      $('saved-game').replaceChildren(...savedGames.map((saved) => new Option(
+        `${saved.label || saved.title}${saved.savesOnly ? ' (saves only)' : ''}`, saved.library.name)));
       $('saved-game').value = library.name;
     }
-    $('clear-save').disabled = started || (savedGame === null && !leftovers);
   }
 
   function choose(next) {
@@ -2140,7 +2109,7 @@
       if (!current) continue;
       const { id, title } = Dock.games.identify(current.files);
       const saves = (await each.changePaths(current.id)).filter((path) => Dock.games.SAVE_FILE.test(path)).length;
-      found.push({ library: each, id, title: title || current.name, name: current.name, manifest: current, saves });
+      found.push({ library: each, id, title: title || current.name, name: current.name, manifest: current, saves, savesOnly: Boolean(current.savesOnly) });
     }
     for (const saved of found) { // the same game twice: see pickSaved
       if (found.some((other) => other !== saved && other.id === saved.id)) saved.label = `${saved.title} (installed ${String(saved.manifest.createdAt).slice(0, 16).replace('T', ' ')})`;
@@ -2155,6 +2124,34 @@
     try { last = localStorage.getItem(ACTIVE_KEY); } catch { /* ignore */ }
     return games.filter((saved) => saved.id === id)
       .sort((a, b) => b.saves - a.saves || (b.library.name === last) - (a.library.name === last))[0];
+  }
+
+  // Keeps only one game whole: removes the files of every game but the one in `keep`, not their saves.
+  // Resolves with how many games were made smaller. Only call while holding the lock.
+  async function freeOtherGames(keep) {
+    let freed = 0;
+    for (const saved of await findSavedGames()) {
+      if (saved.savesOnly || saved.library === keep) continue;
+      // A page without the switch would offer a game in HOME_LIBRARY for playing, and replace it together with
+      // its saves. So the saves move to a database of their own.
+      let moveTo = null;
+      if (saved.library.name === HOME_LIBRARY) {
+        for (let n = 1; !moveTo; n++) {
+          const name = SLOT_PREFIX + saved.id + (n > 1 ? `~${n}` : '');
+          if (await libraryNamed(name).current()) continue;
+          writeSlots([...readSlots(), name]);
+          moveTo = libraryNamed(name);
+        }
+      }
+      // Games from about Touhou 12.5 on keep their scores in the Wine drive (AppData\Roaming\ShanghaiAlice\<game>), so those stay on the
+      // list even when their own folder has no saves; games this site does not know do too.
+      const dropEmpty = saved.id.split('+').every((id) => /^th(0\d+|1[0-2])$/.test(id));
+      const kept = await Dock.installer.freeGame({ library: saved.library, manifest: saved.manifest, moveTo, dropEmpty, onMessage: (text) => log(text, 'storage') });
+      if (kept === 'nothing' && saved.library.name !== HOME_LIBRARY) await saved.library.destroy();
+      freed++;
+      log(`${saved.title}: files removed (${megabytes1(saved.manifest.totalBytes)} MB), ${kept === 'saves' ? 'scores and replays kept' : 'it had no saves'}.`, 'storage');
+    }
+    return freed;
   }
 
   // Finds the place of the game these files are: where it is installed already, or a library of its own.
@@ -2172,6 +2169,8 @@
     return { library: libraryNamed(name), existing: await libraryNamed(name).current(), repair: false };
   }
 
+  const goes = (whole) => (whole ? ` It takes the place of ${whole.title}, whose scores and replays stay.` : '');
+
   // Says right after choosing which game it is and whether it has saves here.
   async function recognise(next) {
     try {
@@ -2184,9 +2183,11 @@
       const view = FIND_ORIGINAL && (await Dock.installer.viewsOfArchive(archive))[0];
       if (selection !== next || started) return;
       const name = title || next.name;
-      const text = same ? `${name}: already on this device. Press Launch to play with your saved scores and replays.`
+      const whole = savedGames.find((saved) => !saved.savesOnly && saved.library !== same?.library);
+      const text = same?.savesOnly ? `${name}: your scores and replays are here. Press Launch to install the game again and go on with them.${goes(whole)}`
+        : same ? `${name}: already on this device. Press Launch to play with your saved scores and replays.`
         : found.best && found.best.status !== 'complete' ? Dock.games.describe(found)
-          : `${name}: new on this device. Press Launch to install it. Your other games are kept.`;
+          : `${name}: new on this device. Press Launch to install it.${goes(whole)}`;
       const which = view ? ` ${Dock.games.explain(view)}` : '';
       $('picked').textContent = text + which;
       log(`${text}${which} (${id})`, 'files');
@@ -2290,32 +2291,26 @@
       : 'Unfinished files are discarded; check the saved game name.');
   }
 
-  async function findLeftovers() {
-    if (!indexedDB.databases) return false;
-    try {
-      return (await indexedDB.databases()).some((db) => OLD_DATABASES.test(db.name));
-    } catch {
-      return false;
-    }
-  }
-
-  async function loadSavedRecord() {
+  // chosen: name of the library picked in the list, otherwise the game played last.
+  async function loadSavedRecord(chosen = null) {
     try {
       if (MANY_GAMES) {
         savedGames = await findSavedGames();
         let wanted = null;
         try { wanted = localStorage.getItem(ACTIVE_KEY); } catch { /* ignore */ }
-        const last = savedGames.find((saved) => saved.library.name === wanted) || savedGames[0];
-        library = (last && !last.saves ? pickSaved(savedGames, last.id) : last)?.library || libraryNamed(HOME_LIBRARY);
+        const last = savedGames.find((saved) => saved.library.name === chosen)
+          || savedGames.find((saved) => saved.library.name === wanted && !saved.savesOnly)
+          || savedGames.find((saved) => !saved.savesOnly)
+          || savedGames.find((saved) => saved.library.name === wanted) || savedGames[0];
+        library = (last && !chosen && !last.saves ? pickSaved(savedGames, last.id) : last)?.library || libraryNamed(HOME_LIBRARY);
       }
       const current = await library.current();
       if (current) {
-        savedGame = { name: current.name };
+        savedGame = { name: current.name, savesOnly: Boolean(current.savesOnly) };
       } else {
         const old = await Dock.storage.hasLegacySave();
         savedGame = old ? { name: old, legacy: true } : null;
       }
-      leftovers = !savedGame && await findLeftovers();
     } catch (error) {
       savedGame = undefined;
       log(`Could not read the saved game: ${error.message}`, 'storage');
@@ -2395,7 +2390,7 @@
 
   // Installs the chosen files, or converts a game saved by the previous version.
   // The emulator is not loaded while this runs.
-  async function runInstall(source = selection) {
+  async function runInstall(source = selection, madeRoom = false) {
     // A game saved by the first version of this site: with one game at a time, installing another replaced it.
     // Now it is brought over first, so that it stays next to the new one.
     if (MANY_GAMES && source && !savedGames.length && await Dock.storage.hasLegacySave()) {
@@ -2433,6 +2428,7 @@
         confirm: (question) => window.confirm(question),
         findOriginal: FIND_ORIGINAL,
         filesOnDisk: MANY_GAMES ? lazyOptions() : null,
+        canMakeRoom: MANY_GAMES && !legacy && (async () => !madeRoom && (await findSavedGames()).some((saved) => !saved.savesOnly)),
         chooseLibrary: MANY_GAMES && !legacy
           ? async (files) => { const place = await chooseLibrary(files); target = place.library; return place; }
           : null,
@@ -2440,6 +2436,9 @@
       if (target) setActive(target.name);
       if (result.already) return { ...result.manifest, already: true };
       keepReport(result.report);
+      if (target) { // not worth failing the install for: Launch does it again
+        await freeOtherGames(target).catch((error) => log(`The other game's files will be removed later: ${error.message}`, 'storage'));
+      }
       legacy?.close();
       legacy = null;
       // The new copy is committed, so the previous version's copy can go.
@@ -2449,90 +2448,23 @@
       return { ...result.manifest, kept: result.kept };
     } catch (error) {
       if (error.report) keepReport(error.report);
+      // The device is full. Then the installed game goes first, without its saves, and the install starts once more.
+      const full = error.name === 'QuotaExceededError' || (error.phase === 'writing' && !installAbort.signal.aborted);
+      if (MANY_GAMES && full && !legacy && !madeRoom) {
+        log(`Not enough storage for two games at once (${error.message}).`, 'install');
+        if (await freeOtherGames(null)) return await runInstall(source, true);
+      }
       $('install-phase').textContent = error.name === 'AbortError' ? 'Install cancelled' : 'Install failed';
-      if (error.name === 'AbortError') throw new Error('Install cancelled. Your previously saved game was not changed.');
+      const unchanged = madeRoom ? 'To make room, the game installed before was removed; its scores and replays are kept.'
+        : 'Your previously saved game was not changed.';
+      if (error.name === 'AbortError') throw new Error(`Install cancelled. ${unchanged}`);
       const where = error.phase ? ` during "${PHASES[error.phase]}"` : '';
-      throw new Error(`Install failed${where}: ${error.message} Your previously saved game was not changed.`);
+      if (MANY_GAMES && !legacy && (error.name === 'QuotaExceededError' || (madeRoom && full))) throw new Error(`There is not enough free storage on this device for this game. Free up some space, then choose the .zip again. ${unchanged}`);
+      throw new Error(`Install failed${where}: ${error.message} ${unchanged}`);
     } finally {
       legacy?.close();
       installAbort = null;
       $('install-cancel').disabled = true;
-    }
-  }
-
-  // Games from about Touhou 12.5 on keep their scores in the Wine drive, in AppData\Roaming\ShanghaiAlice\<game>.
-  // That drive is shared, so clearing one game removes only its folder there.
-  async function forgetAppData(id) {
-    if (!/^th\d/.test(id) || (await findSavedGames()).some((saved) => saved.id === id)) return;
-    const folders = new RegExp(`/ShanghaiAlice/(${id.replaceAll('+', '|')})(/|$)`, 'i');
-    let missing = false;
-    const db = await new Promise((resolve, reject) => {
-      const request = indexedDB.open(WINE_ROOT);
-      request.onupgradeneeded = () => { missing = true; request.transaction.abort(); };
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => (missing ? resolve(null) : reject(request.error));
-    });
-    if (!db) return;
-    try {
-      if (!db.objectStoreNames.contains('FILE_DATA')) return;
-      await new Promise((resolve, reject) => {
-        const tx = db.transaction('FILE_DATA', 'readwrite');
-        const store = tx.objectStore('FILE_DATA');
-        store.getAllKeys().onsuccess = (event) => {
-          const keys = event.target.result.filter((key) => folders.test(key));
-          for (const key of keys) store.delete(key);
-          if (keys.length) log(`Removed ${keys.length} saved file(s) and folder(s) of ${id} from the Wine drive.`, 'storage');
-        };
-        tx.oncomplete = resolve;
-        tx.onabort = () => reject(tx.error);
-      });
-    } finally { db.close(); }
-  }
-
-  // Only available before Launch, while the engine does not have the drives open.
-  async function clearSavedGame() {
-    if (started) return;
-    const ok = window.confirm(`Delete the saved game${savedGame ? ` "${savedGame.name}"` : ''}, `
-      + (savedGames.length > 1
-        ? 'including its scores and replays? Your other games are kept.'
-        : 'including its scores, replays, Wine settings and any data left by earlier versions?'));
-    if (!ok) return;
-    $('clear-save').disabled = true;
-    $('launch').disabled = true;
-    try {
-      await startup;
-      if (!(await acquireLockOrTakeOver('using the game'))) throw new Error('Another tab is using the game. Close it first.');
-      const cleared = savedGames.find((saved) => saved.library === library)?.id || '';
-      await library.destroy();
-      if (MANY_GAMES && (await findSavedGames()).length) { // the Wine drive is shared, so it stays while other games use it
-        await forgetAppData(cleared);
-        await loadSavedRecord();
-        setStatus('That game was cleared. Your other games were kept.');
-        return;
-      }
-      const names = new Set([GAME_DRIVE, WINE_ROOT]);
-      for (const db of (await indexedDB.databases?.()) || []) {
-        if (OLD_DATABASES.test(db.name)) names.add(db.name);
-      }
-      for (const name of names) {
-        log(`Deleting IndexedDB ${name}`, 'storage');
-        await Dock.storage.deleteDatabase(name);
-      }
-      await cacheRequest('readwrite', (store) => store.delete(OLD_RECORD_KEY)).catch(() => {});
-      journal.clear();
-      savedGame = null;
-      savedGames = [];
-      leftovers = false;
-      $('zip').value = '';
-      choose(null);
-      setStatus('Saved game cleared. The base Wine image and button layout were kept.');
-    } catch (error) {
-      setStatus(`Could not clear the saved game: ${error.message}`, true);
-      await loadSavedRecord();
-    } finally {
-      dropLock();
-      showSaved();
-      $('launch').disabled = false;
     }
   }
 
@@ -2579,10 +2511,10 @@
         return;
       }
       list.value = custom;
-      setStatus('custom.exe selected. Press Run.');
+      setStatus(`custom.exe selected. Press Run.${englishProblem}`);
     } else if (main) {
       list.value = main;
-      setStatus(playViews.length && main === detected ? `${Dock.games.explain(playViews[0])} Press Run.` : 'Ready. Check the program, then press Run.');
+      setStatus(playViews.length && main === detected ? `${Dock.games.explain(playViews[0])} Press Run.${englishProblem}` : `Ready. Check the program, then press Run.${englishProblem}`);
     } else {
       const other = exeList.find((path) => baseName(path) !== 'custom.exe');
       if (other) list.value = other;
@@ -3301,6 +3233,10 @@
       setStatus('There is no saved game. Choose a .zip first.', true);
       return;
     }
+    if (!selection && savedGame?.savesOnly) {
+      setStatus('Only the scores and replays of this game are on this device. Choose its .zip to play.', true);
+      return;
+    }
     if (!baseImage) startBaseImage(); // retry after an earlier failure
 
     saveSettings();
@@ -3348,6 +3284,13 @@
         throw new Error('There is no saved game. Choose a .zip first.');
       }
 
+      if (manifest.savesOnly) {
+        await loadSavedRecord();
+        throw new Error('Only the scores and replays of this game are on this device. Choose its .zip to play.');
+      }
+      if (MANY_GAMES) await freeOtherGames(library);
+      const englishData = fetchEnglish(manifest.game?.profileId);
+
       if (MANY_GAMES && lazyOptions()) {
         const before = performance.now();
         const bytes = await Dock.installer.storeOnDisk({
@@ -3386,19 +3329,7 @@
       const lazy = lazyOptions();
       log(`Device memory class: ${LOW_MEMORY_DEVICE ? 'low' : 'normal'} (${IS_TOUCH_APPLE ? 'Apple touch device' : DEVICE_MEMORY_GB ? `browser says ${DEVICE_MEMORY_GB} GB` : IS_ANDROID ? 'Android, browser does not say' : 'browser does not say'})`, 'memory');
       if (lazy) log('Lazy files are on: big game files stay in browser storage and are read when the game asks for them.', 'memory');
-      let english = null;
-      const englishGame = manifest?.game?.profileId || 'th06';
-      if (!ENGLISH) {
-        log('English patch is off (?english=0).', 'english');
-      } else if (!ENGLISH_GAMES.has(englishGame)) {
-        log(`English patch: no text handler for ${englishGame} yet, so the game stays as it is.`, 'english');
-      } else {
-        try {
-          english = await loadEnglishData(englishGame);
-        } catch (error) {
-          log(`English patch data could not be loaded (${error.message || error}); the game stays as it is.`, 'english');
-        }
-      }
+      const english = await englishData;
       playViews = FIND_ORIGINAL ? await Dock.installer.viewsOfInstall(library, manifest) : [];
       for (const view of playViews) log(`${view.title}: ${view.run}. ${Dock.games.explain(view)}`, 'files');
       const report = await Dock.installer.loadIntoDrive({
@@ -4084,11 +4015,11 @@
   function init() {
     setupLogButtons();
     $('zip').value = '';
-    $('clear-save').addEventListener('click', clearSavedGame);
     $('saved-game').addEventListener('change', async () => {
       if (started) return;
-      setActive($('saved-game').value);
-      await loadSavedRecord();
+      const name = $('saved-game').value;
+      if (!savedGames.find((saved) => saved.library.name === name)?.savesOnly) setActive(name);
+      await loadSavedRecord(name);
     });
     $('install-cancel').addEventListener('click', () => installAbort?.abort());
     $('install-report').addEventListener('click', () => {
