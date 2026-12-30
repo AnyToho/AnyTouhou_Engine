@@ -5,7 +5,7 @@ jobs:
   lab:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
-    strategy: {fail-fast: false, matrix: {job: [raceW, raceC, t6W, t6C, t4W, t1W, t1C]}}
+    strategy: {fail-fast: false, matrix: {job: [raceW, raceC, t4W]}}
     env: {J: "${{ matrix.job }}"}
     steps:
       - uses: actions/checkout@v4

@@ -3,7 +3,7 @@ from lib import *
 import lib
 BR=os.environ['BR']; sys.argv=sys.argv[:1]; N=444516656; H7='anytouhou-library-th07'
 BASE="/cached|ready|Downloaded|loaded/i.test(document.getElementById('base-status').textContent)"
-READY="(()=>{try{return !!window.FS.lookupPath('/boxedwine.zip').node&&!document.getElementById('run-exe').disabled}catch{return false}})()"
+READY="/Press Run|Ready\\. Check the program/.test(document.getElementById('dock-status').textContent)&&document.getElementById('exe').options.length>0"
 LAG="window.__m=0;window.__s=0;(()=>{let p=performance.now();setInterval(()=>{const n=performance.now(),d=n-p-50;p=n;if(d>__m)__m=d;if(d>250)__s+=d},50)})()"
 async def race(s):
     "old and new with a 444 MB file"
@@ -13,7 +13,7 @@ async def race(s):
     want=f'{N} {a} {c}'; p='z/big.zip'
     with zipfile.ZipFile(p,'w',zipfile.ZIP_STORED) as z: z.writestr('th07/th07.exe',open('orig.exe','rb').read()); z.writestr('th07/th07.dat',blob('d',60000)); z.writestr('th07/thbgm.dat',music)
     del music
-    for rnd in range(2):
+    for rnd in range(4):
         for name,port in(('old',8767),('new',8766)):
             lib.URL=f'http://localhost:{port}/'; s.dir=tempfile.mkdtemp(); kw={'args':['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']} if BR=='chromium' else {}
             s.ctx=await getattr(s.p,BR).launch_persistent_context(s.dir,**kw); await s.ctx.add_init_script(JS); await s.ctx.add_init_script(LAG); s.pg=await s.page(); await s.go('?games=many&lazy=1&english=0'); await s.pg.wait_for_function(BASE,timeout=180000)
