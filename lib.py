@@ -1,7 +1,7 @@
 import asyncio, io, os, random, sys, tempfile, zipfile, zlib, json, time, traceback
 from playwright.async_api import async_playwright
 URL=os.environ.get('URL','http://localhost:8790/')
-MANY='?games=many'
+MANY='?games=many'+os.environ.get('XQ','')
 def exe(tag,n=3000): 
     r=random.Random(tag); return b'MZ'+bytes(r.randrange(256) for _ in range(n))
 def blob(tag,n=40000):

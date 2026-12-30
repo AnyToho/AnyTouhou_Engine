@@ -163,7 +163,7 @@
     'front.anm', 'music01.anm', 'music02.anm', 'replay00.anm', 'result01.anm', 'text.anm',
     'title01.anm', 'title01s.anm', 'title04.anm', 'title04s.anm',
   ];
-  const BUILD_ID = '20261229e';
+  const BUILD_ID = '20261230b';
 
   // Fetches one file of the site as bytes; null when it is not there.
   async function fetchSiteBytes(url) {
@@ -273,7 +273,7 @@
 
   const $ = (id) => document.getElementById(id);
 
-  let selection = null; // { type: 'zip', file } or { type: 'folder', files: [{ file, path }] }
+  let selection = null; // { file, name }: the chosen .zip
   let started = false;  // the engine can only be started once per page load
   let engineLoaded = false;
   let baseLoading = false;
@@ -1664,7 +1664,7 @@
     }
     navigator.serviceWorker?.addEventListener('controllerchange', () => log('Service worker changed', 'page'));
 
-    log('Build 20261229b (Boxedwine 26R2, Wine 11 image)', 'env');
+    log(`Build ${BUILD_ID} (Boxedwine 26R2, Wine 11 image)`, 'env');
     if (STREAM) {
       const credit = document.createElement('p');
       credit.id = 'patch-credit';
@@ -1695,6 +1695,7 @@
       }
     });
     $('log-download').addEventListener('click', () => {
+      if (downloadWouldHurt()) return;
       stallWatch.pictures?.summary('since the last summary');
       const link = document.createElement('a');
       link.href = URL.createObjectURL(new Blob([entries.join('\n')], { type: 'text/plain' }));
@@ -1703,7 +1704,7 @@
       setTimeout(() => URL.revokeObjectURL(link.href), 30000);
     });
     $('log-earlier').addEventListener('click', () => {
-      if (!earlierLog) return;
+      if (!earlierLog || downloadWouldHurt()) return;
       const link = document.createElement('a');
       link.href = URL.createObjectURL(earlierLog);
       link.download = 'anytouhou-earlier-log.txt';
@@ -1795,8 +1796,7 @@
       $('picked').textContent = '';
       return;
     }
-    const detail = next.type === 'zip'
-      ? `${(next.file.size / 1048576).toFixed(1)} MB` : `${next.files.length} files`;
+    const detail = `${(next.file.size / 1048576).toFixed(1)} MB`;
     $('picked').textContent = `Selected: ${next.name} (${detail}). `
       + (savedGame && !MANY_GAMES
         ? 'Press Launch to install it. The saved game is replaced only after the new one passes verification.'
@@ -1811,26 +1811,7 @@
       setStatus(`${file.name} is not a .zip file.`, true);
       return;
     }
-    $('folder').value = '';
-    choose({ type: 'zip', file, name: file.name });
-  }
-
-  function onFolder(fileList) {
-    let folder = 'folder';
-    if (fileList.length && !Array.from(fileList).some((file) => file.webkitRelativePath)) {
-      // Some browsers (Chrome on Android) ignore the folder option and hand over single files.
-      setStatus('This browser picked single files, not a folder. Put the game in a .zip and choose that.', true);
-      $('folder').value = '';
-      return;
-    }
-    const files = Array.from(fileList, (file) => {
-      const parts = (file.webkitRelativePath || file.name).split('/');
-      if (parts.length > 1) folder = parts.shift(); // drop the picked folder's own name
-      return { file, path: parts.join('/') };
-    });
-    if (!files.length) return;
-    $('zip').value = '';
-    choose({ type: 'folder', files, name: `${folder} (folder)` });
+    choose({ file, name: file.name });
   }
 
   // ---------- Base Wine image: download once, then reuse from IndexedDB ----------
@@ -2194,7 +2175,7 @@
   // Says right after choosing which game it is and whether it has saves here.
   async function recognise(next) {
     try {
-      const archive = next.type === 'zip' ? await Dock.archive.openZip(next.file) : await Dock.archive.openFolder(next.files);
+      const archive = await Dock.archive.openZip(next.file);
       await startup;
       const found = Dock.games.detect(archive.files);
       const { id, title } = Dock.games.identify(archive.files);
@@ -2444,15 +2425,14 @@
         trusted: Boolean(legacy),
         archive: () => {
           if (legacy) return legacy.archive;
-          return source.type === 'zip'
-            ? Dock.archive.openZip(source.file, { signal: installAbort.signal })
-            : Dock.archive.openFolder(source.files);
+          return Dock.archive.openZip(source.file, { signal: installAbort.signal });
         },
         signal: installAbort.signal,
         onProgress: createProgressView(),
         onMessage: (text) => log(text, 'install'),
         confirm: (question) => window.confirm(question),
         findOriginal: FIND_ORIGINAL,
+        filesOnDisk: MANY_GAMES ? lazyOptions() : null,
         chooseLibrary: MANY_GAMES && !legacy
           ? async (files) => { const place = await chooseLibrary(files); target = place.library; return place; }
           : null,
@@ -2544,7 +2524,6 @@
       savedGames = [];
       leftovers = false;
       $('zip').value = '';
-      $('folder').value = '';
       choose(null);
       setStatus('Saved game cleared. The base Wine image and button layout were kept.');
     } catch (error) {
@@ -3296,6 +3275,25 @@
   // ---------- Launch, run, stop ----------
 
 
+  // Big game files stay in browser storage. On by default on iPad/iPhone, on devices with 4 GB or less and with ?lean=1; ?lazy=0 turns it off.
+  function lazyOptions() {
+    const wanted = PAGE_PARAMS.get('lazy') === '1' || PAGE_PARAMS.get('lazybgm') === '1' || (PAGE_PARAMS.get('lazy') !== '0' && (LOW_MEMORY_DEVICE || LEAN));
+    return wanted
+      ? {
+        minSize: (Number(PAGE_PARAMS.get('lazymin')) || 4096) * 1024,
+        cacheBytes: (Number(PAGE_PARAMS.get('lazycache')) || 16) * 1048576,
+        log: (text) => log(text, 'memory'),
+      }
+      : null;
+  }
+
+  // Safari on the iPad reloaded the page when a file was downloaded while a game was loading (2026-12-30).
+  function downloadWouldHurt() {
+    if (!MANY_GAMES || !IS_TOUCH_APPLE || !started) return false;
+    setStatus('Safari can reload the page and stop the game when it downloads a file now. Press Stop and reload first, or use "Copy all" in the Log.');
+    return true;
+  }
+
   async function launch(event) {
     event.preventDefault();
     if (started) return;
@@ -3325,7 +3323,6 @@
         if (installed.already) { // recognised: go straight on to playing it
           $('install-panel').hidden = true;
           $('zip').value = '';
-          $('folder').value = '';
           choose(null);
           await loadSavedRecord();
         } else {
@@ -3349,6 +3346,15 @@
       if (!manifest) {
         await loadSavedRecord();
         throw new Error('There is no saved game. Choose a .zip first.');
+      }
+
+      if (MANY_GAMES && lazyOptions()) {
+        const before = performance.now();
+        const bytes = await Dock.installer.storeOnDisk({
+          library, manifest, filesOnDisk: lazyOptions(),
+          onProgress: (done, total) => { $('dock-status').textContent = `Preparing the big files, only this once: ${Math.floor(done / total * 100)}% (${megabytes1(done)} of ${megabytes1(total)} MB)`; },
+        });
+        if (bytes) log(`Prepared ${megabytes1(bytes)} MB of big files in ${Math.round(performance.now() - before)} ms.`, 'install');
       }
 
       setStatus('Checking Boxedwine files…');
@@ -3377,14 +3383,7 @@
 
       setStatus('Loading the game into the emulator…');
       const root = `${Config.d_drive}/${GAME_DIR}`;
-      const wantLazy = PAGE_PARAMS.get('lazy') === '1' || PAGE_PARAMS.get('lazybgm') === '1' || (PAGE_PARAMS.get('lazy') !== '0' && (LOW_MEMORY_DEVICE || LEAN)); // lazy is on by default on iPad/iPhone, on devices with 4 GB or less and with ?lean=1; ?lazy=0 turns it off
-      const lazy = wantLazy
-        ? {
-          minSize: (Number(PAGE_PARAMS.get('lazymin')) || 4096) * 1024,
-          cacheBytes: (Number(PAGE_PARAMS.get('lazycache')) || 16) * 1048576,
-          log: (text) => log(text, 'memory'),
-        }
-        : null;
+      const lazy = lazyOptions();
       log(`Device memory class: ${LOW_MEMORY_DEVICE ? 'low' : 'normal'} (${IS_TOUCH_APPLE ? 'Apple touch device' : DEVICE_MEMORY_GB ? `browser says ${DEVICE_MEMORY_GB} GB` : IS_ANDROID ? 'Android, browser does not say' : 'browser does not say'})`, 'memory');
       if (lazy) log('Lazy files are on: big game files stay in browser storage and are read when the game asks for them.', 'memory');
       let english = null;
@@ -4085,8 +4084,6 @@
   function init() {
     setupLogButtons();
     $('zip').value = '';
-    $('folder').value = '';
-    if (!('webkitdirectory' in $('folder'))) $('folder-label').textContent = 'This browser cannot pick folders. Use a .zip.';
     $('clear-save').addEventListener('click', clearSavedGame);
     $('saved-game').addEventListener('change', async () => {
       if (started) return;
@@ -4095,6 +4092,7 @@
     });
     $('install-cancel').addEventListener('click', () => installAbort?.abort());
     $('install-report').addEventListener('click', () => {
+      if (downloadWouldHurt()) return;
       downloadText('anytouhou-install-report.json', JSON.stringify(lastReport, null, 2));
     });
     try {
@@ -4155,7 +4153,6 @@
     // iPad Safari: the file dialog must be opened directly from a tap.
     $('pick-zip').addEventListener('click', () => $('zip').click());
     $('zip').addEventListener('change', (e) => onZip(e.target.files[0]));
-    $('folder').addEventListener('change', (e) => onFolder(e.target.files));
 
     const drop = $('drop');
     drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });

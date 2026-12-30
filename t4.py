@@ -5,13 +5,12 @@ BR=os.environ.get('BR','chromium')
 def big(tag): return exe(tag,70000)
 KN={'O':('th07','v1.00b','(original)'),'OLD':('th07','v1.00','(original)'),'E':('th07','v1.00b','English patch (not recommended)'),'S':('th07','v1.00b','(original, Steam release)'),'O6':('th06','v1.02h','(original)'),'E6':('th06','v1.02h','English patch (not recommended)')}
 EXTRA=';'+';'.join(f"Dock.gameVersions['{g}']['{hashlib.sha256(big(k)).hexdigest()}']=['{v}','{x}']" for k,(g,v,x) in KN.items())
-if len(sys.argv)>1 and sys.argv[1]=='extra': print(EXTRA); sys.exit()
 async def inject(s,block=False):
     src=open('site/game-versions.js',encoding='utf-8').read()+EXTRA; s.asked=[]
     async def h(r):
         s.asked.append(r.request.url)
         await (r.abort() if block else r.fulfill(body=src,content_type='text/javascript'))
-    if BR!='webkit': await s.ctx.route('**/game-versions.js*',h)
+    await s.ctx.route('**/game-versions.js*',h)
 async def begin(s,q=MANY,block=False): s.dir=tempfile.mkdtemp(); await s.start(); await inject(s,block); await s.go(q)
 DRIVE="""async n=>{const L=Dock.storage.createLibrary(n),m=await L.current();const views=await Dock.installer.viewsOfInstall(L,m);const F=new Map();
  const FS={stat:p=>{if(!F.has(p))throw Error(p);return {size:F.get(p)===1?0:F.get(p).length}},mkdirTree:p=>F.set(p,1),writeFile:(p,b)=>F.set(p,b),rmdir:p=>F.delete(p)};
@@ -51,7 +50,6 @@ async def trouble(s):
     await s.go(MANY); f=F({'P/th07.exe':'O','P/th07.dat':'d'}); f.update({f'P/t/{i}.exe':exe(str(i),90000) for i in range(150)}); t=time.time(); x=await s.pick(zp(f)); ok('150 other programs',True); r=await s.launch(); ok('... installed',r=='installed',r); print('   seconds',round(time.time()-t,1))
     c=F({'a/six/x':'d','a/7/th07.exe':'E','a/7/th07.dat':'d','a/7/o/th07.exe':'O'}); s6=g06(root='a/six/'); s6['a/six/東方紅魔郷.exe']=big('O6'); await s.add(zp({**c,**s6})); v=[x for x in (await s.libs()) if '06' in x or '+' in x]; d=await drive(s,v[0]); ok('two games: both originals ready',sorted(x['profileId'] for x in d['views'])==['th06','th07'] and d['files']['a/7/th07.exe']==sha(big('O')),(v,d['views']))
     await s.close(); await begin(s); t=await s.pick(zp(F({'P/th07.exe':'S','P/th07.dat':'d'}))); ok('Steam copy: warned','Steam' in t,t)
-    if BR=='webkit': return
     await s.close(); await begin(s,block=True); t=await s.pick(zp(F({'P/th07.exe':'O','P/th07.dat':'d'}))); r=await s.launch(); ok('version list missing: still installs',r=='installed',(t,r))
 async def normal(s):
     "the normal address next to today's live site"
@@ -60,9 +58,8 @@ async def normal(s):
         lib.URL=u; out=[]
         for z in zs:
             s.dir=tempfile.mkdtemp(); await s.start(); await inject(s); await s.go(''); s.dialogs=[]; t=await s.pick(z); r=await s.launch()
-            m=await s.pg.evaluate("(async()=>{const m=await Dock.storage.createLibrary('anytouhou-library').current();return m&&[m.game,m.programs,m.files,(await indexedDB.databases()).map(d=>d.name).sort(),Object.keys(localStorage).sort(),document.getElementById('dock-status').textContent,document.getElementById('saved-name').textContent]})()"); out.append([t,r,m,s.dialogs,await s.pg.evaluate("performance.getEntriesByType('resource').filter(x=>/game-versions/.test(x.name)).length")]); await s.close()
+            m=await s.pg.evaluate("(async()=>{const m=await Dock.storage.createLibrary('anytouhou-library').current();return m&&[m.game,m.programs,m.files,(await indexedDB.databases()).map(d=>d.name).sort(),Object.keys(localStorage).sort(),document.getElementById('dock-status').textContent,document.getElementById('saved-name').textContent]})()"); out.append([t,r,m,s.dialogs,s.asked]); await s.close()
         got.append(out)
-    lib.URL='http://localhost:8790/'; ok('same texts, same questions, same stored data, version list not loaded',json.dumps(got[0])==json.dumps(got[1]) and got[1][0][4]==0,got)
+    lib.URL='http://localhost:8790/'; ok('same texts, same questions, same stored data, version list not loaded',json.dumps(got[0])==json.dumps(got[1]) and not got[1][0][4],got)
     s.dir=tempfile.mkdtemp(); await s.start()
 if __name__=='__main__': asyncio.run(run([bloated,copies,older,worse,six,trouble,normal],BR))
-
