@@ -1,0 +1,22 @@
+# swap - 6 -> 7 -> 6: one game whole, saves of both, words on the page
+  ok    says what happens to 6
+  ok    only 7 is whole
+  ok    6: saves, the unchanged replay from the zip too
+   Last played: Touhou 7: Perfect Cherry Blossom. Scores and replays also kept for: Touhou 6: Embodiment of Scarlet Devil
+   PAGEERROR /localhost:8790/boxedwine-jit-snd.wasm?v=20261230f due to access control checks.
+   PAGEERROR RuntimeError: Aborted(both async and sync fetching of the wasm failed). Build with -sASSERTIONS for more info.
+  ok    7 is the one Launch plays
+   Touhou 6: Embodiment of Scarlet Devil: your scores and replays are kept. Choose its .zip to play.
+  ok    6 without its zip: told to choose it, nothing lost
+  ok    page start shows 7 again
+  ok    6 recognised by its zip
+  ok    6 is back with all saves, 7 keeps its own
+  ok    another copy of 6 in another folder: saves moved along
+# today - the iPad now: 6 and 7 both whole from the version before (one of them at the old place)
+  ok    both whole at first
+  ok    starting 7 frees 6 (6 at the old place: True)
+  ok    both whole at first
+  ok    starting 7 frees 6 (6 at the old place: False)
+# appdata2 - 13 keeps its scores in the Wine drive: it stays listed, and clearing 7 leaves them
+  ok    13 still listed
+14 ok, 0 broken
