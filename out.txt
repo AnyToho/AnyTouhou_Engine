@@ -1,0 +1,38 @@
+# bloated - a full folder: original, loaders, mods, thcrap
+  ok    told before installing
+  ok    installed
+  ok    everything is stored
+  ok    mods stay out of the drive, nothing else does
+  ok    the original runs
+  ok    no questions asked
+   PAGEERROR /localhost:8790/boxedwine-jit-snd.wasm?v=20261230b due to access control checks.
+   PAGEERROR RuntimeError: Aborted(both async and sync fetching of the wasm failed). Build with -sASSERTIONS for more info.
+  ok    same zip again just plays
+# copies - English and Japanese copy; the original as .bak; the original in a backup folder
+  ok    jp is played
+  ok    .bak put in place, stored files unchanged
+  ok    score came along
+  ok    backup folder, capital letters: one program, the original
+  ok    score again
+# older - installed before this existed (English folder, with scores), then the same zip and a clean one
+  ok    same zip: stays in the folder with the scores
+  ok    ... but runs the original there
+  ok    clean copy: scores move
+# worse - the original is installed, then a patched copy is dropped in
+  ok    asked, answered no: original kept
+  ok    told about its graphics DLL
+  ok    answered yes: patched copy with its DLL, scores kept
+# six - Touhou 6: Japanese names, English edition beside it
+  ok    Japanese original chosen
+  ok    original from the subfolder takes the name in use
+# trouble - damaged program, list of versions not loading, 150 programs, steam copy, two games in one zip
+  ok    damaged program refused, nothing saved
+    Install failed during "Validating its contents": P/th07.exe: CRC-32 check failed. The file is corrupted. Your previously saved game was not 
+  ok    150 other programs
+  ok    ... installed
+   seconds 2.7
+  ok    two games: both originals ready
+  ok    Steam copy: warned
+# normal - the normal address next to today's live site
+  ok    same texts, same questions, same stored data, version list not loaded
+26 ok, 0 broken
