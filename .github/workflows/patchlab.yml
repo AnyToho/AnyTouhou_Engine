@@ -4,22 +4,18 @@ permissions: {contents: write}
 jobs:
   lab:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
-    strategy: {fail-fast: false, matrix: {job: [p7W, p7C]}}
-    env: {J: "${{ matrix.job }}"}
+    timeout-minutes: 30
+    strategy: {fail-fast: false, matrix: {job: [t1, t4, t7w]}}
+    env: {J: "${{ matrix.job }}", BR: webkit}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: {repository: AnyToho/AnyTouhou, path: site}
+        with: {repository: AnyToho/AnyTouhou, path: site, fetch-depth: 0}
       - run: |
-          export BR=chromium; case $J in *W) export BR=webkit;; esac
           python3 -m pip install --break-system-packages playwright==1.49.1 2>&1 | tail -1
-          python3 -m playwright install --with-deps $BR 2>&1 | tail -2
-          mkdir pub; cp -R overlay/. site/
-          node live7.js > pub/live.txt 2>&1 || true
-          curl -sSL --retry 3 -o site/base.zip https://huggingface.co/datasets/AnyToho/boxedwine-base/resolve/main/TinyCore15Wine11.0-web-ja.zip
-          perl -pi -e "s#ROOT_ZIP_URL = .https[^;]*;#ROOT_ZIP_URL = 'base.zip';#" site/app.js
-          (cd site && python3 ../serve.py >/dev/null 2>&1 &); sleep 2
-          timeout 1200 python3 page7.py > pub/out.txt 2>&1 || true
-          cd pub; git init -q; git config user.name bot; git config user.email noreply@github.com; git checkout -q -b "patchlab-out-$J"; git add -A; git commit -qm "${{ github.sha }}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "patchlab-out-$J"
+          python3 -m playwright install --with-deps webkit 2>&1 | tail -2
+          mkdir pub; git -C site log -1 --format=%h > pub/site.txt; git -C site worktree add ../live 98c50b7 >/dev/null 2>&1
+          (cd site && python3 -m http.server 8790 >/dev/null 2>&1 &); (cd live && python3 -m http.server 8791 >/dev/null 2>&1 &)
+          sleep 2; timeout 1400 python3 $J.py > pub/out.txt 2>&1 || true
+          cd pub; git init -q; git config user.name bot; git config user.email noreply@github.com; git checkout -q -b "patchlab-out-def-$J"; git add -A; git commit -qm "${{ github.sha }}"
+          git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "patchlab-out-def-$J"

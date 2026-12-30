@@ -1,7 +1,7 @@
 import asyncio, io, os, random, sys, tempfile, zipfile, zlib, json, time, traceback
 from playwright.async_api import async_playwright
 URL=os.environ.get('URL','http://localhost:8790/')
-MANY='?games=many'+os.environ.get('XQ','')
+MANY='?x=1'+os.environ.get('XQ','')
 def exe(tag,n=3000): 
     r=random.Random(tag); return b'MZ'+bytes(r.randrange(256) for _ in range(n))
 def blob(tag,n=40000):
@@ -58,7 +58,7 @@ class S:
                 await pg.wait_for_function("window.crossOriginIsolated&&window.Dock&&Dock.games&&window.T&&!/Checking/.test(document.getElementById('saved-name').textContent)&&!document.getElementById('launch').disabled&&document.readyState==='complete'",timeout=20000); await pg.wait_for_timeout(500)
                 if await pg.evaluate("!!window.T&&!/Checking/.test(document.getElementById('saved-name').textContent)"): return
             except Exception as e: err=e
-        raise err
+        print('   STUCK at',pg.url,await pg.evaluate("[window.crossOriginIsolated,!!navigator.serviceWorker?.controller,sessionStorage.getItem('anytouhou-setup-tries'),document.getElementById('saved-name')?.textContent,document.getElementById('launch')?.disabled,document.getElementById('dock-status')?.textContent,!!window.T,document.readyState]")); raise err
     q=MANY
     async def go(s,q=MANY,pg=None):
         s.q=q
