@@ -1,0 +1,18 @@
+# race - old and new with a 444 MB file
+   old: install 4.8 s (longest stop 77 ms), first launch 2.5 s (longest stop 129 ms, stops together 0 ms)
+  ok    old: the game reads the right music
+   new: install 4.2 s (longest stop 73 ms), first launch 0.6 s (longest stop 125 ms, stops together 0 ms)
+  ok    new: the game reads the right music
+   old: install 5.0 s (longest stop 68 ms), first launch 2.6 s (longest stop 143 ms, stops together 0 ms)
+  ok    old: the game reads the right music
+   new: install 4.2 s (longest stop 69 ms), first launch 0.6 s (longest stop 128 ms, stops together 0 ms)
+  ok    new: the game reads the right music
+   old: install 4.8 s (longest stop 71 ms), first launch 2.5 s (longest stop 140 ms, stops together 0 ms)
+  ok    old: the game reads the right music
+   new: install 4.2 s (longest stop 79 ms), first launch 0.6 s (longest stop 125 ms, stops together 0 ms)
+  ok    new: the game reads the right music
+   old: install 4.9 s (longest stop 71 ms), first launch 2.5 s (longest stop 103 ms, stops together 0 ms)
+  ok    old: the game reads the right music
+   new: install 4.2 s (longest stop 71 ms), first launch 0.6 s (longest stop 83 ms, stops together 0 ms)
+  ok    new: the game reads the right music
+8 ok, 0 broken
