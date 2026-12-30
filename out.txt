@@ -1,0 +1,20 @@
+# real - real Wine, programs that count up in score.dat, a replay and AppData
+    1-six  15 s {'anytouhou-library-th06': {'kouma/anytouhou-run.exe': 'MZ�\x00\x03\x00\x00\x00\x04\x00\x00\x00��\x00\x00�\x00\x00\x00\x00\x00\x00\x00@\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', 'kouma/replay/r1.rpy': 'th06:1', 'kouma/score.dat': 'th06:1'}}
+  ok    6 played once
+    2-seven  19 s {'anytouhou-library-th06': {'kouma/replay/r1.rpy': 'th06:1', 'kouma/score.dat': 'th06:1'}, 'anytouhou-library-th07': {'th07/replay/r1.rpy': 'th07:1', 'th07/score.dat': 'th07:1'}}
+  ok    7 played once, 6 untouched
+    3-six  13 s {'anytouhou-library-th06': {'kouma/anytouhou-run.exe': 'MZ�\x00\x03\x00\x00\x00\x04\x00\x00\x00��\x00\x00�\x00\x00\x00\x00\x00\x00\x00@\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', 'kouma/replay/r1.rpy': 'th06:2', 'kouma/score.dat': 'th06:2'}, 'anytouhou-library-th07': {'th07/replay/r1.rpy': 'th07:1', 'th07/score.dat': 'th07:1'}}
+  ok    6 again from its zip: it reads its old score and goes on
+    4-six-other  14 s {'anytouhou-library-th06': {'Touhou 6 other/anytouhou-run.exe': 'MZ�\x00\x03\x00\x00\x00\x04\x00\x00\x00��\x00\x00�\x00\x00\x00\x00\x00\x00\x00@\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', 'Touhou 6 other/replay/r1.rpy': 'th06:3', 'Touhou 6 other/score.dat': 'th06:3'}, 'anytouhou-library-th07': {'th07/replay/r1.rpy': 'th07:1', 'th07/score.dat': 'th07:1'}}
+  ok    another copy of 6: goes on from the same score
+  ok    only one game is whole
+    5-seven  19 s {'anytouhou-library-th06': {'Touhou 6 other/replay/r1.rpy': 'th06:3', 'Touhou 6 other/score.dat': 'th06:3'}, 'anytouhou-library-th07': {'th07/replay/r1.rpy': 'th07:2', 'th07/score.dat': 'th07:2'}}
+  ok    browser restarted, 7 from its zip: goes on
+    5b-seven  18 s {'anytouhou-library-th06': {'Touhou 6 other/replay/r1.rpy': 'th06:3', 'Touhou 6 other/score.dat': 'th06:3'}, 'anytouhou-library-th07': {'th07/replay/r1.rpy': 'th07:3', 'th07/score.dat': 'th07:3'}}
+  ok    7 again without a zip
+    6-gfw  19 s {'anytouhou-library-th06': {'Touhou 6 other/replay/r1.rpy': 'th06:3', 'Touhou 6 other/score.dat': 'th06:3'}, 'anytouhou-library-th07': {'th07/replay/r1.rpy': 'th07:3', 'th07/score.dat': 'th07:3'}, 'anytouhou-library-th128': {'gfw/replay/r1.rpy': 'th128:1', 'gfw/score.dat': 'th128:1'}}
+  ok    12.8 next to them
+   AppData: {'/root-w11/home/username/.wine/drive_c/users/username/AppData/Roaming/ShanghaiAlice/th06/score.dat': 'th06:3', '/root-w11/home/username/.wine/drive_c/users/username/AppData/Roaming/ShanghaiAlice/th07/score.dat': 'th07:3', '/root-w11/home/username/.wine/drive_c/users/username/AppData/Roaming/ShanghaiAlice/th128/score.dat': 'th128:1'}
+  ok    scores in the shared Wine drive counted separately
+  ok    clearing 12.8 removes only its scores
+10 ok, 0 broken
