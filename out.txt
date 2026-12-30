@@ -1,0 +1,54 @@
+# swap - 6 -> 7 -> 6: one game whole, saves of both, words on the page
+  ok    says what happens to 6
+  ok    only 7 is whole
+  ok    6: saves, the unchanged replay from the zip too
+   Last played: Touhou 7: Perfect Cherry Blossom. Scores and replays also kept for: Touhou 6: Embodiment of Scarlet Devil
+  ok    7 is the one Launch plays
+   Touhou 6: Embodiment of Scarlet Devil: your scores and replays are kept. Choose its .zip to play.
+  ok    6 without its zip: told to choose it, nothing lost
+  ok    page start shows 7 again
+  ok    6 recognised by its zip
+  ok    6 is back with all saves, 7 keeps its own
+  ok    another copy of 6 in another folder: saves moved along
+# today - the iPad now: 6 and 7 both whole from the version before (one of them at the old place)
+  ok    both whole at first
+  ok    starting 7 frees 6 (6 at the old place: True)
+  ok    both whole at first
+  ok    starting 7 frees 6 (6 at the old place: False)
+# room - device full: honest estimate, and one that promises room there is not (iPad), with both error names
+  ok    [estimate honest True, QuotaExceededError] 8 fits after 7 gave way, no question
+  ok    [estimate honest True, QuotaExceededError] and back
+  ok    [estimate honest True, QuotaExceededError] another copy of the same game
+  ok    [estimate honest True, QuotaExceededError] never fits: honest message, saves stay
+      ['The browser estimates there is not enough storage for this game.\n\nTry anyway?'] There is not enough free storage on this device for this game. Free up some space, then choose the .zip again. To make room, the game installed before was removed; its scores and replays are kept.
+      Touhou 7: Perfect Cherry Blossom: your scores and replays are kept. Choose its .zip to play.
+  ok    [estimate honest True, QuotaExceededError] 7 put back with its saves
+  ok    [estimate honest True, UnknownError] 8 fits after 7 gave way, no question
+  ok    [estimate honest True, UnknownError] and back
+  ok    [estimate honest True, UnknownError] another copy of the same game
+  ok    [estimate honest True, UnknownError] never fits: honest message, saves stay
+      ['The browser estimates there is not enough storage for this game.\n\nTry anyway?'] There is not enough free storage on this device for this game. Free up some space, then choose the .zip again. To make room, the game installed before was removed; its scores and replays are kept.
+      Touhou 7: Perfect Cherry Blossom: your scores and replays are kept. Choose its .zip to play.
+  ok    [estimate honest True, UnknownError] 7 put back with its saves
+  ok    [estimate honest False, QuotaExceededError] 8 fits after 7 gave way, no question
+  ok    [estimate honest False, QuotaExceededError] and back
+  ok    [estimate honest False, QuotaExceededError] another copy of the same game
+  ok    [estimate honest False, QuotaExceededError] never fits: honest message, saves stay
+      [] There is not enough free storage on this device for this game. Free up some space, then choose the .zip again. To make room, the game installed before was removed; its scores and replays are kept.
+      Touhou 7: Perfect Cherry Blossom: your scores and replays are kept. Choose its .zip to play.
+  ok    [estimate honest False, QuotaExceededError] 7 put back with its saves
+  ok    [estimate honest False, UnknownError] 8 fits after 7 gave way, no question
+  ok    [estimate honest False, UnknownError] and back
+  ok    [estimate honest False, UnknownError] another copy of the same game
+  ok    [estimate honest False, UnknownError] never fits: honest message, saves stay
+      [] There is not enough free storage on this device for this game. Free up some space, then choose the .zip again. To make room, the game installed before was removed; its scores and replays are kept.
+      Touhou 7: Perfect Cherry Blossom: your scores and replays are kept. Choose its .zip to play.
+  ok    [estimate honest False, UnknownError] 7 put back with its saves
+# appdata2 - 13 keeps its scores in the Wine drive: it stays listed, and clearing 7 leaves them
+  ok    13 still listed
+  ok    scores of 13 stay after clearing 7
+# crash - the page dies at every storage step while 6 gives way to 7
+  ok    old place True: every step 0-20 survived, 6 came back each time
+  ok    old place False: every step 0-7 survived, 6 came back each time
+  ok    both outcomes were seen (still whole / saves only)
+38 ok, 0 broken
