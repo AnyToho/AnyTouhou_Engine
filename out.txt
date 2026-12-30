@@ -1,0 +1,83 @@
+# basic - Touhou 6 from the normal site, then 7 next to it, back and forth
+  ok    install 6 on the normal address
+  ok    6 is found with the switch
+  ok    install 7
+  ok    round 0: comes back with its saves
+  ok    round 0: comes back with its saves
+  ok    round 1: comes back with its saves
+  ok    round 1: comes back with its saves
+  ok    round 2: comes back with its saves
+  ok    round 2: comes back with its saves
+  ok    round 3: comes back with its saves
+  ok    round 3: comes back with its saves
+  ok    both saves untouched
+  ok    visits without the switch delete nothing
+  ok    browser closed and reopened
+# all20 - all games installed next to each other
+  ok    21 games, each with its own save
+  ok    only the last game is whole
+  ok    list shows 21
+   page start with 21 games 0.7 s
+# twice - Touhou 7 with the switch and with progress, then again on the normal address
+   PAGEERROR /srv.thpatch.net/lang_en/patch.js due to access control checks.
+  ok    the copy with progress is the one that is played
+# same_exe - two different unknown games whose Game.exe is the same file (RPG Maker and so on)
+  ok    both stay installed
+  ok    saves not mixed
+# collection - one zip with 6 and 7 inside, then 7 and 6 alone
+   7 alone: installed
+   6 alone: installed | Installed and verified 5482_g29.zip. Tap Launch to play.
+  ok    7 of the collection: scores kept
+  ok    another copy of the set, other folders: both scores moved to the right game
+  ok    6 scores kept
+# legacy - Touhou 6 saved by the very first version of the site, then Touhou 7 chosen
+   shown: Saved game: old th06 (older format; Launch converts it)
+  ok    installing 7 does not delete the old 6
+  ok    its score came along
+  ok    7 installed
+# copies - other copies: version, folder name, letter case, English edition, no folder at all, garbled names
+  ok    copy in "Touhou 6 v1.02h/"
+  ok    copy in ""
+  ok    copy in "x/y/z/"
+  ok    English edition keeps the scores
+   garbled: Install failed during "Validating its contents": Touhou 6: Embodiment of Scarlet Devil found in "k", but its Japanese filenames are garbled (data files named "ïgûéïï…"). The game will probably not start. Extract or re-zip it with Japanese filenames intact. The complete copy that is already installed was kept. Press Launch without choosing files to play it. Your previously saved game was not changed.
+  ok    garbled copy cannot replace the good one
+# shots - progress that is not called score: best shots, shipped inside the zip
+  ok    best shots made here kept
+  ok    best shots that came in the first zip kept
+# bad - damaged, cut off, incomplete, empty and wrong files over a good game
+  ok    cut: refused, game and score stay
+      Install failed during "Reading the archive": No zip end record was found. The file is not a zip, or it is truncated. Your previously saved game was no
+  ok    empty: refused, game and score stay
+      Install failed during "Reading the archive": This is too small to be a zip file. Your previously saved game was not changed.
+  ok    text: refused, game and score stay
+      Install failed during "Reading the archive": This is too small to be a zip file. Your previously saved game was not changed.
+  ok    noexe: refused, game and score stay
+      Install failed during "Validating its contents": No .exe or .bat file was found. Your previously saved game was not changed.
+  ok    notprogram: refused, game and score stay
+      Install failed during "Verifying the stored copy": th07/th07.exe is not a Windows program. Your previously saved game was not changed.
+  ok    onlydat: refused, game and score stay
+      Install failed during "Validating its contents": Touhou 7: Perfect Cherry Blossom in "th07" looks incomplete. Missing: the game program (th07.exe). Th
+   PAGEERROR /localhost:8790/wasm-jit-modules-jitLean.zip due to access control checks.
+   PAGEERROR /localhost:8790/wasm-jit-modules.zip due to access control checks.
+  ok    damaged zip of the installed game: the good stored copy is used
+  ok    damaged zip of another copy: refused
+      Install failed during "Extracting files": th07/thbgm.dat: CRC-32 check failed. The file is corrupted. Your previously saved game was not changed.
+  ok    good zip still recognised
+# damaged - stored pieces lost or changed inside browser storage, then the same zip again
+  ok    repaired from the zip with the score
+  ok    then recognised
+# tabs - two tabs doing things at the same time
+   B while A installs: The other tab is installing a game. Let it finish, then try again.
+  ok    two installs at once: one game whole, 7 keeps its score
+  ok    B can use the game afterwards
+# oldbrowser - browser that cannot list databases
+  ok    two games
+  ok    both found
+   PAGEERROR /localhost:8790/wasm-jit-modules-jitLean.zip due to access control checks.
+   PAGEERROR /localhost:8790/wasm-jit-modules.zip due to access control checks.
+  ok    list of games lost: the zip finds its saves again
+# cancel - Cancel in the middle, clear one game, clear all
+  ok    cancel keeps the old copy
+      Install cancelled. Your previously saved game was not changed.
+50 ok, 0 broken
