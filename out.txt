@@ -1,0 +1,20 @@
+# fresh - a new install writes the big file in its final form
+  ok    big file as Blobs, small ones not
+  ok    first launch has nothing to prepare
+# older - installed the old way: prepared once, also after closing the page in the middle
+  ok    old form
+  ok    half done
+    ['Preparing the big files, only this once: 44% (4.0 of 9.1 MB)', 'Preparing the big files, only this once: 88% (8.0 of 9.1 MB)', 'Preparing the big files, only this once: 100% (9.1 of 9.1 MB)']
+  ok    progress shown up to 100%
+  ok    finished and intact, score kept
+# noblob - a browser that cannot store Blobs, and one that is full
+  ok    falls back
+  ok    full: clear message, nothing half installed
+    Install failed during "Writing to storage": The browser refused to store more data (storage quota reached). Free up space, or use Clear Saved Game first, then t
+# plain - the normal address stores as before
+  ok    all plain
+# download - downloads while the game loads: refused on an iPad with the switch, allowed otherwise
+  ok    ?games=many ipad=True
+  ok    normal ipad=True
+  ok    ?games=many ipad=False
+12 ok, 0 broken
