@@ -5,7 +5,7 @@ jobs:
   lab:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    strategy: {fail-fast: false, matrix: {job: [t1, t4, t7w]}}
+    strategy: {fail-fast: false, matrix: {job: [t4]}}
     env: {J: "${{ matrix.job }}", BR: webkit}
     steps:
       - uses: actions/checkout@v4
@@ -16,6 +16,8 @@ jobs:
           python3 -m playwright install --with-deps webkit 2>&1 | tail -2
           mkdir pub; git -C site log -1 --format=%h > pub/site.txt; git -C site worktree add ../live 98c50b7 >/dev/null 2>&1
           (cd site && python3 -m http.server 8790 >/dev/null 2>&1 &); (cd live && python3 -m http.server 8791 >/dev/null 2>&1 &)
+          python3 -c "import t4; open('site/game-versions.js','a',encoding='utf-8').write('\n'+t4.EXTRA+';\n')"
+          tail -c 300 site/game-versions.js > pub/tail.txt
           sleep 2; timeout 1400 python3 $J.py > pub/out.txt 2>&1 || true
-          cd pub; git init -q; git config user.name bot; git config user.email noreply@github.com; git checkout -q -b "patchlab-out-def-$J"; git add -A; git commit -qm "${{ github.sha }}"
-          git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "patchlab-out-def-$J"
+          cd pub; git init -q; git config user.name bot; git config user.email noreply@github.com; git checkout -q -b "patchlab-out-def2-$J"; git add -A; git commit -qm "${{ github.sha }}"
+          git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "patchlab-out-def2-$J"
