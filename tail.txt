@@ -1,0 +1,1 @@
+']=['v1.00b','(original, Steam release)'];Dock.gameVersions['th06']['806a99de7fb7e4bbcc5719e66e693902cbc222830eac0bb8eb82c40b6ed1e4ea']=['v1.02h','(original)'];Dock.gameVersions['th06']['230b9e5dda3b72340cc0a0e16f96e88b1a08140cec6e7978ecf04a1f23319762']=['v1.02h','English patch (not recommended)'];
