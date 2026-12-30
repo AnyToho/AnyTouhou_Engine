@@ -1,0 +1,201 @@
+WIDTH 448 re-divided 253 too wide 39
+WIDTH 480 re-divided 204 too wide 26
+WIDTH 512 re-divided 148 too wide 15
+WIDTH 544 re-divided 98 too wide 8
+WIDTH 576 re-divided 54 too wide 2
+WIDTH 616 re-divided 24 too wide 0
+WIDTH 640 re-divided 10 too wide 0
+{
+ "th06": {
+  "ms": 5772,
+  "texts": [
+   "msg7.dat",
+   "msg2.dat",
+   "msg1.dat",
+   "msg3.dat",
+   "msg5.dat",
+   "msg4.dat",
+   "msg6.dat",
+   "end00.end",
+   "end01.end",
+   "end10.end",
+   "end00b.end",
+   "end11.end",
+   "end10b.end"
+  ],
+  "pics": 36,
+  "scripts": [
+   "musiccmt.js",
+   "spells.js",
+   "stages.js",
+   "stringlocs.v1.02h.js"
+  ],
+  "count": {
+   "downloaded": 49,
+   "bytes": 1066950,
+   "kept": 0,
+   "old": 0,
+   "wrong": 0
+  },
+  "dialogue": {
+   "boxes": 370,
+   "three": 0,
+   "long": 53,
+   "over": 0,
+   "pct": 0,
+   "odd": {}
+  },
+  "endings": {
+   "boxes": 107,
+   "three": 6,
+   "long": 88,
+   "over63": 13,
+   "pct": 0,
+   "odd": {}
+  }
+ },
+ "th07": {
+  "ms": 976,
+  "texts": [
+   "msg7.dat",
+   "msg8.dat",
+   "msg1.dat",
+   "msg3.dat",
+   "msg4.dat",
+   "msg6.dat",
+   "msg2.dat",
+   "msg5.dat",
+   "end00.end",
+   "end01.end",
+   "end00b.end",
+   "end10b.end",
+   "end11.end",
+   "end10.end",
+   "end20.end",
+   "end21.end",
+   "end20b.end"
+  ],
+  "pics": 32,
+  "scripts": [
+   "musiccmt.js",
+   "spells.js",
+   "stringlocs.v1.00b.js"
+  ],
+  "count": {
+   "downloaded": 49,
+   "bytes": 2271475,
+   "kept": 0,
+   "old": 0,
+   "wrong": 0
+  },
+  "dialogue": {
+   "boxes": 891,
+   "three": 0,
+   "long": 71,
+   "over": 9,
+   "pct": 0,
+   "odd": {}
+  },
+  "endings": {
+   "boxes": 204,
+   "three": 16,
+   "long": 118,
+   "over63": 74,
+   "pct": 0,
+   "odd": {}
+  },
+  "h1": 30,
+  "picsizes": {
+   "data/result/result00.png": "256x256",
+   "data/title/replay00.png": "256x256",
+   "data/title/title02.png": "512x256",
+   "data/result/music00.png": "256x64",
+   "text.anm": 5756,
+   "data/result/result03.png": "256x256",
+   "data/title/sl_text.png": "256x256",
+   "data/ascii/ascii.png": "256x256",
+   "data/result/result02.png": "256x256",
+   "data/title/sl_pltx.png": "512x256",
+   "data/title/sl_pl00.png": "512x512",
+   "data/title/select02.png": "512x512",
+   "data/title/sl_pl02.png": "512x512",
+   "data/title/sl_pl01.png": "512x512",
+   "data/ascii/pause.png": "256x256",
+   "data/front/ename.png": "128x256",
+   "data/text/std1txt.png": "512x256",
+   "data/text/std2txt.png": "512x256",
+   "data/text/std4txt.png": "512x256",
+   "data/text/std6txt.png": "512x256",
+   "data/title/select01.png": "512x512",
+   "data/text/std7txt.png": "512x256",
+   "data/text/std8txt.png": "512x256",
+   "data/text/std3txt.png": "512x256",
+   "data/end/staff01.png": "512x512",
+   "phantasm.jpg": 105707,
+   "data/text/std5txt.png": "512x256",
+   "ti_bossname.png": "384x640",
+   "data/stgenm/stg6enm2.png": "208x208",
+   "data/front/front.png": "256x256",
+   "th07logo.jpg": 116988,
+   "ti_bosstitle.png": "384x640"
+  },
+  "bake": {
+   "ms": 508,
+   "mb": 4.065287,
+   "arch": [
+    {
+     "name": "th07.dat",
+     "entries": 34,
+     "selfCheck": "ok"
+    }
+   ],
+   "missingText": [],
+   "missingPics": [
+    "ti_bossname.png",
+    "ti_bosstitle.png"
+   ],
+   "failed": [],
+   "skipped": [
+    "text.anm"
+   ],
+   "said": [
+    "dialogue line: 576 pixels (longest line of the game 40 bytes = 560; text surface 288, 288, 384); ending screen: 37 lines",
+    "patched th07.dat:msg7.dat 18576 -> 11321 bytes, 229 lines replaced, 0 added, 131 dropped, 13 boxes re-divided to fit, unused keys 0/180",
+    "patched th07.dat:msg8.dat 18882 -> 12033 bytes, 241 lines replaced, 0 added, 125 dropped, 15 boxes re-divided to fit, unused keys 0/183",
+    "patched th07.dat:msg1.dat 4382 -> 3312 bytes, 62 lines replaced, 0 added, 20 dropped, 4 boxes re-divided to fit, unused keys 0/41",
+    "patched th07.dat:msg3.dat 7952 -> 5101 bytes, 100 lines replaced, 0 added, 52 dropped, 3 boxes re-divided to fit, unused keys 0/76",
+    "patched th07.dat:msg4.dat 10394 -> 6033 bytes, 132 lines replaced, 0 added, 74 dropped, 6 boxes re-divided to fit, unused keys 0/103",
+    "patched th07.dat:msg6.dat 14394 -> 9773 bytes, 191 lines replaced, 0 added, 87 dropped, 5 boxes re-divided to fit, 2 STILL TOO WIDE, unused keys 0/139",
+    "patched th07.dat:msg2.dat 5504 -> 3361 bytes, 68 lines replaced, 0 added, 36 dropped, 4 boxes re-divided to fit, unused keys 0/52",
+    "patched th07.dat:msg5.dat 12150 -> 7770 bytes, 147 lines replaced, 0 added, 87 dropped, 4 boxes re-divided to fit, unused keys 0/117",
+    "patched th07.dat:end00.end 1242 -> 2446 bytes, 39 lines replaced, 11 added, 0 dropped, 0 boxes re-divided to fit, unused keys 0/27",
+    "patched th07.dat:end01.end 1239 -> 2493 bytes, 36 lines replaced, 14 added, 0 dropped, 0 boxes re-divided to fit, unused keys 0/28",
+    "patched th07.dat:end00b.end 347 -> 815 bytes, 13 lines replaced, 3 added, 0 dropped, 0 boxes re-divided to fit, unused keys 0/7",
+    "patched th07.dat:end10b.end 305 -> 733 bytes, 13 lines replaced, 2 added, 0 dropped, 0 boxes re-divided to fit, unused keys 0/6",
+    "patched th07.dat:end11.end 1380 -> 2426 bytes, 40 lines replaced, 11 added, 0 dropped, 0 boxes re-divided to fit, unused keys 0/31",
+    "patched th07.dat:end10.end 1432 -> 2688 bytes, 44 lines replaced, 12 added, 0 dropped, 0 boxes re-divided to fit, unused keys 0/32",
+    "patched th07.dat:end20.end 1286 -> 2458 bytes, 41 lines replaced, 8 added, 0 dropped, 0 boxes re-divided to fit, unused keys 0/29",
+    "patched th07.dat:end21.end 1617 -> 2785 bytes, 47 lines replaced, 17 added, 0 dropped, 0 boxes re-divided to fit, unused keys 0/37",
+    "patched th07.dat:end20b.end 332 -> 692 bytes, 11 lines replaced, 3 added, 0 dropped, 0 boxes re-divided to fit, unused keys 0/7",
+    "image th07.dat:g17.anm <- data/result/result00.png, data/title/replay00.png, data/title/title02.png",
+    "image th07.dat:g18.anm <- data/result/music00.png, data/result/result03.png, data/title/sl_text.png",
+    "image th07.dat:g19.anm <- data/ascii/ascii.png, data/result/result02.png, data/title/sl_pltx.png",
+    "image th07.dat:g20.anm <- data/title/sl_pl00.png, data/title/select02.png, data/title/sl_pl02.png",
+    "image th07.dat:g21.anm <- data/title/sl_pl01.png, data/ascii/pause.png, data/front/ename.png",
+    "image th07.dat:g22.anm <- data/text/std1txt.png, data/text/std2txt.png, data/text/std4txt.png",
+    "image th07.dat:g23.anm <- data/text/std6txt.png, data/title/select01.png, data/text/std7txt.png",
+    "image th07.dat:g24.anm <- data/text/std8txt.png, data/text/std3txt.png, data/end/staff01.png",
+    "image th07.dat:phantasm.jpg <- phantasm.jpg (file)",
+    "image th07.dat:g26.anm <- data/text/std5txt.png, data/stgenm/stg6enm2.png, data/front/front.png",
+    "image th07.dat:th07logo.jpg <- th07logo.jpg (file)",
+    "layout th07.dat:text.anm left as the game has it (text surface that needs thcrap's in-game hooks)"
+   ]
+  }
+ }
+}
+thcrap patch stack for th06: nmlgc/base_tsa > nmlgc/base_tasofro > nmlgc/script_latin > nmlgc/western_name_order > thpatch/lang_en; 13 text files and 36 picture files found (5772 ms).
+Script data not applied yet (needs thcrap's in-game hooks): musiccmt.js, spells.js, stages.js, stringlocs.v1.02h.js.
+Patch Center files: 49 downloaded (1.07 MB), 0 already here and current.
+thcrap patch stack for th07: nmlgc/base_tsa > nmlgc/base_tasofro > nmlgc/script_latin > nmlgc/western_name_order > thpatch/lang_en; 17 text files and 32 picture files found (976 ms).
+Script data not applied yet (needs thcrap's in-game hooks): musiccmt.js, spells.js, stringlocs.v1.00b.js.
+Patch Center files: 49 downloaded (2.27 MB), 0 already here and current.
